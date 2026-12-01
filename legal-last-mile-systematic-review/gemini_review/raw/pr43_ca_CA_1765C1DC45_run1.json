@@ -1,0 +1,180 @@
+{
+  "item_id": "CA_1765C1DC45",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "8bb7863a6d3feca92da4f32e69f32aaaeef6c9d3bc8498418cd966fb27b6ee3a",
+  "prompt_sha256": "add6e540e0256a83a87350ceec3b5630a9b6edba7916b2ec441cd8ae624fbb5e",
+  "started_at": "2026-12-01T17:02:19.129864+00:00",
+  "completed_at": "2026-12-01T17:02:38.825592+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "individual_household_or_tenant",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "The petitioner, Ms. Van Dam, is a nurse in the extended care unit of Langley Memorial Hospital. On May 28, 2015, she filed a petition for judicial review of a decision of the Workers' Compensation Appeal Tribunal (\"WCAT\") made on February 20, 2014 (the \"Decision\") in relation to a claim made by Ms. Van Dam for compensation for mental stress which she attributed to the death of a resident in the unit.",
+        "section": "1. Introduction"
+      },
+      {
+        "quote": "I therefore grant the relief sought by Fraser Health Authority in para. 1 of its notice of application filed October 3, 2016, and dismiss Ms. Van Dam's petition (as amended) for judicial review.",
+        "section": "4. Disposition"
+      }
+    ],
+    "false_positive_trigger": "surname_or_party_name",
+    "governance_cat": "not_water_related",
+    "hr_or_indigenous_framing": false,
+    "procedural_outcome": "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+    "rationale": "This is a non-water administrative/workers' compensation judicial review proceeding in which a hospital nurse, Tanya Van Dam, sought judicial review of a Workers' Compensation Appeal Tribunal decision denying workplace mental-disorder benefits. The naive water keyword match was triggered by the petitioner's surname ('Van Dam'). The court granted the respondent health authority's application to dismiss the petition as out of time under s. 57 of the Administrative Tribunals Act after refusing an extension of time.",
+    "respondent_type": "federal_or_provincial_crown",
+    "water_relevance": "NOT_WATER_RELATED",
+    "water_user_outcome": "not_applicable"
+  }
+}

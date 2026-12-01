@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_5BEC29883C",
+  "run": 2,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "a003d9488080efa1fec6503db9e2bff20fe1f685227739d4c7c8f9cab4ed0d67",
+  "prompt_sha256": "55a58367545aa63fd675f628f49a3a30e77c65536d604fcfc09f1d431fe9578f",
+  "started_at": "2026-12-01T17:20:45.222807+00:00",
+  "completed_at": "2026-12-01T17:21:14.985582+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "company_or_developer",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "This proceeding arose from a residential real estate development joint venture that ended badly, with the parties to it accusing one another of, among other things, overpayment of profits.",
+        "section": "Para 1"
+      },
+      {
+        "quote": "In 2005, River Trail Estates Inc. (“River Trail Inc”) was incorporated to hold title to property known as River Trail. However, the River Trail property was never developed.",
+        "section": "Para 13"
+      },
+      {
+        "quote": "For these reasons, I would grant the appeal with costs to the Appellants, fixed at the agreed-on sum of $25,000, all inclusive.",
+        "section": "Para 59"
+      }
+    ],
+    "false_positive_trigger": "surname_or_party_name",
+    "governance_cat": "not_water_related",
+    "hr_or_indigenous_framing": false,
+    "procedural_outcome": "WIN",
+    "rationale": "Commercial corporate dispute arising out of a residential real estate development joint venture involving corporate oppression, accounting, set-off, piercing the corporate veil, fiduciary duties, pre-judgment interest, and costs. Water is never at issue; the naive keyword match stems solely from the corporate party name 'River Trail Estates Inc.' (and the 'River Trail' and 'Black Creek' parcel names). The Court of Appeal allowed the appeal with costs to the appellants, setting aside personal liability against the individual appellants, restoring set-off claims for the accounting, and vacating the interest and costs judgment.",
+    "respondent_type": "company_or_developer",
+    "water_relevance": "NOT_WATER_RELATED",
+    "water_user_outcome": "not_applicable"
+  }
+}

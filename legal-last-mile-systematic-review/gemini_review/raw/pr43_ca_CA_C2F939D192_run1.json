@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_C2F939D192",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "46b855a0bf822dd9ba1dcabcbb3a01635d0e55075aebfb00e3a12eb159d5f1b7",
+  "prompt_sha256": "868b733e8b7b4e48d61e5dfbb372fbd3ce1944871dbe32ddc7dcbf5b67e42efe",
+  "started_at": "2026-12-01T17:10:38.195591+00:00",
+  "completed_at": "2026-12-01T17:11:41.947786+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "company_or_developer",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "Appeal from an order confirming tax assessments under the Mineral Tax Act. The issue related to bonus credits given to mine operators who expand the mine to the extent that capacity is increased by at least 25%.",
+        "section": "Summary"
+      },
+      {
+        "quote": "The appellants jointly own a molybdenum mine known as the Endako Mine (the \"Mine\") near Fraser Lake, British Columbia.",
+        "section": "para 2"
+      },
+      {
+        "quote": "In the result, I am of the view the judge did not err in his interpretation of the Regulation. I would dismiss the appeal.",
+        "section": "para 23"
+      }
+    ],
+    "false_positive_trigger": "surname_or_party_name",
+    "governance_cat": "not_water_related",
+    "hr_or_indigenous_framing": false,
+    "procedural_outcome": "LOSS",
+    "rationale": "This appeal concerns purely statutory tax interpretation under the British Columbia Mineral Tax Act and Mineral Tax Costs and Expenditures Regulation regarding when mine operators expanding a molybdenum mine can claim a one-third \"new mine allowance\" bonus tax credit. Water is not at issue; naive keyword matching was triggered by the corporate appellant's name (\"Thompson Creek Metals Company Inc.\") and incidental geographic location (\"near Fraser Lake\"). The corporate appellants' appeal against the Crown was dismissed.",
+    "respondent_type": "federal_or_provincial_crown",
+    "water_relevance": "NOT_WATER_RELATED",
+    "water_user_outcome": "not_applicable"
+  }
+}

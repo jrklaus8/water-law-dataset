@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_B9C7EEAA7B",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "dccd9832aedb01e0104586d2b7b1f24bbf70c719cdf854acad8fb6d01faaaf75",
+  "prompt_sha256": "d1a3eb0852658ca37fd51f6b8e31a4f6b8ec4ad5f1fe684ee46188e24d960137",
+  "started_at": "2026-12-01T16:53:25.695534+00:00",
+  "completed_at": "2026-12-01T16:54:02.646746+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "company_or_developer",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "In that Decision, the Minister refused Saltstream’s application for a licence under section 56 of the Fishery (General) Regulations, S.O.R./93-53 (the “Regulations”), to transfer 10,000 juvenile Chinook salmon from its hatchery facility to the adjacent salt water pens.",
+        "section": "I. INTRODUCTION"
+      },
+      {
+        "quote": "Saltstream operates a salmon fish farm in the Discovery Islands, which are a group of islands lying between East coast of Vancouver Island and mainland British Columbia.",
+        "section": "II. BACKGROUND"
+      },
+      {
+        "quote": "In the result, the application for Judicial Review will be allowed, the Decision of the Minister will be set aside and the matter remitted to the Minister to be re-determined following and in accordance with the law.",
+        "section": "VIII. CONCLUSION"
+      }
+    ],
+    "false_positive_trigger": "NONE",
+    "governance_cat": "fisheries_water",
+    "hr_or_indigenous_framing": false,
+    "procedural_outcome": "WIN",
+    "rationale": "Judicial review of a decision by the Minister of Fisheries, Oceans and the Canadian Coast Guard refusing a section 56 Fishery (General) Regulations licence to transfer juvenile Chinook salmon from a freshwater hatchery to marine aquaculture pens in the Discovery Islands, BC. This substantively concerns fisheries and marine aquaculture regulation (WATER_RESOURCE_OR_ENV / fisheries_water) rather than household or municipal water service. The corporate applicant succeeded in having the Minister's refusal set aside as unreasonable under Vavilov and remitted for redetermination (though extraordinary mandamus relief was declined).",
+    "respondent_type": "federal_or_provincial_crown",
+    "water_relevance": "WATER_RESOURCE_OR_ENV",
+    "water_user_outcome": "not_applicable"
+  }
+}

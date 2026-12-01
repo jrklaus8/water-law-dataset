@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_EBA9F2143D",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "01df34f56208e69c74b66906d28f9997896a97f204c16687772f3dcadbc602e9",
+  "prompt_sha256": "61c63f4ec7cd0489b986548e5ba10c4a872a3f96c10ea806d9bd9b787ffa3ef8",
+  "started_at": "2026-12-01T16:59:50.290517+00:00",
+  "completed_at": "2026-12-01T17:00:45.175375+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "company_or_developer",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "On June 23, 2012, a debris flood occurred on Sicamous Creek near Sicamous, British Columbia (the \"2012 Flood\").",
+        "section": "Overview"
+      },
+      {
+        "quote": "He found the District and the McLaughlins liable pursuant to s. 21 of the Water Act, R.S.B.C. 1996, c. 483 [the \"Act\"].",
+        "section": "Overview"
+      },
+      {
+        "quote": "For the reasons that follow, we dismiss the District's appeal except in respect of its liability to the IHOs. We allow the Province's appeal and find that it owed no private law duty of care to the Plaintiffs as property owners.",
+        "section": "Overview"
+      }
+    ],
+    "false_positive_trigger": "NONE",
+    "governance_cat": "flooding",
+    "hr_or_indigenous_framing": false,
+    "procedural_outcome": "PARTIAL",
+    "rationale": "This decision concerns civil and statutory liability under the British Columbia Water Act and common law negligence for property damage and commercial economic loss caused by a 2012 debris flood on Sicamous Creek, arising out of post-1997 flood recovery works (creek channel dredging/riprap restoration and reconstruction of a private bridge approved under s. 9 of the Water Act). Because it concerns riverine flooding, channel works, and Water Act approvals rather than domestic drinking-water or sewage service access, it is classified as WATER_RESOURCE_OR_ENV and flooding. Across the four consolidated cross-appeals, the Court of Appeal reached a mixed/partial disposition: it allowed the Province's appeal (holding it owed no private law duty of care to the commercial plaintiffs), upheld the District of Sicamous's and bridge owners' primary liability under s. 21 of the Water Act (while allowing the District's appeal as to pure economic loss of individual houseboat owners), and allowed the plaintiffs' appeal on contributory negligence (remitting that issue to trial) while dismissing their diminution-of-value damages appeal.",
+    "respondent_type": "federal_or_provincial_crown",
+    "water_relevance": "WATER_RESOURCE_OR_ENV",
+    "water_user_outcome": "not_applicable"
+  }
+}

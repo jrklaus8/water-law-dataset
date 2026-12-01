@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_A615656664",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "11d432cdff857be44aad4aa67a344db4943ab02e25191483fbe9c6a8128f8901",
+  "prompt_sha256": "60fd5b7068ca0b386a9b363b1370bb0b770d61977169b15aade1217ca948360a",
+  "started_at": "2026-12-01T16:59:50.298307+00:00",
+  "completed_at": "2026-12-01T17:00:43.959452+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "municipality_or_crown",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "The flood happened during a major spring run-off when rocks, logs, a truck and other debris became lodged under and plugged a bridge owned by the McLaughlins.",
+        "section": "Introduction"
+      },
+      {
+        "quote": "As against the Province, they asserted a private duty of care not to grant an approval for the bridge's construction without ensuring its height did not create an unreasonable risk of flooding.",
+        "section": "The McLaughlins' Position"
+      },
+      {
+        "quote": "The Province's application for a Sanderson order against the McLaughlins is dismissed with costs.",
+        "section": "Decision"
+      }
+    ],
+    "false_positive_trigger": "NONE",
+    "governance_cat": "flooding",
+    "hr_or_indigenous_framing": false,
+    "procedural_outcome": "LOSS",
+    "rationale": "This decision adjudicates a post-appeal costs application (seeking a Sanderson order) arising directly out of tort and Water Act litigation over a June 2012 spring run-off creek flood caused when debris plugged a private bridge whose height specifications and statutory approval involved the provincial Ministry of the Environment. Because the dispute substantively concerns riverine/creek flooding and Water Act bridge-approval flood risk rather than municipal or household drinking-water or sewage service access, it falls under WATER_RESOURCE_OR_ENV (flooding). In this proceeding, the Province of British Columbia (applicant/successful defendant on appeal) applied for a Sanderson order compelling co-defendants Bryan and Constance McLaughlin (respondents/individuals) to pay the Province's trial costs due to the corporate plaintiffs' insolvency; the Court dismissed the Province's application with costs (LOSS), and water_user_outcome is not_applicable.",
+    "respondent_type": "individual",
+    "water_relevance": "WATER_RESOURCE_OR_ENV",
+    "water_user_outcome": "not_applicable"
+  }
+}

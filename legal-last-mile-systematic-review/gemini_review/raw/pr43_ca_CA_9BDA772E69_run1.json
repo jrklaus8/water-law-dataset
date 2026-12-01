@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_9BDA772E69",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "716f99e55945cb95dfc42ccc094704cc99a4d29370403e3468155fb06e1cb8ca",
+  "prompt_sha256": "7b0d981c55830c8a61058508728e46246bdb70bb306e7cd3297065a46aa3d66e",
+  "started_at": "2026-12-01T17:14:16.564056+00:00",
+  "completed_at": "2026-12-01T17:14:58.405723+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "company_or_developer",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "Aux termes de la Décision, Pêcheries LeBreton s’est vu imposer une sanction administrative pécuniaire [SAP] d’un montant total de 365 750 $ ainsi qu’une interdiction de deux ans d’utiliser le PTET et le Programme de mobilité internationale [PMI] pour recruter et employer des travailleurs étrangers temporaires, au motif que l’entreprise n’aurait pas respecté cinq conditions distinctes du PTET prévues dans le RIPR.",
+        "section": "I. Aperçu, para 1"
+      },
+      {
+        "quote": "Pour les motifs qui suivent, la demande de contrôle judiciaire de Pêcheries LeBreton sera accueillie en partie.",
+        "section": "I. Aperçu, para 4"
+      },
+      {
+        "quote": "Pêcheries LeBreton est une entreprise qui se spécialise dans la transformation de homards et opère deux usines situées respectivement à Grande-Anse et Val-Comeau dans la Péninsule acadienne au Nouveau-Brunswick.",
+        "section": "II. Contexte factuel, para 14"
+      }
+    ],
+    "false_positive_trigger": "surname_or_party_name",
+    "governance_cat": "not_water_related",
+    "hr_or_indigenous_framing": false,
+    "procedural_outcome": "PARTIAL",
+    "rationale": "This Federal Court judicial review concerns employer compliance inspections, administrative monetary penalties ($365,750), and a two-year ban under the Temporary Foreign Worker Program (IRPR s. 209.996(2)) regarding wages, statutory holiday pay, document retention, worker rights information, and a workplace free of abuse at two lobster-processing plants. It does not involve water service access, fisheries resource regulation, or environmental/water governance; the keyword hit arises solely from the applicant corporation's name ('Pêcheries Lebreton & Fils Ltée') and incidental background references to its seasonal lobster-processing operations. The application for judicial review was allowed in part (setting aside two of the five violations and remitting them for redetermination while upholding three violations).",
+    "respondent_type": "federal_or_provincial_crown",
+    "water_relevance": "NOT_WATER_RELATED",
+    "water_user_outcome": "not_applicable"
+  }
+}

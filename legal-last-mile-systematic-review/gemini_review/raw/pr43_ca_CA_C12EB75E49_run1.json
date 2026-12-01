@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_C12EB75E49",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "a278f1e51b6beca00dc1ae02bff5d73d55f03b74550199358e53b43397434b02",
+  "prompt_sha256": "9b404d022537723d4874b6a2f8095e28587cf30b598ca28564598d09d4c15b2c",
+  "started_at": "2026-12-01T17:09:14.032271+00:00",
+  "completed_at": "2026-12-01T17:09:53.730253+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "individual_household_or_tenant",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "The parties are a former common law couple who did not marry each other at any point. They were in a relationship for approximately twelve years, separating in 2015, although Ms. Vipond says they lived separate and apart beginning in 2013. They purchased a house together in 2003. The home was registered in the names of both parties as joint tenants. This litigation concerns the entitlement of each to the equity in that home.",
+        "section": "Introduction/Overview, para 2"
+      },
+      {
+        "quote": "4. The Respondent is responsible for upkeep and the maintenance of the Home, including any power, water, or other bills incurred for so long as he resides in the Home.",
+        "section": "Litigation History, para 10"
+      },
+      {
+        "quote": "In all the circumstances therefore, the Court concludes there is not unjust enrichment of either party and the proceeds from the home should be equally divided.",
+        "section": "Conclusion, para 54"
+      }
+    ],
+    "false_positive_trigger": "metaphor_or_boilerplate",
+    "governance_cat": "not_water_related",
+    "hr_or_indigenous_framing": false,
+    "procedural_outcome": "PARTIAL",
+    "rationale": "This is a family property / Partition Act and unjust enrichment dispute between former common-law partners over the division of net sale proceeds ($58,194.78) from their jointly owned residence. Water is not at issue; the word \"water\" appears solely in boilerplate upkeep language recited from an earlier 2018 interim consent order (\"including any power, water, or other bills incurred for so long as he resides in the Home\"), while the Applicant's actual accounting claim sought reimbursement only for mortgage, Nova Scotia Power (electricity), house insurance and a pool liner replacement (additionally, the Applicant's surname \"Vipond\" contains \"pond\"). Both parties sought an unequal division of the trust proceeds (Applicant sought an extra $17,664.63; Respondent sought 100% of the equity and $0 to Applicant), and the Court dismissed both unjust enrichment claims and ordered an equal 50/50 division.",
+    "respondent_type": "individual",
+    "water_relevance": "NOT_WATER_RELATED",
+    "water_user_outcome": "not_applicable"
+  }
+}

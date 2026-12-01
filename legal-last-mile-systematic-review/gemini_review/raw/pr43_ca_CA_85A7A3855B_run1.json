@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_85A7A3855B",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "27b04cee1ea3dc83bb393a55489aa2698768be250faf7891109a578c71ca746f",
+  "prompt_sha256": "f1ffb2440769c64fbc9e1f93d346f2094068c95d6ca5152c78ff19c16df74f1f",
+  "started_at": "2026-12-01T17:09:14.034423+00:00",
+  "completed_at": "2026-12-01T17:09:53.055712+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "company_or_developer",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "L.L. Fisheries Limited (“L.L. Fisheries”) and Richard S. Atkinson have been in a business relationship since 2005 involving lobster and herring licences (“the licences”).",
+        "section": "Reasons for judgment, para 1"
+      },
+      {
+        "quote": "Mr. Atkinson defended on the basis the 2014 agreement was not enforceable because it was a “Controlling Agreement” which contravened the policy and associated regulations under the Fisheries Act, R.S.C., c. F-14 enacted by the Department of Fisheries and Oceans ( “DFO”).",
+        "section": "Reasons for judgment, para 5"
+      },
+      {
+        "quote": "I would allow the appeal without costs. Mr. Atkinson will have thirty days from the date of this decision to file an amended counterclaim.",
+        "section": "Disposition, para 31"
+      }
+    ],
+    "false_positive_trigger": "NONE",
+    "governance_cat": "fisheries_water",
+    "hr_or_indigenous_framing": false,
+    "procedural_outcome": "WIN",
+    "rationale": "This interlocutory appeal concerns a commercial fisheries dispute between a corporate fish buyer/financier (L.L. Fisheries Limited) and an individual inshore fisherman (Atkinson) over an agreement governing lobster and herring fishing licences and catch sales, and whether the contract is an unenforceable 'Controlling Agreement' prohibited under the federal Fisheries Act and DFO regulations. It substantively concerns fisheries governance and licensing (WATER_RESOURCE_OR_ENV / fisheries_water) rather than household or municipal water service. The Nova Scotia Court of Appeal allowed the appellant company's appeal on both grounds, striking the respondent's counterclaim (with 30 days' leave to amend) and setting aside the motion judge's Rule 12 determination so the matter can proceed to trial. Because the dispute is strictly between private commercial parties without a utility, municipality, Crown, or landlord respondent, water_user_outcome is not_applicable.",
+    "respondent_type": "individual",
+    "water_relevance": "WATER_RESOURCE_OR_ENV",
+    "water_user_outcome": "not_applicable"
+  }
+}

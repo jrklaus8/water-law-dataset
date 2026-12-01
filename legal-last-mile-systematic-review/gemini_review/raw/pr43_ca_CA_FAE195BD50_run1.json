@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_FAE195BD50",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "5cba0ab839774020cf8fed80fd2f6059d48303d5cf2d493112398fe44d82e47a",
+  "prompt_sha256": "a58674ce7ededaf29857d50b5969f43131aa78fb9fd438bfb8c43dc0079f5218",
+  "started_at": "2026-12-01T16:53:25.615356+00:00",
+  "completed_at": "2026-12-01T16:54:08.057726+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "company_or_developer",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "Inspection Officers with the Federal Department of Fisheries and Oceans (“DFO”) found, in Fisher Direct’s plant, lobsters that had been caught in traps tagged for Indigenous food, social, and ceremonial purposes (“FSC lobsters”).",
+        "section": "INTRODUCTION, para 2"
+      },
+      {
+        "quote": "A few months after Mr. Nickerson’s sentencing, the Registrar of Fisheries Licencing (the “Registrar”) sent Fisher Direct a notice that the Nova Scotia Department of Fisheries and Aquaculture intended to amend its fish buyer’s licences and its fish processor’s licence to include a condition that it must not permit Mr. Nickerson to be involved in its fish buying, selling, possessing, processing or marketing of fish products for two years.",
+        "section": "INTRODUCTION, para 4"
+      },
+      {
+        "quote": "S. 72 of the FCRA gives the Minister power to control buying and possession of fish within Nova Scotia to “assist in the orderly development of the fisheries industry”.",
+        "section": "LAW AND ANALYSIS, para 38"
+      }
+    ],
+    "false_positive_trigger": "NONE",
+    "governance_cat": "fisheries_water",
+    "hr_or_indigenous_framing": false,
+    "procedural_outcome": "UNCLEAR",
+    "rationale": "This is an appeal to the Supreme Court of Nova Scotia by a commercial lobster buyer and exporter (Fisher Direct Ltd.) challenging the provincial Minister of Fisheries and Aquaculture's decision under the Fisheries and Coastal Resources Act to amend its fish buyer's and processor's licences by barring its president from licensed activities for two years following his conviction under the federal Fisheries Act for possessing illegally purchased Indigenous food, social, and ceremonial (FSC) lobsters. The dispute substantively concerns fisheries regulation and conservation/licensing (WATER_RESOURCE_OR_ENV / fisheries_water) rather than household or municipal water/wastewater service access. Although the underlying offence involved FSC-tagged lobster traps, the appeal raises division-of-powers (ss. 91/92) and administrative law grounds rather than Charter, s. 35 Aboriginal rights, or human-right-to-water claims (para 33 explicitly notes no Charter issue is involved). While the Court rejected the ultra vires and procedural fairness grounds, the supplied decision text truncates mid-sentence at para 133 during Issue 3 before Issue 4 and the final disposition are reached, rendering procedural_outcome UNCLEAR from the supplied text alone; water_user_outcome is not_applicable as the appellant is a commercial post-landing fish buyer/exporter rather than a household or community water user.",
+    "respondent_type": "federal_or_provincial_crown",
+    "water_relevance": "WATER_RESOURCE_OR_ENV",
+    "water_user_outcome": "not_applicable"
+  }
+}

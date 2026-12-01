@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_0085A06055",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "d540a87d3bac3d98a21785a18bb6996c139f6de78d365ef6ff720b986431db6b",
+  "prompt_sha256": "3fe66ec9cd7cb9d4607d1dbb7098e580e9978bb7bce19166e517c41eeec75837",
+  "started_at": "2026-12-01T16:52:23.227462+00:00",
+  "completed_at": "2026-12-01T16:53:07.045726+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "company_or_developer",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "This appeal relates to a decision made by the Minister of Fisheries, Oceans and the Canadian Coast Guard (the Minister) on February 17, 2023, to refuse to re-issue aquaculture licenses to salmon farms operating in the Discovery Islands.",
+        "section": "[1]"
+      },
+      {
+        "quote": "Mowi now appeals that decision before us, essentially raising the same arguments it made at first instance. For the reasons that follow, I am of the view that its appeal must fail.",
+        "section": "[3]"
+      },
+      {
+        "quote": "She also placed heavy emphasis on the importance of wild salmon to many First Nations’ ability to exercise their constitutional fishing rights, in conformity with sections 2.3 and 2.4 of the Fisheries Act, R.S.C. 1985, c. F-14 (the Act) which provides that the rights of First Nations shall be taken into account in her decision-making.",
+        "section": "[23]"
+      }
+    ],
+    "false_positive_trigger": "NONE",
+    "governance_cat": "fisheries_water",
+    "hr_or_indigenous_framing": true,
+    "procedural_outcome": "LOSS",
+    "rationale": "Commercial salmon aquaculture operator Mowi Canada West Inc. appealed the Federal Court's dismissal of its judicial review challenging the federal Minister of Fisheries' refusal to re-issue open net-pen salmon farming licences in British Columbia's Discovery Islands under the Fisheries Act to protect migrating wild Pacific salmon. This concerns fisheries and marine aquaculture regulation (WATER_RESOURCE_OR_ENV / fisheries_water) rather than domestic or municipal water service access. Unanimous reasons by Chief Justice de Montigny confirm that Mowi's appeal fails (LOSS). Section 35 Indigenous constitutional fishing rights under s. 2.4 of the Fisheries Act and Crown consultation duties were explicitly invoked in the decision-making framework, while water_user_outcome is not_applicable as the appellant is a commercial aquaculture company rather than a domestic or community water user.",
+    "respondent_type": "federal_or_provincial_crown",
+    "water_relevance": "WATER_RESOURCE_OR_ENV",
+    "water_user_outcome": "not_applicable"
+  }
+}

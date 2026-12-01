@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_EF857BCB9E",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "a174b94581dc2f320473e89d160c2b26e2cb0cf405b42632adc89f3747d9defe",
+  "prompt_sha256": "db04ed9dea1511059074ba27f61756821eff04039c1705855837d1b3140cce15",
+  "started_at": "2026-12-01T16:53:25.718227+00:00",
+  "completed_at": "2026-12-01T16:54:24.543151+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "indigenous_first_nation",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "By their Notice of Civil Claim filed September 29, 2011 the two First Nation plaintiffs sue Alcan for the torts of nuisance and wrongful interference with riparian rights. They claim that Alcan's operation of the Kenney Dam on the Nechako River in northwest B.C. has caused numerous adverse impacts to both the river and its fishery resources.",
+        "section": "PLEADINGS AND PROCEDURAL HISTORY"
+      },
+      {
+        "quote": "Second, and perhaps even more fundamentally, pursuant to the Water Act, supra, it is the province who owns the water that is the subject matter of the dispute, albeit subject to whatever aboriginal title or aboriginal rights the plaintiffs may have.",
+        "section": "ANALYSIS"
+      },
+      {
+        "quote": "For the reasons set out above, I conclude that it is appropriate for the federal and provincial Crown to be added as defendants in this action pursuant to rule 6-2(7)(b)(i) and (c) and I issue an order accordingly.",
+        "section": "CONCLUSION AND ANCILLARY DIRECTIONS"
+      }
+    ],
+    "false_positive_trigger": "NONE",
+    "governance_cat": "hydroelectric_dam",
+    "hr_or_indigenous_framing": true,
+    "procedural_outcome": "INTERIM_OR_PROCEDURAL",
+    "rationale": "The underlying civil action by the Saik'uz and Stellat'en First Nations against Rio Tinto Alcan Inc. concerns nuisance and interference with riparian rights arising from Alcan's operation of the Kenney Dam on the Nechako River, water licences under the B.C. Water Act, river flow releases, and fishery impacts—making it substantively about water resources and dam regulation (WATER_RESOURCE_OR_ENV / hydroelectric_dam) rather than household or community drinking-water/wastewater service. Aboriginal title, Aboriginal fishing/water rights, and constitutional applicability of Crown water licences are central (hr_or_indigenous_framing = true). This specific judgment is an interlocutory procedural ruling granting defendant Alcan's Rule 6-2(7) application (opposed by the First Nation plaintiffs, consented to by both Crowns) to add the federal and provincial Crowns as defendants, while declining the federal Crown's request to compel the plaintiffs to plead formal declaratory relief and declining the plaintiffs' request for advance costs (procedural_outcome = INTERIM_OR_PROCEDURAL; merits water_user_outcome = unclear).",
+    "respondent_type": "company_or_developer",
+    "water_relevance": "WATER_RESOURCE_OR_ENV",
+    "water_user_outcome": "unclear"
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_AD9A8526FB",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "681dae360a425d6f460d46ac79e98b604f7952780ff419a105e4d1759364a95c",
+  "prompt_sha256": "1682d5f0e682baba427c1093dc90819ff16cf6830fb39127784c579b6a45a9ae",
+  "started_at": "2026-12-01T16:59:50.282474+00:00",
+  "completed_at": "2026-12-01T17:00:34.615640+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "company_or_developer",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "An important regulatory measure in the management of the fishery is the establishment each year of the Total Allowable Catch [TAC], which limits the amount of elver harvested from rivers in any particular year.",
+        "section": "I. Overview, para 2"
+      },
+      {
+        "quote": "For the reasons that follow, I am dismissing the applicants’ motion, with the exception that I am ordering that the underlying application proceed as a specially managed proceeding under Rule 384.",
+        "section": "I. Overview, para 5"
+      },
+      {
+        "quote": "As for the Attorney General’s motion, I am granting it as well in part, so as to strike the relief measures 4, 5 and 6 in the underlying application for judicial review.",
+        "section": "IV. Conclusion, para 49"
+      }
+    ],
+    "false_positive_trigger": "NONE",
+    "governance_cat": "fisheries_water",
+    "hr_or_indigenous_framing": false,
+    "procedural_outcome": "INTERIM_OR_PROCEDURAL",
+    "rationale": "This Federal Court decision concerns commercial fisheries regulation under the Fisheries Act—specifically, judicial review of the Minister's 2024 Total Allowable Catch (TAC) decision for harvesting juvenile American eels (elvers) in Maritime rivers—placing it in WATER_RESOURCE_OR_ENV and fisheries_water, with no household or municipal water service issue. On cross-motions prior to a merits hearing, the Court dismissed all substantive interim/injunctive relief sought by the commercial fishery applicants (granting only case management under Rule 384), granted in part the Attorney General's motion to strike mandamus-style supervisory remedies while exercising discretion under Borowski to let the moot TAC judicial review proceed on the merits, and awarded $1,500 in mixed-success costs to the Attorney General. Although Indigenous participation in the commercial elver fishery is mentioned as background policy context, no s. 35 Aboriginal/treaty right, Crown fiduciary duty, Charter right, or human right to water is invoked.",
+    "respondent_type": "federal_or_provincial_crown",
+    "water_relevance": "WATER_RESOURCE_OR_ENV",
+    "water_user_outcome": "not_applicable"
+  }
+}

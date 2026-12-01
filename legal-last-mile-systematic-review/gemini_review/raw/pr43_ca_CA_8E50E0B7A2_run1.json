@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_8E50E0B7A2",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "8117ab2cd29804249c7ad36118669886d5edd1a060d31df8656d16d437829d43",
+  "prompt_sha256": "7ad77744aed23453353205f8c67ab97a5ced51d9c799a902b2d1de680c3cdf8f",
+  "started_at": "2026-12-01T17:09:14.003098+00:00",
+  "completed_at": "2026-12-01T17:09:51.148318+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "individual_household_or_tenant",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "In or about April 24, 2012, a cold-water pipe fitting attached to a braided supply line and in turn connected to a faucet which was installed in the bathroom of the plaintiffs' home failed, which resulted in water ingress and damage.",
+        "section": "Introduction, para 2"
+      },
+      {
+        "quote": "The plaintiffs bring this application for judgment against Kardash seeking a declaration that Kardash breached the Sale of Goods Act, R.S.B.C. 1996, c. 410 or alternatively, breached the common law warranties of fitness and merchantability",
+        "section": "Introduction, para 3"
+      },
+      {
+        "quote": "Accordingly the plaintiffs' claim for judgment against Kardash Plumbing is dismissed with costs to Kardash.",
+        "section": "The Application of a Common Law Warranty, para 35"
+      }
+    ],
+    "false_positive_trigger": "indoor_plumbing_or_slip_fall",
+    "governance_cat": "not_water_related",
+    "hr_or_indigenous_framing": false,
+    "procedural_outcome": "LOSS",
+    "rationale": "This is a private construction/product-warranty dispute between homeowners and a private plumbing subcontractor under the BC Sale of Goods Act and common law warranties of fitness after an indoor bathroom faucet pipe fitting failed eight years after installation and caused indoor water damage. It does not concern municipal/community water supply, water service access, sewage/drainage governance, burst municipal water mains, or water resources; the naive match was triggered by indoor plumbing failure and 'Plumbing' in the defendant's corporate name. The homeowners' summary trial application for liability judgment against Kardash Plumbing Ltd. was dismissed with costs for lack of contractual privity, inapplicability of the Sale of Goods Act to a services subcontract, and failure to prove a breach of warranty.",
+    "respondent_type": "company_or_developer",
+    "water_relevance": "NOT_WATER_RELATED",
+    "water_user_outcome": "not_applicable"
+  }
+}

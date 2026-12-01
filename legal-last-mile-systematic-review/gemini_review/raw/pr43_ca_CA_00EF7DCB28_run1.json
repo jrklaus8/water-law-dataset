@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_00EF7DCB28",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "c54dcda37e8464ffa4dd1c04a7e2e44ed46175b5013212685654671dba86d31e",
+  "prompt_sha256": "b2e70c3df6e619e4f06f552bb1ff7cbd6919647486350994b216aa42d57fa09b",
+  "started_at": "2026-12-01T16:58:42.122166+00:00",
+  "completed_at": "2026-12-01T16:59:32.832406+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "company_or_developer",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "This trial concerns damage caused to the plaintiffs' property and houseboat business located on Mara Lake within the District of Sicamous (\"District\"), that was flooded when nearby Sicamous Creek overflowed its banks on June 23rd and 24th, 2012 (\"2012 Flood\").",
+        "section": "Introduction, para 1"
+      },
+      {
+        "quote": "The plaintiffs' claims are grounded in nuisance, negligence, and under s. 21 of the Water Act.",
+        "section": "Introduction, para 2"
+      },
+      {
+        "quote": "Having considered counsel's submissions, on a balance of probabilities, and exercising my discretion, I have been persuaded to admit Dr. Church's report in its entirety, without redaction.",
+        "section": "Discussion, para 36"
+      }
+    ],
+    "false_positive_trigger": "NONE",
+    "governance_cat": "flooding",
+    "hr_or_indigenous_framing": false,
+    "procedural_outcome": "INTERIM_OR_PROCEDURAL",
+    "rationale": "This decision is a mid-trial evidentiary ruling on the admissibility of an expert fluvial geomorphology and hydrology report in an action brought by commercial houseboat enterprises and property owners against the Province of British Columbia, the District of Sicamous, and adjacent landowners for property damage caused when Sicamous Creek overflowed its banks in the 2012 Flood, allegedly exacerbated by 1998 creek remediation works and a bridge reinstallation, under nuisance, negligence, and s. 21 of the Water Act. It substantively concerns riverine flooding and creek channel works (WATER_RESOURCE_OR_ENV / flooding) rather than household drinking-water or sanitation service access. Because the ruling solely admits the plaintiffs' expert report into evidence while deferring weight and merits liability to the conclusion of trial, procedural_outcome is INTERIM_OR_PROCEDURAL and water_user_outcome is not_applicable.",
+    "respondent_type": "federal_or_provincial_crown",
+    "water_relevance": "WATER_RESOURCE_OR_ENV",
+    "water_user_outcome": "not_applicable"
+  }
+}

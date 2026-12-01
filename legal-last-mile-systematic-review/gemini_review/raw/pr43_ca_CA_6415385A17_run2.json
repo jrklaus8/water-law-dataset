@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_6415385A17",
+  "run": 2,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "0c30ca11d060745ffb35f3b353cab5b74b725b445722e82194ca413c72298d2f",
+  "prompt_sha256": "05c5ba7ad59fb6f5b2abbb1a4d30df1bd639f9151384c876f6a6e7aa7178ab0b",
+  "started_at": "2026-12-01T17:15:17.821179+00:00",
+  "completed_at": "2026-12-01T17:16:02.660505+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "company_or_developer",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "Shelburne Elver Limited (Shelburne) appeals a decision of the Federal Court (2023 FC 1166, per Justice Elizabeth Walker, as she then was) that dismissed Shelburne’s application for judicial review of a decision of the Minister of Fisheries, Oceans and the Canadian Coast Guard (the Minister) to reduce Shelburne’s quota for elver fishing in 2022 by 13.7%, compared to previous years, without financial compensation (the Decision).",
+        "section": "para 1"
+      },
+      {
+        "quote": "Moreover, Shelburne does not take issue with the general aim of reducing quotas for non-indigenous elver fishers in order to make room for increased quotas for First Nations, and even to do so without compensation.",
+        "section": "para 7"
+      },
+      {
+        "quote": "Despite the able submissions of counsel for the appellant, the appeal will be dismissed with costs.",
+        "section": "para 10"
+      }
+    ],
+    "false_positive_trigger": "NONE",
+    "governance_cat": "fisheries_water",
+    "hr_or_indigenous_framing": true,
+    "procedural_outcome": "LOSS",
+    "rationale": "This Federal Court of Appeal decision concerns a commercial fishing licensee's judicial review challenge to a Ministerial decision reducing its 2022 elver fishing quota by 13.7% without financial compensation in order to reallocate quota to First Nations fishers. It falls squarely under WATER_RESOURCE_OR_ENV and fisheries_water rather than domestic/municipal water service access. The appellant company lost its appeal with costs; constitutional First Nations fishing rights framing was raised in the background and by the intervener (though excluded procedurally as a new issue on appeal), and water_user_outcome is not_applicable as this is a commercial fishery quota dispute rather than a household/community water service or protection claim.",
+    "respondent_type": "federal_or_provincial_crown",
+    "water_relevance": "WATER_RESOURCE_OR_ENV",
+    "water_user_outcome": "not_applicable"
+  }
+}

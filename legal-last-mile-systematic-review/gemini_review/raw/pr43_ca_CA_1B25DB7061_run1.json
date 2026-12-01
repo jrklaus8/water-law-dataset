@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_1B25DB7061",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "46536ea4b5cb9465087d2b698bc197426ee2e840cdee7b2e70f2ec2acc439178",
+  "prompt_sha256": "c4bad1e18d9911b2e5cb3b962fe2d70ad56ad5c80adf341e180925d72a7fc452",
+  "started_at": "2026-12-01T17:02:19.153987+00:00",
+  "completed_at": "2026-12-01T17:06:49.301327+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "company_or_developer",
+    "confidence": "medium",
+    "evidence_quotes": [
+      {
+        "quote": "Grosvenor seeks compensation, over and above the amount paid by the District, in respect of the expropriation of statutory rights of way registered on title to four properties owned by Grosvenor.",
+        "section": "BACKGROUND, para 3"
+      },
+      {
+        "quote": "The circumstances giving rise to this litigation concern a significant infrastructure project, referred to as the \"Fraser Sewer Area Outstanding Right of Way Project\".",
+        "section": "FACTS, para 6"
+      },
+      {
+        "quote": "In applying these factors to the present application, I have determined that, for the reasons outlined, this is not a case in which the exercise of discretion is warranted. Accordingly, the application is dismissed.",
+        "section": "CONCLUSION, para 69"
+      }
+    ],
+    "false_positive_trigger": "NONE",
+    "governance_cat": "sanitation_sewage",
+    "hr_or_indigenous_framing": false,
+    "procedural_outcome": "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+    "rationale": "The underlying litigation arises out of the Greater Vancouver Sewerage and Drainage District's expropriation of statutory rights of way across four commercial properties for a regional municipal sewage infrastructure project (\"Fraser Sewer Area Outstanding Right of Way Project\", requiring acquisition of interests in over 100 properties). Although the dispositive issue on this application is procedural—whether to extend the 10-day deadline under the Compensation Action Procedure Rule to serve a Notice of Civil Claim seeking additional expropriation compensation—the dispute directly concerns municipal/regional sewage infrastructure land acquisition and project budget finality (coded WATER_SERVICE_ACCESS / sanitation_sewage with medium confidence given the purely procedural/expropriation focus). Because the claimant is a commercial landowner disputing expropriation valuation rather than a water/sewage service user, water_user_outcome is not_applicable, and the dismissal of its application to validate late service effectively bars the claim on procedural grounds.",
+    "respondent_type": "water_utility",
+    "water_relevance": "WATER_SERVICE_ACCESS",
+    "water_user_outcome": "not_applicable"
+  }
+}

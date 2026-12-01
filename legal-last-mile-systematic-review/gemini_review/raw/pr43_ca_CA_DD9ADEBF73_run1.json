@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_DD9ADEBF73",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "2edc4d9b4369c976f4170528a2e9b0310149ba0d8abaa7dcab7670f3a053c8b3",
+  "prompt_sha256": "8f82065338a8d5bc4a3ba1179be9e8071affda7a535a02d3d621edfbb91044ef",
+  "started_at": "2026-12-01T16:54:33.208627+00:00",
+  "completed_at": "2026-12-01T16:55:14.550887+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "company_or_developer",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "This is a complex action arising from the design, construction, and partial financing of the North Shore Wastewater Treatment Plant. Acciona claims damages against the GVS&DD in excess of $250 million for breach of various contractual obligations, including for wrongfully terminating the Project Agreement (the \"PA\").",
+        "section": "I.B. Overview of the Litigation, para 6"
+      },
+      {
+        "quote": "For these reasons, the case plan order will be amended to change the obligation of ongoing document production from every four months to every six months.",
+        "section": "I.I. Conclusion on Case Plan Order, para 84"
+      },
+      {
+        "quote": "For these reasons, I will order that within eight weeks, or such other deadline as counsel agree, the GVS&DD must amend its list of documents to include all documents in AECOM's possession that are accessible to the GVS&DD under s. 5.1 of the professional services agreement that could be used by any party of record to prove or disprove a material fact.",
+        "section": "II.D. Conclusion on the AECOM Documents, para 120"
+      }
+    ],
+    "false_positive_trigger": "NONE",
+    "governance_cat": "water_infrastructure_contract",
+    "hr_or_indigenous_framing": false,
+    "procedural_outcome": "INTERIM_OR_PROCEDURAL",
+    "rationale": "This chambers decision resolves pre-trial case management and document discovery applications in a major breach-of-contract lawsuit between design-build contractor Acciona Wastewater Solutions LP and the Greater Vancouver Sewerage and Drainage District (GVS&DD) arising out of the termination of the Project Agreement to design, construct, and partially finance the North Shore Wastewater Treatment Plant. Because it substantively concerns municipal/regional wastewater treatment infrastructure procurement and construction, it falls under WATER_SERVICE_ACCESS and specifically water_infrastructure_contract. The ruling is interlocutory/procedural (dismissing GVS&DD's trial adjournment application, extending rolling document production from four to six months, and ordering GVS&DD to list accessible project files held by its consulting engineer AECOM), and involves a commercial contractor rather than a household or end water user.",
+    "respondent_type": "water_utility",
+    "water_relevance": "WATER_SERVICE_ACCESS",
+    "water_user_outcome": "not_applicable"
+  }
+}

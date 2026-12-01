@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_8E18959A00",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "620aedbf1886da436c4f5bb899691aac78c40599a73b93550295719e2a73881f",
+  "prompt_sha256": "8c0cc6c653236e3b844f14fa7091115fbcef19fc055c30c9fdad8c69c7408a37",
+  "started_at": "2026-12-01T17:10:38.183006+00:00",
+  "completed_at": "2026-12-01T17:14:16.488895+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "water_utility",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "Broadly speaking, this case centres around the installation of a septic system on property owned by the defendant, Mr. Lavigne, and his wife, Kelly Lavigne.",
+        "section": "Introduction"
+      },
+      {
+        "quote": "Despite my concerns with the reasonableness of the Septic Company's conduct throughout this dispute, I accept that it was entitled to and needed to excavate to inspect the septic system that the Lavignes had installed and buried.",
+        "section": "Analysis of the Legal Issues"
+      },
+      {
+        "quote": "I order the Septic Company to enable to the Lavigne septic service on payment of $50, plus payment of the damages I have already assessed.",
+        "section": "Analysis of the Legal Issues"
+      }
+    ],
+    "false_positive_trigger": "NONE",
+    "governance_cat": "connection_refusal",
+    "hr_or_indigenous_framing": false,
+    "procedural_outcome": "PARTIAL",
+    "rationale": "This residential wastewater/septic service dispute concerns the installation and inspection of a homeowner's septic system, the developer-owned community septic utility's installation of a curb-stop shutoff valve to disconnect the property, its builders lien for excavation/disconnection costs, and its refusal to enable sewage service unless $18,091.25 was paid. On summary trial of the claim and counterclaim, success was divided: the utility was awarded $4,620 (and a builders lien in that reduced amount) for necessary inspection excavation, while the court held the disconnection/curb-stop valve and extra fee demands were unreasonable and ordered the utility to enable septic service upon payment of the standard $50 turn-on fee plus the $4,620 assessment.",
+    "respondent_type": "individual",
+    "water_relevance": "WATER_SERVICE_ACCESS",
+    "water_user_outcome": "partial"
+  }
+}

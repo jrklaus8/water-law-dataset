@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_CB6554643C",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "2d4357f34456c1c0c486204ae691cad8b1ac04e8ecdb2e8f3358ead064126172",
+  "prompt_sha256": "455d8d91b9781895742c07cee1ee597f4772d64ceb9d022d830f32ba5a75468f",
+  "started_at": "2026-12-01T17:14:16.548900+00:00",
+  "completed_at": "2026-12-01T17:14:58.619146+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "individual_household_or_tenant",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "It was undisputed that between September 3, 2024 and September 18, 2024, the rental unit had no clean water. Construction crews working on new condo construction adjacent to the rental unit mistakenly installed a temporary bypass connecting the building’s water supply to its irrigation system, contaminating the water for the entire building.",
+        "section": "Substantial interference, para 3"
+      },
+      {
+        "quote": "In the application, the Tenant also claims that the Landlord withheld vital services due to the lack of clean water between September 3, 2024 and September 18, 2024.",
+        "section": "Withheld vital services, para 13"
+      },
+      {
+        "quote": "Section 21(1) of the Act does not apply to disrepair or a maintenance issue. The wording of the provision shows it is intended to address the situation where a landlord deliberately interferes with or withholds a vital service.",
+        "section": "Withheld vital services, para 16"
+      }
+    ],
+    "false_positive_trigger": "NONE",
+    "governance_cat": "water_quality",
+    "hr_or_indigenous_framing": true,
+    "procedural_outcome": "LOSS",
+    "rationale": "Residential tenancy dispute before the Ontario Landlord and Tenant Board concerning a 15-day domestic water contamination incident in a condominium rental unit caused by adjacent construction crews cross-connecting the building's water supply with its irrigation system. The tenant alleged substantial interference and withholding of vital services under the Residential Tenancies Act, 2006 (invoking the statutory vital-service duty). The Board dismissed the tenant's application on the merits because the contamination was caused by a third-party builder, the condominium corporation acted diligently to test, flush, disinfect and restore clean water, and the landlord did not deliberately withhold a vital service.",
+    "respondent_type": "landlord_or_strata",
+    "water_relevance": "WATER_SERVICE_ACCESS",
+    "water_user_outcome": "utility_or_state_win"
+  }
+}

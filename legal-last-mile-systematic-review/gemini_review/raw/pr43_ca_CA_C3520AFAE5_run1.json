@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_C3520AFAE5",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "79960a8fb8d8fc7f58328cd38fad3c0b3a14cb78a4e5c00e7ac649a7ac9de80d",
+  "prompt_sha256": "3c446b7f2336a444513b617b572be8d1137bea2cc5f74a282d6d302cf65649bf",
+  "started_at": "2026-12-01T17:00:51.591117+00:00",
+  "completed_at": "2026-12-01T17:01:42.371985+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "indigenous_first_nation",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "The Applicants seek judicial review of the February 17, 2023 decision [Decision] of the Minister of Fisheries, Oceans and the Canadian Coastguard [Minister] declining to renew 15 aquaculture licences for Atlantic salmon fish farms in the Discovery Islands in British Columbia.",
+        "section": "I. Overview"
+      },
+      {
+        "quote": "I agree with the parties that the Minister owed a duty to consult to the Nations. I find that the Minister met this duty, which was in the middle of the spectrum rather than the high end.",
+        "section": "VIII. Analysis"
+      },
+      {
+        "quote": "The applications for judicial review are dismissed.",
+        "section": "I. Overview"
+      }
+    ],
+    "false_positive_trigger": "NONE",
+    "governance_cat": "fisheries_water",
+    "hr_or_indigenous_framing": true,
+    "procedural_outcome": "LOSS",
+    "rationale": "Consolidated judicial review applications brought by We Wai Kai Nation, Wei Wai Kum First Nation and three commercial aquaculture operators (Mowi, Cermaq and Grieg) challenging the Minister of Fisheries, Oceans and the Canadian Coast Guard's refusal under s. 7 of the Fisheries Act to renew 15 open-net pen Atlantic salmon aquaculture licences in the Discovery Islands, British Columbia, enacted as a precautionary measure to protect wild Fraser River salmon. The dispute concerns marine fisheries/aquaculture licensing and aquatic ecosystem conservation rather than domestic or municipal water service access (WATER_RESOURCE_OR_ENV / fisheries_water). Section 35 Aboriginal rights and title, the honour of the Crown and the duty to consult were central issues (hr_or_indigenous_framing = true). The Federal Court found the Minister met the duty to consult and procedural fairness obligations and dismissed the applications (LOSS / utility_or_state_win).",
+    "respondent_type": "federal_or_provincial_crown",
+    "water_relevance": "WATER_RESOURCE_OR_ENV",
+    "water_user_outcome": "utility_or_state_win"
+  }
+}

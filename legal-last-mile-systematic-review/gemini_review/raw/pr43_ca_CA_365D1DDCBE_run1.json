@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_365D1DDCBE",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "eaeecd475e60f08d1adadd290eebfe4d3ed5a6ad9b531b6f62c8311615936370",
+  "prompt_sha256": "86f9a2bbb3f87a125c88b87539be98cfa2ec40ced4d6e8b7f9577182f373037e",
+  "started_at": "2026-12-01T17:00:51.581939+00:00",
+  "completed_at": "2026-12-01T17:01:40.223166+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "company_or_developer",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "The underlying proceeding is a complex civil action arising from the design, construction, and partial financing of the North Shore Wastewater Treatment Plant (\"NSWTP\"). Acciona was the designer/builder of the facility.",
+        "section": "I. INTRODUCTION"
+      },
+      {
+        "quote": "My review of the affidavit evidence and the sample set of documents satisfies me that, with some exceptions, the legal advice privilege the GVS&DD asserts over third-party communications with the Expert Advisors is valid.",
+        "section": "II. LEGAL ADVICE PRIVILEGE - C. Analysis"
+      },
+      {
+        "quote": "In short, the in-contract negotiations were integral to the administration of the PA and not directed toward resolving reasonably anticipated litigation. Accordingly, they are not subject to settlement privilege.",
+        "section": "III. SETTLEMENT PRIVILEGE - C. Analysis"
+      }
+    ],
+    "false_positive_trigger": "NONE",
+    "governance_cat": "water_infrastructure_contract",
+    "hr_or_indigenous_framing": false,
+    "procedural_outcome": "PARTIAL",
+    "rationale": "Interlocutory document-discovery and privilege ruling in a civil action arising from the design, construction, partial financing, and termination of the Project Agreement for Metro Vancouver's North Shore Wastewater Treatment Plant (NSWTP). Because the dispute concerns a public municipal wastewater treatment infrastructure contract between the private design-build contractor (Acciona) and the regional sewerage utility (GVS&DD), it is classified as WATER_SERVICE_ACCESS under water_infrastructure_contract, with water_user_outcome = not_applicable. On this privilege application (reviewing a 38-document sample; text truncated at para. 130 during the Part IV case-by-case privilege analysis), Acciona achieved partial success: the court upheld most of GVS&DD's legal advice privilege claims over integrated-team communications with external technical/financial advisors (AECOM and Deloitte), ordered production or redacted production of several non-privileged or severable documents, and rejected GVS&DD's settlement privilege claim over in-contract commercial/technical negotiations.",
+    "respondent_type": "water_utility",
+    "water_relevance": "WATER_SERVICE_ACCESS",
+    "water_user_outcome": "not_applicable"
+  }
+}

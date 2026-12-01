@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_00A4F1B69A",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "0baa136d8aa940ccfcc0bdd3cafa8039b6094c507d7226dc54220e90e59dc7d4",
+  "prompt_sha256": "23e5bd91718067f43c2936af7019316b88df00de16d74312f8fea229aa472d88",
+  "started_at": "2026-12-01T16:52:23.259414+00:00",
+  "completed_at": "2026-12-01T16:53:07.090664+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "company_or_developer",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "L.L. Fisheries Limited started this action for breach of contract against Richard Atkinson, a fisher and holder of lobster and herring licences.",
+        "section": "BACKGROUND"
+      },
+      {
+        "quote": "The issues before this court involve the interpretation of regulations made under the Fisheries Act. Regulations are governed by the same interpretive principles.",
+        "section": "DETERMINATION OF A QUESTION OF LAW"
+      },
+      {
+        "quote": "Clause 2 of the 2014 agreement, stipulating that the Defendant must provide the Plaintiff with the full market value of the licence if he transfers it, is a controlling clause that violates the prohibition against controlling agreements.",
+        "section": "CONCLUSION"
+      }
+    ],
+    "false_positive_trigger": "NONE",
+    "governance_cat": "fisheries_water",
+    "hr_or_indigenous_framing": false,
+    "procedural_outcome": "PARTIAL",
+    "rationale": "This decision substantively concerns commercial fisheries governance and licensing under the federal Fisheries Act and DFO's Independence of the Inshore Fleet / Fleet Separation policies (water_relevance = WATER_RESOURCE_OR_ENV; governance_cat = fisheries_water), with no household or municipal water service access element. Corporate plaintiff L.L. Fisheries Limited sued an individual inshore lobster and herring licence holder for breach of contract and brought two interlocutory motions: (1) summary judgment on the pleadings to dismiss the defendant's counterclaim, which succeeded in striking the unlawful interference with economic relations claim while allowing inducing breach of contract to proceed; and (2) a Rule 12 determination of a question of law, on which the Court proceeded over the defendant's objection to timing but ruled against the plaintiff on the merits by holding that Clause 2 of the 2014 agreement is a prohibited controlling agreement under the Fisheries Act regulations (procedural_outcome = PARTIAL). Because the dispute is strictly between private commercial actors rather than a water user and a state/utility/landlord provider, water_user_outcome is not_applicable.",
+    "respondent_type": "individual",
+    "water_relevance": "WATER_RESOURCE_OR_ENV",
+    "water_user_outcome": "not_applicable"
+  }
+}

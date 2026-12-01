@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_4067F2FB63",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "38d37f4cdad96d7589e2be561dd2df38a81a9f8c2b76029f48145896bc315821",
+  "prompt_sha256": "6e4ded0d5233d8e52af5624047ebb41164be185755dfd9871afa7d3103c05871",
+  "started_at": "2026-12-01T17:14:16.559717+00:00",
+  "completed_at": "2026-12-01T17:15:08.416797+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "company_or_developer",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "In June 2012, the Sicamous Creek escaped its banks and flowed into property owned by Vinco Holdings Ltd. (Vinco).",
+        "section": "Background"
+      },
+      {
+        "quote": "The second element of contest concerns the plaintiffs' amendments that would, if allowed, plead that the District of Sicamous designed alterations to Sicamous Creek that it knew or ought to have known would result in the flood.",
+        "section": "Background"
+      },
+      {
+        "quote": "I will give leave to the plaintiffs to amend their pleadings in the form they seek.",
+        "section": "Conclusion"
+      }
+    ],
+    "false_positive_trigger": "NONE",
+    "governance_cat": "flooding",
+    "hr_or_indigenous_framing": false,
+    "procedural_outcome": "INTERIM_OR_PROCEDURAL",
+    "rationale": "This decision concerns a pre-trial interlocutory application for leave to amend pleadings in a tort action arising from the June 2012 flooding of Sicamous Creek, which damaged a commercial marina property and disrupted a houseboat rental business. The plaintiffs (marina/landholding corporations and houseboat limited partnerships) sought to plead relational contractual economic loss and allege that the District of Sicamous negligently designed and directed creek and bridge remediation work following an earlier 1997 flood. Because the dispute substantively involves riverine flooding and municipal/provincial creek flood-remediation works rather than domestic or municipal drinking-water/wastewater service, it is classified as WATER_RESOURCE_OR_ENV under flooding. The court granted leave to amend the pleadings pending trial (an interim procedural ruling, with no human rights or Indigenous framing).",
+    "respondent_type": "municipality",
+    "water_relevance": "WATER_RESOURCE_OR_ENV",
+    "water_user_outcome": "not_applicable"
+  }
+}

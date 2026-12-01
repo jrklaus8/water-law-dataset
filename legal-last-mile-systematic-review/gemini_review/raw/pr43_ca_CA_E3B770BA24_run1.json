@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_E3B770BA24",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "e32da2a1b7ece5cbaa4db347c91caba1ef621f6d091bc7b248310e113b0792d3",
+  "prompt_sha256": "eca45bcc3d2263c84984b17b83d000f9ba9931fd0be7ec4c519e9f36b9aee766",
+  "started_at": "2026-12-01T16:59:50.307323+00:00",
+  "completed_at": "2026-12-01T17:00:30.330817+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "indigenous_first_nation",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "This is a motion by Homalco First Nation (“Homalco”), for an order to be added as a respondent, pursuant to Rules 104(1)(b) and 303(1) of the Federal Courts Rules, SOR/98-106 (“Rules”) with full rights of participation in four consolidated applications for judicial review.",
+        "section": "I. Overview"
+      },
+      {
+        "quote": "The underlying consolidated applications for judicial review challenge the February 17, 2023, decision (“the 2023 Decision”) of the Minister of Fisheries, Oceans and the Canadian Coast Guard (“the Minister”) refusing to reissue finfish aquaculture licences for 15 sites in the Discovery Islands in British Columbia.",
+        "section": "II. Background"
+      },
+      {
+        "quote": "Laich-kwil-tach, who was not an applicant in 2021, also seeks a declaration that the decision is inconsistent with the honour of the Crown and constitutes a breach of Canada’s duty to consult and accommodate the Aboriginal rights and title of the Laich-kwil-tach.",
+        "section": "II. Background"
+      }
+    ],
+    "false_positive_trigger": "NONE",
+    "governance_cat": "fisheries_water",
+    "hr_or_indigenous_framing": true,
+    "procedural_outcome": "INTERIM_OR_PROCEDURAL",
+    "rationale": "This Federal Court decision rules on an interlocutory motion by Homalco First Nation seeking joinder as a respondent or leave to intervene in four consolidated judicial review applications brought by We Wai Kai Nation, Wei Wai Kum First Nation (collectively Laich-kwil-tach Nation), and three aquaculture operators challenging the Minister of Fisheries, Oceans and the Canadian Coast Guard's refusal to reissue section 7 Fisheries Act finfish aquaculture licences in the Discovery Islands, BC. Because the dispute concerns marine aquaculture licensing and wild Pacific salmon conservation rather than domestic/municipal drinking water or sanitation services, it is classified as WATER_RESOURCE_OR_ENV under fisheries_water. Section 35 Aboriginal rights and title, the honour of the Crown, the duty to consult, and UNDRIP are explicitly invoked. Associate Judge Coughlan dismissed Homalco's procedural motion for joinder and intervention, leaving the underlying judicial review applications to proceed on the merits (coded INTERIM_OR_PROCEDURAL; water_user_outcome is not_applicable given the interlocutory procedural posture with competing First Nations positions).",
+    "respondent_type": "federal_or_provincial_crown",
+    "water_relevance": "WATER_RESOURCE_OR_ENV",
+    "water_user_outcome": "not_applicable"
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_B973C67A90",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "8689e7e68c289ae400c7f815d82f1cc9f88a5e62c212a09a715a0337589a1036",
+  "prompt_sha256": "ab96c2f02ca359c10fbf54ce0d051f6a7492fff6338d3975bd51850935658668",
+  "started_at": "2026-12-01T17:06:49.371825+00:00",
+  "completed_at": "2026-12-01T17:07:25.554192+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "individual_household_or_tenant",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "[1] The petitioners seek a declaration of an easement over neighbouring lands owned by the respondents allowing them continued access to and use of a potable water system.",
+        "section": "Introduction"
+      },
+      {
+        "quote": "[30] Following the mediation, the petitioners continued to receive potable water from the Water System. In January 2017, the respondents notified them that the water supply to Lot 1 would be terminated prompting the petitioners to launch this petition on May 4, 2017.",
+        "section": "The Dispute"
+      },
+      {
+        "quote": "3. Barring further court orders, the respondents are at liberty to disconnect and terminate the water supply to Lot 1 from Lot 2 on January 1, 2018, or anytime thereafter.",
+        "section": "Disposition"
+      }
+    ],
+    "false_positive_trigger": "NONE",
+    "governance_cat": "connection_refusal",
+    "hr_or_indigenous_framing": false,
+    "procedural_outcome": "LOSS",
+    "rationale": "This petition substantively concerns domestic drinking-water access and impending disconnection of a shared potable water pipe system supplying residences on the petitioners' parcel (Lot 1) across a neighbouring family estate parcel (Lot 2). Following an estate mediation agreement and releases, the respondent sibling executors notified the petitioners that potable water supply through Lot 2 would be terminated. The Court dismissed the petition with costs, holding that no express, implied-necessity or estoppel-based water easement existed because the petitioners could feasibly construct their own gravity-fed water line across their adjacent parcel (Lot 7), and that the signed releases barred the claim, granting only a temporary transition period before disconnection. Because the dispute is strictly between private neighbouring landowners/estate executors rather than against a municipality, utility, Crown or landlord, water_user_outcome is coded not_applicable.",
+    "respondent_type": "individual",
+    "water_relevance": "WATER_SERVICE_ACCESS",
+    "water_user_outcome": "not_applicable"
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_0C6ED6E41F",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "86197b833cd7492d02a3f691215df4626a3b7db9ae89abf9c6d85815bf502995",
+  "prompt_sha256": "a775fccb3c743b70dd937faf38d8c64708230e399421ad6468bc9f6633b687ef",
+  "started_at": "2026-12-01T17:10:38.185884+00:00",
+  "completed_at": "2026-12-01T17:11:25.147291+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "company_or_developer",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "The Sakwi Creek Hydro project is a run-of-river hydroelectric project located on Sakwi Creek near Agassiz, British Columbia.",
+        "section": "II. Background, para. 3"
+      },
+      {
+        "quote": "The plaintiff, who lives about 1.5 kilometers from the project, claims that the turbine emits a high-pitched sound that gives rise to an unreasonable and substantial interference with the use and enjoyment of his property.",
+        "section": "II. Background, para. 4"
+      },
+      {
+        "quote": "The appeal was allowed, but only to the extent that the plaintiff's claim against the four non-Sakwi defendants was dismissed in its entirety.",
+        "section": "Summary"
+      }
+    ],
+    "false_positive_trigger": "NONE",
+    "governance_cat": "hydroelectric_dam",
+    "hr_or_indigenous_framing": false,
+    "procedural_outcome": "PARTIAL",
+    "rationale": "This appeal concerns a private tort action (nuisance, negligence, Rylands v. Fletcher and unjust enrichment) brought by a neighbouring rural resident regarding high-pitched turbine noise from a run-of-river hydroelectric project on Sakwi Creek. Because it concerns the operation and neighbourhood impacts of a hydropower facility rather than household or municipal drinking-water or wastewater service access, it falls under WATER_RESOURCE_OR_ENV and hydroelectric_dam (though the specific complaint is acoustic noise and the appeal turns on Rule 9-6 summary judgment regarding limited partner/corporate liability and Limitation Act discoverability). The corporate/partnership appellants succeeded in part: the Court of Appeal dismissed the action in its entirety against the four non-Sakwi defendants, but upheld the chambers judge's refusal to summarily dismiss the negligence and unjust enrichment claims as statute-barred against the remaining project owner/operator defendants. No human rights, Charter or Aboriginal/treaty water rights framing is invoked, and water_user_outcome is not_applicable as this is a neighbour noise nuisance dispute against private power producers rather than a water service or water protection claim.",
+    "respondent_type": "individual",
+    "water_relevance": "WATER_RESOURCE_OR_ENV",
+    "water_user_outcome": "not_applicable"
+  }
+}

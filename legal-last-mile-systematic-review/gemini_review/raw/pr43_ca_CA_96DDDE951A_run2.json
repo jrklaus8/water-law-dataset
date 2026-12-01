@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_96DDDE951A",
+  "run": 2,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "2e414fad9f1096ace866b16cde2b0e508896d6a7064384c1ad80937f03fc1e63",
+  "prompt_sha256": "fcd03c388409d0c2a5841c526524ff7cfed43a11518ae58076514de2022554da",
+  "started_at": "2026-12-01T17:15:17.829039+00:00",
+  "completed_at": "2026-12-01T17:20:45.182679+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "company_or_developer",
+    "confidence": "medium",
+    "evidence_quotes": [
+      {
+        "quote": "The defendants allege that the parties entered into an agreement for settlement of the underlying litigation in this matter at a mediation that took place December 18, 2019.",
+        "section": "I. Introduction"
+      },
+      {
+        "quote": "For the reasons that follow, I conclude that the parties did not reach agreement on all the essential terms. In particular, they did not reach an agreement to transfer the bocaccio and skate quotas claimed by the plaintiff, or on the security required for the payments to be made by the defendants.",
+        "section": "IV. Discussion and Analysis"
+      },
+      {
+        "quote": "The application of the defendants to enforce the settlement agreement is dismissed.",
+        "section": "V. Conclusion"
+      }
+    ],
+    "false_positive_trigger": "surname_or_party_name",
+    "governance_cat": "not_water_related",
+    "hr_or_indigenous_framing": false,
+    "procedural_outcome": "WIN",
+    "rationale": "This decision is a severed civil trial on common-law contract formation and civil evidence (adverse inferences), adjudicating solely whether an enforceable verbal settlement agreement was reached at a mediation between two private commercial corporations (Govorcin Fisheries Ltd. and Medanic Fisheries Ltd.). Although the corporate party names contain \"Fisheries\" (triggering keyword matching) and their underlying joint-venture breakup involves two commercial ocean fishing vessels, real estate/vessel mortgages, $5,000,000 in deferred payments, and DFO commercial fishing quotas (bocaccio, skate, and sablefish), the word \"water\" never appears in the judgment and no water-resource, environmental, or public fisheries regulation issue is adjudicated. Confidence is set to medium given the tangential presence of commercial fishing quotas as an unagreed settlement term. The plaintiff company prevailed (\"WIN\"), as the court dismissed the defendant companies' application to enforce the alleged settlement and awarded costs to the plaintiff.",
+    "respondent_type": "company_or_developer",
+    "water_relevance": "NOT_WATER_RELATED",
+    "water_user_outcome": "not_applicable"
+  }
+}

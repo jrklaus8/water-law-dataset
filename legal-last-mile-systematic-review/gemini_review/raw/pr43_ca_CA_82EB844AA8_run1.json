@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_82EB844AA8",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "f9d689d64baa467486e259ec7decabcae41e14ebbff4e2fe7346ff121a185072",
+  "prompt_sha256": "a51546de547c16a877213e2fdd87463f59f2272791c6e0ac2a23bea6b6685d66",
+  "started_at": "2026-12-01T16:52:23.230385+00:00",
+  "completed_at": "2026-12-01T16:53:14.364818+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "other_or_unclear",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "The petitioner is a non-profit Housing Cooperative (the \"Co-op\") providing members with affordable housing accommodation in the nature of apartments and townhouses at 675 Noons Creek Drive, Port Moody, British Columbia (\"Noons Creek\").",
+        "section": "para 1"
+      },
+      {
+        "quote": "The petitioner seeks an order for immediate possession of Unit 25 and judgment for unpaid housing charges together with damages resulting from over holding of Unit 25.",
+        "section": "para 4"
+      },
+      {
+        "quote": "I am satisfied that the respondent's membership was not terminated in accordance with the Co-ops obligations to accord the respondent the benefit of natural justice and decline to make an order of possession in favour of the petitioner.",
+        "section": "para 72"
+      }
+    ],
+    "false_positive_trigger": "place_or_institution_name",
+    "governance_cat": "not_water_related",
+    "hr_or_indigenous_framing": false,
+    "procedural_outcome": "LOSS",
+    "rationale": "This decision concerns a residential housing co-operative dispute under the British Columbia Cooperative Association Act over termination of membership, an application for an order of possession and alleged arrears of monthly housing charges and Home Owner Grant documentation. There is no substantive issue involving water supply, sewage, drainage or water resources; the word \"Creek\" appears solely in the petitioner's institutional and street name (\"Noons Creek Housing Co-Operative\" at 675 Noons Creek Drive) and in a cited case name (\"False Creek Co-operative Housing Association\"). The court dismissed the petitioner co-operative's claim for possession on natural justice grounds, reinstated the respondent's membership and declined to grant monetary judgment on the deficient evidentiary record, noting that any assessment of arrears would require a Registrar's accounting.",
+    "respondent_type": "individual",
+    "water_relevance": "NOT_WATER_RELATED",
+    "water_user_outcome": "not_applicable"
+  }
+}

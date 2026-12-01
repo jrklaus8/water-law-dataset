@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_56AF7F0A6C",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "29da4b2412328fa769ef6f51c33b0225cb381243335e2eba8a588a661fb7759a",
+  "prompt_sha256": "974b7c729267ff8ff5c5089b0faea08ceeacfb3feb25b528943b4cc1fa010ac7",
+  "started_at": "2026-12-01T16:53:25.706143+00:00",
+  "completed_at": "2026-12-01T16:53:56.900488+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "individual_household_or_tenant",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "As a result of the increase in the purchase price for bulk water set by the City, the SRD passed SRD Bylaw 320, which effectively doubled the fee for water charged to Area D residents.",
+        "section": "I. BACKGROUND"
+      },
+      {
+        "quote": "These provisions authorize the City to adopt a fee-setting bylaw for bulk water sold outside its boundaries and to charge a higher fee to residents outside the municipality.",
+        "section": "VI. REVIEW OF CR BYLAW 3271"
+      },
+      {
+        "quote": "The application to set aside portions of CR Bylaw 3271, SRD Bylaw 300, and SRD Bylaw 320 is dismissed.",
+        "section": "VIII. DISPOSITION"
+      }
+    ],
+    "false_positive_trigger": "NONE",
+    "governance_cat": "tariff_dispute",
+    "hr_or_indigenous_framing": false,
+    "procedural_outcome": "LOSS",
+    "rationale": "An Electoral Area D resident petitioned for judicial review to quash municipal and regional district bylaws that doubled bulk water rates and residential water user charges from $402 to $804 per year. The British Columbia Supreme Court held that although the petitioner had standing and the bylaws were reviewable, both the City of Campbell River and the Strathcona Regional District acted within their statutory jurisdiction under the Community Charter and Local Government Act, the fees were validly tied to historical and projected water infrastructure delivery costs rather than constituting an impermissible tax, and the rate increases were reasonable. The petition was dismissed, resulting in a win for the municipal/regional water authorities.",
+    "respondent_type": "municipality",
+    "water_relevance": "WATER_SERVICE_ACCESS",
+    "water_user_outcome": "utility_or_state_win"
+  }
+}

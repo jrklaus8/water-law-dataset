@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_67801CCB1A",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "d7867cdb93912d4961f2fd5654ea06963c985819264a3d624caf318d376ef6ca",
+  "prompt_sha256": "bb25bf19048798be0a9a736a8da0b5ca2ab72ae72cba5cf148d28f809de7644f",
+  "started_at": "2026-12-01T17:06:49.432643+00:00",
+  "completed_at": "2026-12-01T17:07:37.045707+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "individual_household_or_tenant",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "At issue in this judicial review is the transfer of the Black Rock Point Lighthouse [Lighthouse] and over two hectares of the surrounding land by the Department of Fisheries and Oceans [DFO] to Island Lights Inc. [Island Lights].",
+        "section": "I. Overview"
+      },
+      {
+        "quote": "As explained below, considering my findings on the first issue of timeliness, it is unnecessary for me to consider issues B through F.",
+        "section": "III. Issues"
+      },
+      {
+        "quote": "By 2020, the Federal Government had long ceased to be owner of the land surrounding the Lighthouse. As submitted by the Respondents, after 2018, the Federal Government had made no further decisions concerning Island Lights use of the land, including in relation to the construction and installation of a septic system necessary for washroom facilities.",
+        "section": "IV. Analysis"
+      }
+    ],
+    "false_positive_trigger": "place_or_institution_name",
+    "governance_cat": "not_water_related",
+    "hr_or_indigenous_framing": false,
+    "procedural_outcome": "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+    "rationale": "This judicial review concerns the federal Crown's 2018 divestiture and sale of a surplus heritage lighthouse and surrounding land to a private corporation under the Heritage Lighthouse Protection Act, challenged nearly three years later by an adjacent landowner objecting to tree clearing and potential tourism development. It is not substantively related to water service access or water resource/environmental governance; the case matched naive water keywords because the Department of Fisheries, Oceans and the Canadian Coast Guard administered the lighthouse divestiture (and due to purely incidental factual mentions of the purchaser installing a well and septic system for washrooms). The application was dismissed as out of time under s. 18.1(2) of the Federal Courts Act, with an extension of time refused.",
+    "respondent_type": "federal_or_provincial_crown",
+    "water_relevance": "NOT_WATER_RELATED",
+    "water_user_outcome": "not_applicable"
+  }
+}

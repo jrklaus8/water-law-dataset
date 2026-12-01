@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_36E9D675C1",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "c2693b4d524ad523d5e488b2123de7f36be2bb3f86c2e7ccdd2721863736a5f9",
+  "prompt_sha256": "5ce46414db92c35987eb707ff6a7f1cd11b80027dc2fbf0b446641b22b7f6bea",
+  "started_at": "2026-12-01T16:54:33.218513+00:00",
+  "completed_at": "2026-12-01T16:55:23.727081+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "indigenous_first_nation",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "Nunavut Tunngavik Incorporated [NTI] and the Qikiqtani Inuit Association [QIA] [together, the Applicants] seek judicial review of a July 16, 2021 decision [Decision] by the Minister of Fisheries and Oceans [Minister] to approve the reissuance of one Greenland halibut and two Northern shrimp fishing licences in waters adjacent to the territory of Nunavut from Clearwater Seafoods Limited Partnership [Clearwater] to FNC Quota Limited Partnership [FNC Quota].",
+        "section": "I. Overview"
+      },
+      {
+        "quote": "The application for judicial review is granted.",
+        "section": "I. Overview"
+      },
+      {
+        "quote": "For the reasons above, I find that the Decision was not justified in relation to the legal constraint of the Nunavut Agreement nor was it justifiable, transparent, or intelligible in its analysis and determination of special considerations within the meaning of Article 15.3.7 and the honour of the Crown.",
+        "section": "VI. Analysis"
+      }
+    ],
+    "false_positive_trigger": "NONE",
+    "governance_cat": "fisheries_water",
+    "hr_or_indigenous_framing": true,
+    "procedural_outcome": "WIN",
+    "rationale": "Judicial review of a decision by the Minister of Fisheries and Oceans under s. 7 of the Fisheries Act approving the transfer/reissuance of offshore commercial Greenland halibut and Northern shrimp fishing licences in Arctic waters adjacent to Nunavut from Clearwater Seafoods LP to FNC Quota LP (owned by a Mi'kmaq Coalition). The case substantively concerns marine fisheries resource allocation rather than domestic/community drinking water or wastewater service, placing it in WATER_RESOURCE_OR_ENV and fisheries_water. Designated Inuit Organizations (Nunavut Tunngavik Incorporated and Qikiqtani Inuit Association) invoked the honour of the Crown and constitutionally protected modern treaty obligations under Article 15.3.7 of the Nunavut Agreement, and succeeded in having the judicial review granted as unreasonable. Because the dispute concerns commercial offshore seafood quota licensing (with Indigenous entities on opposing sides) rather than household/community water service access, water rates, or water protection, water_user_outcome is coded not_applicable.",
+    "respondent_type": "federal_or_provincial_crown",
+    "water_relevance": "WATER_RESOURCE_OR_ENV",
+    "water_user_outcome": "not_applicable"
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_7ADA91726D",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "d7d55bf8a1a686a2a58888225d6f7a4331507b3bb20780a19eb41c1a88c43e69",
+  "prompt_sha256": "5717b95e15a7cde3f4e9ce8846bbe56c5ca98190e7b4b3b5db4608aa8d501ac9",
+  "started_at": "2026-12-01T17:06:49.362985+00:00",
+  "completed_at": "2026-12-01T17:07:38.913271+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "company_or_developer",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "Cermaq brings this motion for an interlocutory injunction, seeking to restrain the Minister from implementing her decision to phase out existing salmon farming facilities in the Discovery Islands",
+        "section": "Order and Reasons, para 2"
+      },
+      {
+        "quote": "When making such decisions the Minister is required to consider any adverse effects that the decision may have on the rights of the Indigenous peoples of Canada recognized and affirmed by section 35 of the Constitution Act, 1982 (Fisheries Act ss 2.3, 2.4).",
+        "section": "Factual Background, para 5"
+      },
+      {
+        "quote": "Specific accommodation measures were requested to address potential infringements of Aboriginal rights to fish.",
+        "section": "Factual Background, para 20"
+      }
+    ],
+    "false_positive_trigger": "NONE",
+    "governance_cat": "fisheries_water",
+    "hr_or_indigenous_framing": true,
+    "procedural_outcome": "UNCLEAR",
+    "rationale": "Commercial salmon aquaculture operator Cermaq Canada Ltd. (in consolidated judicial review applications with Mowi, Grieg and Saltstream) brought an interlocutory injunction motion against the federal Minister of Fisheries, Oceans and the Canadian Coast Guard regarding the phase-out of marine finfish salmon farms in the Discovery Islands and the refusal/restriction of live fish transfer licences under the Fisheries Act and Fishery (General) Regulations. This substantively concerns marine fisheries, aquaculture licensing and wild salmon conservation (WATER_RESOURCE_OR_ENV / fisheries_water), with explicit reference to s. 35 Constitution Act, 1982 Aboriginal fishing rights, Indigenous rights and title, and Crown consultation with Discovery Islands First Nations. Although the Court granted an unopposed ancillary motion by the Conservation Coalition for leave to intervene at para 60, the supplied decision text is truncated mid-sentence at para 74 before the Court's ruling and final order on Cermaq's interlocutory injunction motion, rendering the disposition UNCLEAR from the provided text, and water_user_outcome is not_applicable as the applicants are commercial aquaculture corporations rather than domestic/community water users.",
+    "respondent_type": "federal_or_provincial_crown",
+    "water_relevance": "WATER_RESOURCE_OR_ENV",
+    "water_user_outcome": "not_applicable"
+  }
+}

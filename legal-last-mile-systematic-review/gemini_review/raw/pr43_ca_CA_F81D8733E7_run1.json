@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_F81D8733E7",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "a94cee219c834e5393c24201f6eb3d63fa6e76ec84291ec3c713b181ac44cf8d",
+  "prompt_sha256": "defce238ab87b528fbd3b66eb61587bbc8171a7b29bfc84b1da59329b90d8f98",
+  "started_at": "2026-12-01T16:52:23.252652+00:00",
+  "completed_at": "2026-12-01T16:53:24.772965+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "ngo_or_class",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "On May 1st, 2019, the National Indigenous Fisheries Institute [the Applicant or NIFI] and Her Majesty The Queen In Right Of Canada as represented by the Minister of Fisheries and Oceans entered into the Aboriginal Aquatic Resource and Oceans Management Agreement [AAROM Agreement].",
+        "section": "I. Overview, para 2"
+      },
+      {
+        "quote": "NIFI essentially argues that the Notice of Termination lacked clarity and was sent in breach of the Crown’s duty to act in good faith and, perhaps, the honour of the Crown, other fiduciary obligations owed by the Crown, and even section 35 of the Constitution Act, 1982",
+        "section": "I. Overview, para 6"
+      },
+      {
+        "quote": "First, not only does the proposed AJR appear to have no merit given the clear terms of section 10 of the AAROM Agreement, but moreover, the procedural vehicle that was chosen, namely the judicial review of the decision to terminate the AAROM Agreement, is improper.",
+        "section": "III. Analysis, para 34"
+      }
+    ],
+    "false_positive_trigger": "NONE",
+    "governance_cat": "fisheries_water",
+    "hr_or_indigenous_framing": true,
+    "procedural_outcome": "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+    "rationale": "The decision concerns a motion by the National Indigenous Fisheries Institute (a technical non-profit organization) for an extension of time to seek judicial review and an interlocutory injunction staying Fisheries and Oceans Canada's termination of the Aboriginal Aquatic Resource and Oceans Management (AAROM) Agreement, which governs collaboration on fisheries, aquatic resource conservation, and marine spatial planning. It does not involve household or community drinking-water or sewage service access, placing it in WATER_RESOURCE_OR_ENV under fisheries_water. The Applicant invoked s. 35 of the Constitution Act, 1982, fiduciary duties, and the honour of the Crown. The Federal Court dismissed the motion in full, refusing an extension of time, holding that judicial review under s. 18 of the Federal Courts Act was an improper procedural vehicle lacking jurisdiction over a purely contractual termination, denying injunctive relief under RJR-MacDonald, and reprimanding counsel for citing AI-hallucinated caselaw.",
+    "respondent_type": "federal_or_provincial_crown",
+    "water_relevance": "WATER_RESOURCE_OR_ENV",
+    "water_user_outcome": "not_applicable"
+  }
+}
