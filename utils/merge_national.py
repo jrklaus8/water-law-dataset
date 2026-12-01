@@ -33,18 +33,42 @@ FIELDS = [
 
 # ── Normalizers per country ───────────────────────────────────────────────────
 
-def normalize_brazil(c):
-    ementa = (c.get('ementa', '') or '')
+BRAZIL_COURT_META = {
+    'tjsp_cases_all.json': ('TJSP', 'Tribunal de Justiça de São Paulo'),
+    'tjsc_cases_2016_2026.json': ('TJSC', 'Tribunal de Justiça de Santa Catarina'),
+    'tjrr_cases_2016_2026.json': ('TJRR', 'Tribunal de Justiça de Roraima'),
+    'tjac_cases_2016_2026.json': ('TJAC', 'Tribunal de Justiça do Acre'),
+    'tjpi_cases_2016_2026.json': ('TJPI', 'Tribunal de Justiça do Piauí'),
+    'tjto_cases_2016_2026.json': ('TJTO', 'Tribunal de Justiça do Tocantins'),
+    'tjdft_cases_2016_2026.json': ('TJDFT', 'Tribunal de Justiça do Distrito Federal e dos Territórios'),
+    'tjrj_cases_2016_2026.json': ('TJRJ', 'Tribunal de Justiça do Rio de Janeiro'),
+}
+
+
+def normalize_brazil(c, default_tribunal='', default_court_name=''):
+    ementa = (c.get('ementa', '') or c.get('resumo', '') or '')
+    trib = (c.get('tribunal', '') or default_tribunal).strip()
+    estado = (c.get('estado', '') or '').strip()
+    if estado:
+        cname = f"Tribunal de Justiça do {estado}" if estado not in ('São Paulo', 'Santa Catarina', 'Roraima') else f"Tribunal de Justiça de {estado}"
+    else:
+        cname = default_court_name or (f"Tribunal de Justiça ({trib})" if trib else '')
+    dt = (c.get('data_julgamento', '') or c.get('data_publicacao', '') or c.get('data', '') or '').strip()
+    yr = str(c.get('ano', '') or '').strip()
+    if not yr and dt:
+        m_yr = __import__('re').search(r'\b((?:19|20)\d{2})\b', dt)
+        if m_yr:
+            yr = m_yr.group(1)
     return {
         'country':    'Brazil',
-        'tribunal':   c.get('tribunal', ''),
-        'court_name': f"Tribunal de Justiça do {c.get('estado', '')}",
-        'case_id':    c.get('num_processo', '') or c.get('numero_processo', ''),
+        'tribunal':   trib,
+        'court_name': cname,
+        'case_id':    (c.get('num_processo', '') or c.get('numero_processo', '') or c.get('processo', '') or c.get('registro', '')),
         'title':      '',
-        'date':       c.get('data_julgamento', '') or c.get('data_publicacao', ''),
-        'year':       str(c.get('ano', '')),
-        'case_type':  c.get('classe', ''),
-        'chamber':    c.get('camara_orgao', '') or c.get('orgao_julgador', ''),
+        'date':       dt,
+        'year':       yr,
+        'case_type':  c.get('classe', '') or c.get('tipo', ''),
+        'chamber':    c.get('camara_orgao', '') or c.get('orgao_julgador', '') or c.get('camara', ''),
         'judge':      c.get('relator', ''),
         'legal_area': 'Direito à Água / Saneamento',
         'summary':    ementa[:3000],
@@ -116,7 +140,8 @@ def load_brazil():
             continue
         with open(fpath, encoding='utf-8') as f:
             data = json.load(f)
-        court_cases = [normalize_brazil(c) for c in data]
+        dtrib, dcname = BRAZIL_COURT_META.get(fname, ('', ''))
+        court_cases = [normalize_brazil(c, dtrib, dcname) for c in data]
         print(f'  {fname}: {len(court_cases)} cases')
         brazil.extend(court_cases)
     return brazil

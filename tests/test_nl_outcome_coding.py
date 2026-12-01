@@ -44,6 +44,18 @@ class TestOutcomeRules(unittest.TestCase):
     def test_unrecognised_is_not_guessed(self):
         self.assertEqual(n.classify("doet iets onbekends")[0], "UNCLASSIFIED")
 
+    def test_ancillary_damages_rejection_does_not_invert_upheld_appeal(self):
+        dispo = ("I. verklaart het beroep gegrond; II. vernietigt het bestreden besluit; "
+                 "III. wijst het verzoek om schadevergoeding af; IV. veroordeelt het college in de proceskosten.")
+        label, _, multi = n.classify(dispo)
+        self.assertEqual((label, multi), ("WIN", 0))
+
+    def test_multi_step_inadmissible_sets_multi_flag(self):
+        dispo = ("I. verklaart het hoger beroep gegrond; II. vernietigt de aangevallen uitspraak; "
+                 "III. verklaart het bij de rechtbank ingestelde beroep niet-ontvankelijk.")
+        label, _, multi = n.classify(dispo)
+        self.assertEqual((label, multi), ("INADMISSIBLE", 1))
+
     def test_empty(self):
         self.assertEqual(n.classify("")[0], "NO_TEXT")
 

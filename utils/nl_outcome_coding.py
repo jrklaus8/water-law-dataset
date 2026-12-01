@@ -51,11 +51,13 @@ CLAUSES = [
     (re.compile(r"verklaart\s+(?:het|de)\s+(?:\w+\s+){0,3}?(?:beroep|beroepen|bezwaar|hoger beroep)\s+(?:\w+\s+){0,6}?kennelijk\s+ongegrond"), "dismissed"),
     (re.compile(r"verklaart\s+zich\s+onbevoegd|onbevoegd\s+is\s+om\s+kennis\s+te\s+nemen|niet[- ]ontvankelijk"), "inadmissible"),
     (re.compile(r"bevestigt\s+de\s+(?:aangevallen|bestreden)\s+uitspraak|bekrachtigt\s+de\s+(?:aangevallen|bestreden)\s+uitspraak"), "dismissed"),
+    # Ancillary damages/costs rejections must precede generic 'wijst ... verzoek ... af' so they do not overwrite an upheld beroep ('WIN' -> 'LOSS').
+    (re.compile(r"wijst\s+(?:het|de)\s+(?:\w+\s+){0,4}?verzoek(?:en)?\s+(?:van\s+[^;:]{1,40}?\s+)?(?:om\s+)?(?:veroordeling\s+tot\s+|vergoeding\s+van\s+)?(?:de\s+)?(?:schadevergoeding|proceskosten|immateri[eë]le\s+schade|wettelijke\s+rente)\b[^.;:]{0,60}?af\b"), "ancillary"),
     (re.compile(r"wijst\s+(?:het|de)\s+(?:\w+\s+){0,3}?verzoek(?:en)?\s+(?:\w+\s+){0,4}?af\b|wijst\s+het\s+verzoek\s+om\s+voorlopige\s+voorziening\s+af|wijst\s+af\b"), "dismissed"),
     (re.compile(r"wijst\s+(?:het|de)\s+(?:\w+\s+){0,3}?verzoek(?:en)?\s+(?:\w+\s+){0,4}?toe\b|treft\s+(?:de\s+)?voorlopige\s+voorziening|schorst\s+(?:het\s+)?(?:\w+\s+)?besluit"), "upheld"),
     (re.compile(r"verwijst\s+de\s+zaak\s+(?:terug|naar)|draagt\s+(?:de\s+)?(?:\w+\s+){0,3}?op\s+een\s+nieuw\s+besluit|opnieuw\s+(?:te\s+)?beslissen|doet\s+de\s+zaak\s+zelf\s+af\s+niet"), "remand"),
     (re.compile(r"verklaart\s+(?:het\s+)?(?:hoger\s+)?beroep\s+(?:\w+\s+){0,3}?(?:ingetrokken|vervallen)|doet\s+aantekening\s+van\s+(?:de\s+)?intrekking|beroep\s+is\s+ingetrokken"), "procedural"),
-    (re.compile(r"veroordeelt\s+(?:het\s+)?(?:college|de\s+\w+|\w+)\s+tot\s+(?:vergoeding\s+van\s+)?(?:de\s+)?proceskosten|wijst\s+af\b"), "costs"),
+    (re.compile(r"veroordeelt\s+(?:het\s+)?(?:college|de\s+\w+|\w+)\s+tot\s+(?:vergoeding\s+van\s+)?(?:de\s+)?proceskosten"), "costs"),
     (re.compile(r"vernietigt\s+(?:het|de)\s+(?:bestreden\s+)?(?:besluit|uitspraak|beschikking)"), "annul"),
     (re.compile(r"herroept\s+(?:het|de)|vernietigt\b"), "annul"),
 ]
@@ -138,8 +140,9 @@ def classify(dispo):
         return "UNCLASSIFIED", "no operative clause recognised", 0
     kinds = [k for _, k, _ in hits]
     merits = [k for k in kinds if k in ("upheld", "dismissed", "partial", "inadmissible")]
-    multi = int(("annul" in kinds or "upheld" in kinds) and "dismissed" in kinds and kinds.index("dismissed") > 0
-                and any(k in ("upheld", "annul") for k in kinds[: kinds.index("dismissed")]))
+    neg_idx = [i for i, k in enumerate(kinds) if k in ("dismissed", "inadmissible")]
+    multi = int(bool(neg_idx) and neg_idx[-1] > 0
+                and any(k in ("upheld", "annul") for k in kinds[: neg_idx[-1]]))
     low = dispo.lower()
     interim = re.search(r"tussenuitspraak|bestuurlijke\s+lus|heropent\s+het\s+onderzoek|houdt\s+de\s+behandeling\s+aan|draagt\s+[^.;]{0,80}\s+op\s+om", low)
     if interim and not merits:

@@ -13,8 +13,8 @@
 | What | Where |
 |------|-------|
 | **Interactive results (the Atlas)** — results preview, methodology, PRISMA flow, evidence map, appraisal, harvest plot, 10 sensitivity scenarios, gaps, and the full text lists | https://jrklaus8.github.io/water-law-dataset/atlas/ |
-| The review's files (protocol, databases, code, outputs) | Folder `legal-last-mile-systematic-review/` on the branch [`claude/legal-last-mile-review-spec-8ri0zs`](https://github.com/jrklaus8/water-law-dataset/tree/claude/legal-last-mile-review-spec-8ri0zs/legal-last-mile-systematic-review). It is **not on `main` yet**; this link will move when the branch is merged. |
-| **New to the project? Start here** | [`START_HERE.md`](https://github.com/jrklaus8/water-law-dataset/blob/claude/legal-last-mile-review-spec-8ri0zs/legal-last-mile-systematic-review/START_HERE.md): the whole project on one page, what to trust, three reading paths (supervisor, auditor, replicator). [`GLOSSARY.md`](https://github.com/jrklaus8/water-law-dataset/blob/claude/legal-last-mile-review-spec-8ri0zs/legal-last-mile-systematic-review/GLOSSARY.md) explains every label (`A28`, `CK`, "AI-checked"). Each numbered folder has its own `README.md` |
+| The review's files (protocol, databases, code, outputs) | Folder [`legal-last-mile-systematic-review/`](https://github.com/jrklaus8/water-law-dataset/tree/main/legal-last-mile-systematic-review) on `main`. |
+| **New to the project? Start here** | [`START_HERE.md`](https://github.com/jrklaus8/water-law-dataset/blob/main/legal-last-mile-systematic-review/START_HERE.md): the whole project on one page, what to trust, three reading paths (supervisor, auditor, replicator). [`GLOSSARY.md`](https://github.com/jrklaus8/water-law-dataset/blob/main/legal-last-mile-systematic-review/GLOSSARY.md) explains every label (`A28`, `CK`, "AI-checked"). Each numbered folder has its own `README.md` |
 | **Weak points, AI use, reproducibility** | See [[Auditing and Reproducing]] |
 | If you are auditing | `AI_USE_STATEMENT.md`, then `AUDITING_GUIDE.md`, `00_admin/DECISIONS_AND_OPEN_ITEMS.md`, `00_admin/CURRENT_FIGURES.md` |
 | Re-check the whole repository | `python3 code/analysis/verify_repository.py` (it must report no failed checks) |
@@ -53,13 +53,13 @@ How do legal and administrative arrangements — eligibility rules, documentatio
 
 ## What was included (1,072 studies)
 
-- **Designs:** qualitative 529 · mixed methods 229 · observational 140 · quasi-experimental 57 · doctrinal 54 · jurimetric 36 · systematic reviews and other secondary 20 · experimental 5 · other 2.
+- **Designs:** qualitative 530 · mixed methods 229 · observational 140 · quasi-experimental 56 · doctrinal 54 · jurimetric 36 · systematic reviews and other secondary 20 · experimental 5 · other 2.
 - **Places:** 961 studies name exactly one country and 110 name several countries or a region. Most frequent: India 121, Brazil 80, South Africa 77, United States 62, Ghana 51, Kenya 47, Mexico 36. Publication years run from 1955 to 2026.
 - **Legal systems:** common law 507 · civil law 377 · mixed, both or customary 174 · other 3 · blank 11.
 
 ## Risk of bias
 
-Every included study carries a design-matched appraisal tool and rating: Legal Framework 426 · CASP Qualitative 248 · MMAT 195 · JBI Cross-Sectional 127 · ROBINS-I 53 · AMSTAR 2 18 · RoB 2 5. Among the 58 causal-capable studies, ROBINS-I ratings are Moderate 44 and Serious 9, and all five RoB 2 studies are "Some concerns".
+Every included study carries a design-matched appraisal tool and rating: Legal Framework 427 · CASP Qualitative 248 · MMAT 195 · JBI Cross-Sectional 127 · ROBINS-I 52 · AMSTAR 2 18 · RoB 2 5. Among the 57 causal-capable studies, ROBINS-I ratings are Moderate 43 and Serious 9, and all five RoB 2 studies are "Some concerns".
 
 > **What these ratings are:** rule-based batch ratings from the extracted fields using each instrument's structure, **not** a signalling-question read of each paper. No human second appraiser. The Legal Framework instrument is the project's own and is not validated.
 
@@ -77,7 +77,7 @@ No family clears the bar for meta-analysis, so all three are summarised by vote 
 
 Raw sign in Family C: 4 positive, 8 negative, 0 null, 3 mixed.
 
-**Three conclusion tests were fixed before the numbers were computed:**
+**Three conclusion tests (written after the initial family syntheses were committed; see `WEAKNESSES.md` W22):**
 1. More than half of Family A Favourable — **holds** (10 of 13).
 2. No Family B study Unfavourable or Null — **holds** (3 of 3 Favourable; but three studies testing three different mechanisms is too few to call a pattern).
 3. No single direction holds a majority in Family C — **holds for substantive direction** (7 of 15 Unfavourable) but **fails for raw sign** (8 of 15 negative).
@@ -121,7 +121,7 @@ An audit of the AI's exclusions re-read 62 sampled records and reversed 3 (4.8%,
 ## Open items for the author
 
 - **A30** — the author's own verification of the 31 SWiM studies against the source PDFs, including direction coding, and a blind second-extraction pass. A dossier with the stored values and verbatim passages exists; every verification box is blank.
-- **A32** — approval or rejection of three proposed corrections to stored numbers (S037 sample size, S470 robustness estimate, S593 standard-error range). None has been applied.
+- **A32 (closed 2026-12-01)** — all three published-number corrections (`S037` sample size, `S470` robustness estimate, `S593` standard-error range) have been applied to `effect_sizes.csv`.
 - Further adjudication tiers, the second-extractor sample (many source PDFs are still missing) and the retrospective OSF registration upload.
 
 The authoritative list is `00_admin/DECISIONS_AND_OPEN_ITEMS.md` in the review folder.

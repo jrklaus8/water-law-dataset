@@ -2,7 +2,7 @@
 
 ## Primary Citation (Zenodo)
 
-> Klaus, C. (2026). *Global Water Law Judicial Decisions Dataset* (v0.3.0). Zenodo. https://doi.org/10.5281/zenodo.19836413
+> Klaus, C. (2026). *Global Water Law Judicial Decisions Dataset* (v0.3.1). Zenodo. https://doi.org/10.5281/zenodo.19836413
 
 ### BibTeX
 ```bibtex
@@ -10,7 +10,7 @@
   author    = {Klaus, Claudio},
   title     = {Global Water Law Judicial Decisions Dataset (2016--2026)},
   year      = {2026},
-  version   = {0.3.0},
+  version   = {0.3.1},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.19836413},
   url       = {https://doi.org/10.5281/zenodo.19836413}

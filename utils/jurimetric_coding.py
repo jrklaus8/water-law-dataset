@@ -19,53 +19,26 @@ Variables coded per case:
 All patterns are applied to the combined text field (ementa/title/snippet).
 Each variable is a binary flag (1/0) or categorical string.
 """
-import re, json, sys
-from pathlib import Path
+import argparse
+import csv
+import datetime
+import json
+import os
+import re
+import sys
 from collections import Counter
+from pathlib import Path
 
 sys.stdout.reconfigure(encoding='utf-8')
+csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 
-try:
-    import pandas as pd
-except ImportError:
-    raise SystemExit('pip install pandas openpyxl')
-
-DL  = Path(r'C:\Users\junio\Downloads')
-CSV = DL / 'water_law_global.csv'
-
-if not CSV.exists():
-    raise SystemExit(f'Not found: {CSV}\nRun merge_all_countries.py first.')
-
-print('Loading dataset...')
-df = pd.read_csv(CSV, low_memory=False, encoding='utf-8-sig')
-print(f'  {len(df):,} cases loaded')
-print(f'  Columns: {list(df.columns)}')
-
-# ── Text fields to search ─────────────────────────────────────────────────────
-# Two text fields:
-# _text     : all available columns — used for governance classification
-#             (court name, legal_area, case_type help identify dispute type)
-# _text_sub : only substantive decision text — used for HR/sustainability
-#             (avoids false positives from procedural metadata like
-#              legal_area="Direito à Água / Saneamento" which is TJSP's
-#              classification label, not actual human rights framing)
+# Exclude synthetic macro `legal_area` ("Direito à Água / Saneamento", "Water Law")
+# from ALL_TEXT_COLS so non-water cases (e.g. pure electricity disputes) cannot pass
+# _WATER_CORE_RE merely via the scraper's dataset-level label.
 ALL_TEXT_COLS = ['ementa', 'title', 'text', 'snippet', 'keywords',
                  'num_processo', 'class', 'classe',
-                 'summary', 'case_type', 'legal_area', 'court_name', 'chamber']
+                 'summary', 'case_type', 'court_name', 'chamber']
 SUB_TEXT_COLS = ['ementa', 'text', 'summary', 'snippet']  # decision body only
-
-existing_all = [c for c in ALL_TEXT_COLS if c in df.columns]
-existing_sub = [c for c in SUB_TEXT_COLS if c in df.columns]
-print(f'\nGovernance text columns: {existing_all}')
-print(f'HR/sust text columns: {existing_sub}')
-
-df['_text'] = df[existing_all].fillna('').apply(
-    lambda row: ' '.join(str(v) for v in row if v), axis=1
-).str.lower()
-
-df['_text_sub'] = df[existing_sub].fillna('').apply(
-    lambda row: ' '.join(str(v) for v in row if v), axis=1
-).str.lower()
 
 # ════════════════════════════════════════════════════════════════════════════════
 # 1. HUMAN RIGHTS / RIGHT-TO-WATER LANGUAGE
@@ -197,8 +170,8 @@ GOV_CATS = [
         r'\braccordement.*?eau\b', r'\beau.*?raccordement\b',
         # Brazil: "fornecimento de água" often means a connection/supply dispute
         r'\bfornecimento de [aáàâã]gua\b', r'\b[aáàâã]gua e esgoto\b',
-        r'\bliga[çc][aã]o predial\b', r'\breliga[çc][aã]o\b',
-        r'\bnegativa.*?fornecimento\b', r'\binterrup[çc][aã]o.*?[aáàâã]gua\b',
+        r'\bliga[çc][aã]o predial.*?(?:[aáàâã]gua|esgoto)\b', r'\breliga[çc][aã]o.*?(?:[aáàâã]gua|hidr[oô]metro)\b', r'\b(?:[aáàâã]gua|hidr[oô]metro).*?religa[çc][aã]o\b',
+        r'\bnegativa.*?fornecimento.*?(?:[aáàâã]gua|saneamento)\b', r'\binterrup[çc][aã]o.*?[aáàâã]gua\b',
         # Quebec FR / Canada EN: supply refusal, water service access
         r'\balimentation en eau\b', r'\bapprovisionnement en eau\b',
         r'\bbranchement.*?eau\b', r'\beau.*?branchement\b',
@@ -502,15 +475,29 @@ def code_governance(text):
     # water-law term to be treated as a genuine water case.
     _WATER_CORE_RE = re.compile(
         r'\bwater(?:schap|leiding|kering|winning|onttrekking|toets|berging|peil'
-        r'|beheer|overlast|schade|staat|taak|gang|werk)?\b'
+        r'|beheer|overlast|schade|staat|taak|gang|werk|course|way|shed|works)?\b'
         r'|\bdrinkwater\b|\bgrondwater\b|\briolering\b|\bwateroverlast\b'
         r'|\bwaterschade\b|\bdijk\b|\bkade\b|\bpeilbesluit\b|\bwatergang\b'
-        r'|\b[aáàâã]gua\b|\bfornecimento\b|\bsaneamento\b'
-        r'|\bcaesb\b|\bsabesp\b|\bcasan\b|\bcaema\b|\bcagece\b'
-        r'|\beau\b|\bhydraulic\b|\baquifer\b|\birrigat\b|\bwetland\b'
+        r'|\b[aáàâã]guas?\b|\bsaneamento\b|\besgoto\b|\bhidr[oô]metro\b|\bmanancial\b|\bmananciais\b'
+        r'|\bcaesb\b|\bsabesp\b|\bcasan\b|\bcaema\b|\bcagece\b|\bcedae\b|\bcopasa\b|\bsanepar\b|\bembasa\b|\bcompesa\b|\bcorsan\b'
+        r'|\beau(?:x)?\b|\baqueduc\b|\bégout\w*\b|\bassainissement\b'
+        r'|\bhydraulic\b|\bhydroelectric\b|\baquifer\b|\birrigat\w*\b|\bwetland\b|\bsewage\b|\bsewer\w*\b|\bwastewater\b'
         r'|\bdrinkbaar\b|\bwaterkering\b',
         re.I
     )
+    _PURE_ELEC_RE = re.compile(
+        r'\benergia\s+el[eé]trica\b|\beletropaulo\b|\bcpfl\b|\blight\s+servi[çc]os\b|\bcemig\b|\bcoelba\b|\bcelpe\b|\benel\b',
+        re.I
+    )
+    _SUBSTANTIVE_WATER_PT_RE = re.compile(
+        r'\b[aáàâã]guas?\b|\bsaneamento\b|\besgoto\b|\bhidr[oô]metro\b|\bmanancial\b|\bmananciais\b'
+        r'|\bcaesb\b|\bsabesp\b|\bcasan\b|\bcaema\b|\bcagece\b|\bcedae\b|\bcopasa\b|\bsanepar\b|\bembasa\b|\bcompesa\b|\bcorsan\b'
+        r'|\bpo[çc]o\s+artesiano\b|\binunda[çc][aã]o\b|\balagamento\b|\benchente\b|\bhidrel[eé]trica\b',
+        re.I
+    )
+    if _PURE_ELEC_RE.search(text) and not _SUBSTANTIVE_WATER_PT_RE.search(text):
+        return 'not_water_related'
+
 
     # ── Broad false-positive filter ───────────────────────────────────────────
     # Any decision with NO water core vocabulary in its searchable text is
@@ -800,138 +787,115 @@ def code_public(text):
 # formats. pandas.to_datetime(..., dayfirst=True) silently mis-parses the ISO
 # rows (e.g. "2021-01-05" -> 5 Jan becomes 1 May), so both formats are matched
 # explicitly instead.
-MARCO_LEGAL_DATE = pd.Timestamp('2020-07-15')
+MARCO_LEGAL_DATE = datetime.date(2020, 7, 15)
 _ISO_DATE_RE = re.compile(r'^(\d{4})-(\d{2})-(\d{2})')
 _BR_DATE_RE  = re.compile(r'^(\d{2})/(\d{2})/(\d{4})')
 
+
 def _parse_decision_date(date_val):
-    s = str(date_val).strip()
+    s = str(date_val or '').strip()
     for rx, order in ((_ISO_DATE_RE, ('y', 'mo', 'd')), (_BR_DATE_RE, ('d', 'mo', 'y'))):
         m = rx.match(s)
         if m:
             parts = dict(zip(order, (int(g) for g in m.groups())))
             try:
-                return pd.Timestamp(year=parts['y'], month=parts['mo'], day=parts['d'])
+                return datetime.date(parts['y'], parts['mo'], parts['d'])
             except ValueError:
-                return pd.NaT
-    return pd.NaT
+                return None
+    return None
+
 
 def code_post_marco_legal(date_val, country):
     """Return 1/0 for Brazilian decisions on/after the Marco Legal do
     Saneamento (15 Jul 2020); None for non-Brazilian rows or unparseable dates."""
     if country not in ('Brazil', 'BR'):
         return None
-    ts = _parse_decision_date(date_val)
-    if pd.isna(ts):
+    dt = _parse_decision_date(date_val)
+    if dt is None:
         return None
-    return int(ts >= MARCO_LEGAL_DATE)
+    return int(dt >= MARCO_LEGAL_DATE)
+
 
 # ════════════════════════════════════════════════════════════════════════════════
-# APPLY CODING
+# APPLY CODING & CLI ENTRYPOINT (Pure Python stdlib; pandas optional)
 # ════════════════════════════════════════════════════════════════════════════════
-print('\nApplying jurimetric coding...')
-country_col = 'country' if 'country' in df.columns else 'pais'
 
-texts     = df['_text'].tolist()       # all fields — for governance
-texts_sub = df['_text_sub'].tolist()   # body text only — for HR/sust
-countries  = df[country_col].fillna('').tolist() if country_col in df.columns else [''] * len(df)
-tribunals  = df['tribunal'].fillna('').tolist() if 'tribunal' in df.columns else [''] * len(df)
-dates      = df['date'].tolist() if 'date' in df.columns else [None] * len(df)
+def code_records(rows, extra_gov_texts=None):
+    """Apply all 8 jurimetric variables to a list of row dicts (pure stdlib).
+    `extra_gov_texts` (optional dict row_index -> full_text_str) enriches governance & framing
+    coding for rows with resolved full texts (e.g. Canadian A2AJ full-text pass in v0.3.1)."""
+    out_rows = []
+    extra = extra_gov_texts or {}
+    total = len(rows)
+    for i, r in enumerate(rows):
+        if i % 15000 == 0 and i > 0:
+            print(f'  {i:,}/{total:,}...', flush=True)
+        row = dict(r)
+        text_all = ' '.join(str(row.get(c) or '') for c in ALL_TEXT_COLS if row.get(c)).lower()
+        text_sub = ' '.join(str(row.get(c) or '') for c in SUB_TEXT_COLS if row.get(c)).lower()
+        if i in extra and extra[i]:
+            ft_low = extra[i].lower()
+            text_all = text_all + ' ' + ft_low
+            text_sub = text_sub + ' ' + ft_low
 
-hr, sust, gov, wl, mp, ind, pub, pml = [], [], [], [], [], [], [], []
+        country = str(row.get('country') or row.get('pais') or '')
+        tribunal = str(row.get('tribunal') or '')
+        date_val = row.get('date')
 
-for i, (text, text_sub, country, tribunal, date_val) in enumerate(zip(texts, texts_sub, countries, tribunals, dates)):
-    if i % 5000 == 0:
-        print(f'  {i:,}/{len(df):,}...', flush=True)
-    hr.append(code_hr(text_sub))
-    sust.append(code_sust(text_sub))
-    gov.append(code_governance(text))
-    wl.append(code_win_loss(text_sub, country, tribunal))
-    mp.append(code_mp(text_sub, country))
-    ind.append(code_indigenous(text_sub))
-    pub.append(code_public(text_sub))
-    pml.append(code_post_marco_legal(date_val, country))
+        gcat = code_governance(text_all)
+        pml = code_post_marco_legal(date_val, country)
+        if gcat == 'not_water_related':
+            row['hr_language'] = 0
+            row['sust_language'] = 0
+            row['governance_cat'] = gcat
+            row['win_loss'] = 'not_coded' if country not in ('Brazil', 'BR') else 'unclear'
+            row['mp_involvement'] = 0
+            row['indigenous_water'] = 0
+            row['public_interest'] = 0
+        else:
+            row['hr_language'] = code_hr(text_sub)
+            row['sust_language'] = code_sust(text_sub)
+            row['governance_cat'] = gcat
+            row['win_loss'] = code_win_loss(text_sub, country, tribunal)
+            row['mp_involvement'] = code_mp(text_sub, country)
+            row['indigenous_water'] = code_indigenous(text_sub)
+            row['public_interest'] = code_public(text_sub)
+        row['post_marco_legal'] = '' if pml is None else pml
+        out_rows.append(row)
+    return out_rows
 
-df['hr_language']      = hr
-df['sust_language']    = sust
-df['governance_cat']   = gov
-df['win_loss']         = wl
-df['mp_involvement']   = mp
-df['indigenous_water'] = ind
-df['public_interest']  = pub
-df['post_marco_legal'] = pml
 
-# Drop working columns
-df.drop(columns=['_text', '_text_sub'], inplace=True)
+def main(argv=None):
+    dl = Path(os.environ.get('DATA_DIR', r'C:\Users\junio\Downloads'))
+    ap = argparse.ArgumentParser(description='Apply v0.3.1 jurimetric coding to water_law_global CSV.')
+    ap.add_argument('--input', type=Path, default=dl / 'water_law_global.csv')
+    ap.add_argument('--output', type=Path, default=dl / 'water_law_global_coded.csv')
+    ap.add_argument('--no-xlsx', action='store_true', help='Skip writing .xlsx companion output')
+    args = ap.parse_args(argv)
 
-# ════════════════════════════════════════════════════════════════════════════════
-# SAVE
-# ════════════════════════════════════════════════════════════════════════════════
-OUT_CSV  = DL / 'water_law_global_coded.csv'
-OUT_XLSX = DL / 'water_law_global_coded.xlsx'
+    if not args.input.exists():
+        raise SystemExit(f'Not found: {args.input}\nPass --input PATH or set DATA_DIR.')
 
-print('\nSaving...')
-df.to_csv(OUT_CSV, index=False, encoding='utf-8-sig')
-print(f'  Saved: {OUT_CSV}')
-df.to_excel(OUT_XLSX, index=False)
-print(f'  Saved: {OUT_XLSX}')
+    print(f'Loading dataset from {args.input}...')
+    with args.input.open(encoding='utf-8-sig', newline='') as f:
+        rd = csv.DictReader(f)
+        base_cols = list(rd.fieldnames or [])
+        rows = list(rd)
+    print(f'  {len(rows):,} cases loaded')
 
-# ════════════════════════════════════════════════════════════════════════════════
-# SUMMARY STATISTICS
-# ════════════════════════════════════════════════════════════════════════════════
-print('\n' + '='*60)
-print('JURIMETRIC CODING SUMMARY')
-print('='*60)
-print(f'\nTotal cases coded: {len(df):,}')
+    coded = code_records(rows)
+    out_cols = list(dict.fromkeys(base_cols + [
+        'hr_language', 'sust_language', 'governance_cat', 'win_loss',
+        'mp_involvement', 'indigenous_water', 'public_interest', 'post_marco_legal',
+    ]))
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    with args.output.open('w', encoding='utf-8-sig', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=out_cols)
+        w.writeheader()
+        w.writerows(coded)
+    print(f'  Saved: {args.output}')
+    print('Done.')
 
-by_country = df[country_col].value_counts() if country_col in df.columns else {}
-if len(by_country):
-    print(f'\nBy country:')
-    for c, n in by_country.items():
-        print(f'  {c:<15} {n:>6,}')
 
-print(f'\nHuman rights language:   {df["hr_language"].sum():>5,} ({df["hr_language"].mean()*100:.1f}%)')
-print(f'Sustainability language: {df["sust_language"].sum():>5,} ({df["sust_language"].mean()*100:.1f}%)')
-print(f'MP involvement (BR):     {df["mp_involvement"].sum():>5,}')
-print(f'Indigenous water:        {df["indigenous_water"].sum():>5,}')
-print(f'Public interest:         {df["public_interest"].sum():>5,}')
-
-print(f'\nGovernance categories:')
-for cat, n in Counter(gov).most_common():
-    pct = n/len(df)*100
-    bar = '█' * min(int(pct/2), 30)
-    print(f'  {cat:<25} {n:>6,} ({pct:.1f}%) {bar}')
-
-# Brazil win/loss
-br_mask = df[country_col].isin(['Brazil','BR']) if country_col in df.columns else pd.Series([False]*len(df))
-if br_mask.any():
-    print(f'\nBrazil win/loss (where coded):')
-    wl_counts = df.loc[br_mask, 'win_loss'].value_counts()
-    for outcome, n in wl_counts.items():
-        print(f'  {outcome:<15} {n:>5,}')
-
-    coded_pml = df.loc[br_mask, 'post_marco_legal'].dropna()
-    if len(coded_pml):
-        print(f'\nPost-Marco Legal split (Lei 14.026/2020, BR, n={len(coded_pml):,} dated):')
-        print(f'  Pre-reform  (< 15 Jul 2020): {(coded_pml == 0).sum():>5,}')
-        print(f'  Post-reform (>= 15 Jul 2020): {(coded_pml == 1).sum():>5,}')
-
-# Cross-tab: HR language by country
-if country_col in df.columns:
-    print(f'\nHR language by country:')
-    xt = df.groupby(country_col)['hr_language'].agg(['sum','count'])
-    xt['pct'] = xt['sum'] / xt['count'] * 100
-    for c, row in xt.iterrows():
-        print(f'  {c:<15} {int(row["sum"]):>5,}/{int(row["count"]):>6,} ({row["pct"]:.1f}%)')
-
-# Cross-tab: governance category by country
-if country_col in df.columns:
-    print(f'\nTop governance categories by country:')
-    for country in df[country_col].unique():
-        subset = df[df[country_col] == country]
-        top = subset['governance_cat'].value_counts().head(3)
-        print(f'  {country}:')
-        for cat, n in top.items():
-            print(f'    {cat:<25} {n:>5,} ({n/len(subset)*100:.1f}%)')
-
-print('\nDone.')
+if __name__ == '__main__':
+    main()

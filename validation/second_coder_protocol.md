@@ -71,7 +71,7 @@ The second coder assigns ONE of the following labels to each decision:
 | `HYD` | hydroelectric_dam | Dam, reservoir, hydroelectric |
 | `IRR` | irrigation_agricultural | Irrigation, agricultural water use |
 | `FSH` | fisheries_water | Fisheries, aquaculture |
-| `INF` | water_infrastructure_contract | Procurement, concession, PPP |
+| `WIC` | water_infrastructure_contract | Procurement, concession, PPP |
 | `FP`  | not_water_related | False positive — not a water law case |
 | `OTH` | other_water | Genuine water case, does not fit any category |
 | `UNK` | unclear | Cannot determine from available text |

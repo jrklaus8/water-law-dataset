@@ -43,6 +43,21 @@ class TestAppellant(unittest.TestCase):
         r = a.code_opening("in het geding tussen: [verzoeker], wonend in Beesel, verzoeker, en de raad van de gemeente Beesel, verweerder.")
         self.assertEqual(r["appellant_type"], "PRIVATE_ANONYMISED")
 
+    def test_water_vs_energy_utility_split(self):
+        self.assertEqual(a.code_opening(cap("Vitens N.V., gevestigd te Zwolle"))["appellant_type"], "WATER_UTILITY")
+        self.assertEqual(a.code_opening(cap("Dunea N.V., te Zoetermeer"))["appellant_type"], "WATER_UTILITY")
+        self.assertEqual(a.code_opening(cap("Liander N.V., te Arnhem"))["appellant_type"], "ENERGY_UTILITY")
+        self.assertEqual(a.code_opening(cap("Stedin Netbeheer B.V."))["appellant_type"], "ENERGY_UTILITY")
+
+    def test_private_bv_with_dienst_not_misclassified_as_state_body(self):
+        self.assertEqual(a.code_opening(cap("[naam] Dienstverlening B.V., te [plaats]"))["appellant_type"], "COMPANY")
+        self.assertEqual(a.code_opening(cap("Zakelijke Dienst B.V., te Rotterdam"))["appellant_type"], "COMPANY")
+
+    def test_respondent_coding(self):
+        r = a.code_opening("in de zaak tussen [naam], te [plaats], appellant, en het dagelijks bestuur van het waterschap Rijn en IJssel, verweerder.")
+        self.assertEqual(r["appellant_type"], "PRIVATE_ANONYMISED")
+        self.assertEqual(r["respondent_type"], "WATER_BOARD")
+
     def test_unknown(self):
         self.assertEqual(a.code_opening("geen partijen hier")["appellant_type"], "UNKNOWN")
 

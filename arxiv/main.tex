@@ -20,19 +20,19 @@
   citecolor=blue
 }
 
-\title{\textbf{Global Water Law Judicial Decisions Dataset}:\\
-A Comparative Corpus of 83,596 Decisions from Brazil, Canada, and the Netherlands (2016--2026)}
+\title{\textbf{Global Water Law Judicial Decisions Dataset (v0.3.1)}:\\
+A Validated Comparative Corpus of 83,596 Decisions from Brazil, Canada, and the Netherlands (2016--2026)}
 
 \author{Claudio Klaus Junior}
 
-\date{May 2026}
+\date{December 2026 (Release v0.3.1)}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-We present the Global Water Law Judicial Decisions Dataset, a collection of 83,596 judicial decisions concerning water law and water governance from three jurisdictions: Brazil (11,724 decisions from 8 state courts, 2016--2026), Canada (3,218 decisions from federal and provincial courts via CanLII, 2016--2026), and the Netherlands (68,654 decisions from appellate and district courts via Rechtspraak.nl, 2016--2026). The dataset includes a unified schema with 13 core fields and 7 jurimetric variables coded via a multilingual regex engine covering Portuguese, English, Dutch, and French. Jurimetric variables capture: human rights and right-to-water framing, sustainability language, governance dispute category (12 categories), litigation outcome, Ministério Público involvement, Indigenous water rights, and collective/public interest framing. The dataset is designed to support the Legal Last Mile thesis—the study of administrative law as a structural gatekeeper that transforms physical access to water and sanitation into conditional legal status. Key empirical findings: Brazil shows 48\% tariff disputes and fewer than 1\% informal settlement cases, consistent with an ``Administrative Ghost'' pattern in which excluded populations cannot appear as plaintiffs; the Netherlands shows near-zero household connection disputes, consistent with a pre-litigation absorption model; Canada shows a fragmented, jurisdictionally opaque intermediate pattern. The dataset is openly deposited at Zenodo (\href{https://doi.org/10.5281/zenodo.19836413}{10.5281/zenodo.19836413}), Harvard Dataverse (\href{https://doi.org/10.7910/DVN/C9PEFS}{10.7910/DVN/C9PEFS}), DANS Data Station SSH (\href{https://doi.org/10.17026/SS/RVDBUF}{10.17026/SS/RVDBUF}), and OSF (\href{https://osf.io/admrq}{osf.io/admrq}). Scrapers and coding engine are released at \href{https://github.com/jrklaus8/water-law-dataset}{github.com/jrklaus8/water-law-dataset}.
+We present Release v0.3.1 of the Global Water Law Judicial Decisions Dataset, a comparative corpus of 83,596 scraped judicial decisions from three jurisdictions: Brazil (11,724 decisions across state courts including TJDFT, TJSP, and TJRJ), Canada (3,218 decisions from federal and provincial courts and tribunals via CanLII, enriched with 549 full texts via the Access to Administrative Justice [A2AJ] corpus), and the Netherlands (68,654 decisions from appellate and district administrative courts via Rechtspraak.nl, 2016--2026). Each record carries 13 standardized metadata fields and 8 jurimetric variables coded via a multilingual engine covering Portuguese, English, Dutch, and French: human rights and right-to-water framing, sustainability language, governance dispute category (19 substantive categories plus \texttt{other\_water} and a validated \texttt{not\_water\_related} filter), litigation outcome, Minist\'erio P\'ublico involvement, Indigenous water rights, collective/public interest framing, and a post-\emph{Marco Legal do Saneamento} (\emph{Lei} 14.026/2020) indicator. Across the 83,596 scraped records, the v0.3.1 water-core filter isolates 9,403 genuine water-governance decisions (8,152 in Brazil, 990 in the Netherlands, and 261 in Canada) while removing 74,193 non-water keyword-scrape false positives (population-weighted filter precision 99.77\%--99.79\% across a 207-case three-coder validation benchmark, binary Cohen's $\kappa = 0.873$--$0.932$) and reducing the uncategorized \texttt{other\_water} residual from 69.0\% in v0.2.x to 1.5\% (1,264 decisions). Empirical patterns strongly corroborate the \emph{Legal Last Mile} thesis: among water-relevant decisions, Brazil exhibits 66.5\% tariff disputes (5,425) and 14.2\% connection/disconnection disputes (1,158) alongside near-zero informal settlement litigation (27 cases, 0.3\%, even after adding post-2017 REURB terminology), consistent with an ``Administrative Ghost'' dynamic; the Netherlands exhibits near-zero household connection litigation (8 cases, 0.8\% of water decisions) and zero tariff disputes, reflecting pre-litigation administrative absorption; and Canada exhibits provincially fragmented permitting, riparian, sanitation, and Indigenous water disputes (34 Indigenous water cases recovered after A2AJ full-text enrichment). Data and validation artifacts are archived at Zenodo (\href{https://doi.org/10.5281/zenodo.19836413}{10.5281/zenodo.19836413}), Harvard Dataverse (\href{https://doi.org/10.7910/DVN/C9PEFS}{10.7910/DVN/C9PEFS}), DANS Data Station SSH (\href{https://doi.org/10.17026/SS/RVDBUF}{10.17026/SS/RVDBUF}), OSF (\href{https://osf.io/admrq}{osf.io/admrq}), and \href{https://github.com/jrklaus8/water-law-dataset}{github.com/jrklaus8/water-law-dataset}.
 \end{abstract}
 
 \textbf{Keywords:} water law; judicial decisions; jurimetrics; Brazil; Canada; Netherlands; comparative law; legal datasets; open data; administrative law
@@ -46,11 +46,11 @@ We present the Global Water Law Judicial Decisions Dataset, a collection of 83,5
 
 Access to water and sanitation is constitutionally or legislatively recognized in over 100 jurisdictions, yet hundreds of millions of people remain without reliable household service. The gap between formal legal recognition and material access is not explained only by infrastructure deficits or political will. It is also shaped by administrative law: the procedural, jurisdictional, and institutional architecture that determines who can claim a right, how, and before which institution.
 
-The \emph{Legal Last Mile} thesis frames this gap as a structural problem of legal architecture. Physical pipes may reach a neighbourhood without the residents of that neighbourhood acquiring the legal standing to claim service—because they lack a formal address, a registered property title, or a utility contract that would give them documentary standing before a court or administrative body. Courts, then, adjudicate water disputes predominantly among already-connected populations, while excluded populations remain invisible as litigants.
+The \emph{Legal Last Mile} thesis frames this gap as a structural problem of legal architecture. Physical pipes may reach a neighbourhood without the residents of that neighbourhood acquiring the legal standing to claim service---because they lack a formal address, a registered property title, or a utility contract that would give them documentary standing before a court or administrative body. Courts, then, adjudicate water disputes predominantly among already-connected populations, while excluded populations remain invisible as litigants.
 
-Testing this thesis empirically requires systematic data on who appears in water law litigation, over what disputes, and with what outcomes—across jurisdictions with different administrative architectures. The Global Water Law Judicial Decisions Dataset was built precisely for this purpose: a comparative corpus enabling jurimetric analysis of water governance as it plays out in actual judicial decisions.
+Testing this thesis empirically requires systematic data on who appears in water law litigation, over what disputes, and with what outcomes---across jurisdictions with different administrative architectures. The Global Water Law Judicial Decisions Dataset was built precisely for this purpose: a comparative corpus enabling jurimetric analysis of water governance as it plays out in actual judicial decisions.
 
-This paper documents the dataset's construction, coverage, schema, jurimetric coding engine, and key descriptive findings.
+This paper documents Release v0.3.1 of the dataset: its construction, coverage, 21-column schema, 21-category jurimetric coding engine, multi-coder validation benchmarks, and core comparative findings.
 
 %------------------------------------------------------------------
 \section{Theoretical Motivation: The Legal Last Mile}
@@ -60,11 +60,9 @@ The Legal Last Mile thesis draws on three complementary literatures:
 
 \paragraph{Judicialization of social rights.} A substantial comparative literature examines whether courts enforce social and economic rights, finding that litigation access itself is stratified: the users of courts are disproportionately middle-class, organized, and formally documented \citep{gauri2008,hirschl2004}. In Brazil, water litigation has been shown to reproduce rather than correct service inequalities \citep{haglund2014,haglund2019}.
 
-\paragraph{Administrative law and access.} The administrative preconditions for claiming a right—legal address, formal service contract, documentary proof of residence—function as a pre-litigation filter. Where these preconditions are embedded in regulatory design, informal settlement residents are systematically excluded before any court can reach the merits of their claim \citep{tokman2001,varley2013}.
+\paragraph{Administrative law and access.} The administrative preconditions for claiming a right---legal address, formal service contract, documentary proof of residence---function as a pre-litigation filter. Where these preconditions are embedded in regulatory design, informal settlement residents are systematically excluded before any court can reach the merits of their claim \citep{tokman2001,varley2013}.
 
-\paragraph{Comparative water governance.} Different administrative architectures generate different patterns of exclusion. Welfare-state models with universal service obligations and robust administrative review (such as the Netherlands) resolve most household disputes before litigation; market-oriented or fragmented models (such as Canada's provincially-segmented system) produce opacity and unmet legal need; hybrid models with strong constitutional rights but weak administrative delivery (such as Brazil) produce a paradox in which right-to-water rhetoric coexists with systematic exclusion \citep{castro2004,bakker2007}.
-
-The dataset was designed to make this comparative architecture visible in actual court records.
+\paragraph{Comparative water governance.} Different administrative architectures generate different patterns of exclusion. Welfare-state models with universal service obligations and robust administrative review (such as the Netherlands) resolve most household disputes before litigation; market-oriented or fragmented models (such as Canada's provincially segmented system) produce opacity and unmet legal need; hybrid models with strong constitutional rights but uneven administrative delivery (such as Brazil) produce a paradox in which right-to-water rhetoric coexists with systematic exclusion \citep{castro2004,bakker2007}.
 
 %------------------------------------------------------------------
 \section{Data Collection}
@@ -72,51 +70,35 @@ The dataset was designed to make this comparative architecture visible in actual
 
 \subsection{Brazil}
 
-Brazilian judicial decisions are available through individual state court (Tribunal de Justiça, TJ) portals. Each court operates an independent jurisprudência search interface, typically based on ESAJ, Elasticsearch, ASP.NET WebForms, or custom REST/GraphQL endpoints. There is no unified national portal for state court decisions; federal superior court decisions (STJ, STF) are separately accessible but were excluded from this collection as they represent a qualitatively different tier of adjudication.
+Brazilian judicial decisions are available through individual state court (\emph{Tribunal de Justi\c{c}a}, TJ) portals operating independent search interfaces (ESAJ, Elasticsearch, ASP.NET WebForms, or custom endpoints). Federal superior courts (STJ, STF) were excluded from this state-level collection as they represent an extraordinary appellate tier.
 
-\subsubsection{Accessible courts}
+\subsubsection{Accessible courts and v0.3.1 metadata reconciliation}
 
-Eight state courts were accessible to automated scraping: TJDFT (Brasília, Elasticsearch REST: 8,421 cases), TJSC (Santa Catarina, ESAJ AJAX: 1,224), TJRJ (Rio de Janeiro, ASP.NET WebForms: 1,219), TJSP (São Paulo, ESAJ POST: 574), and four smaller courts (TJRR, TJAC, TJPI, TJTO: 86 combined). An additional 200 hand-coded TJSP decisions from 1997--2015 were incorporated from an existing qualitative dataset \citep{haglund2019}.
+State court scraping yielded 11,724 Brazilian records: TJDFT (Bras\'ilia, Elasticsearch REST: 8,421 decisions), TJSP (S\~ao Paulo, ESAJ + historical S\~ao Paulo decisions incorporating 200 qualitative records following \citealt{haglund2019}: 2,084 decisions after v0.3.1 reconciliation of 1,884 ESAJ rows whose tribunal code had been left blank at merge), and TJRJ (Rio de Janeiro, ASP.NET WebForms: 1,219 decisions), with additional pilot scrapers prepared for TJSC, TJRR, TJAC, TJPI, and TJTO.
 
 \subsubsection{Blocked courts}
 
-Nineteen state courts were inaccessible due to: CAPTCHA protection (TJMG, TJSE, TJCE), CAS/SSO authentication (TJAM), SPA/JavaScript-only rendering without public API (TJGO, TJRO, TJMT), Cloudflare or HTTP-layer blocks (TJPB, TJAP, TJRN), server errors (TJBA), DNS/timeout failures (TJPE, TJPA, TJAL, TJRS, TJMS), and the absence of a jurisprudência endpoint (TJMA). The exclusion of these courts, particularly TJMG (Minas Gerais, the second-largest state by population), limits coverage in the Southeast and Northeast.
+Nineteen state courts were inaccessible to automated bulk harvesting due to CAPTCHA gates (TJMG, TJSE, TJCE), CAS/SSO authentication (TJAM), JavaScript-only SPAs without public endpoints (TJGO, TJRO, TJMT), HTTP/WAF blocks (TJPB, TJAP, TJRN), server errors (TJBA), or DNS/timeout failures (TJPE, TJPA, TJAL, TJRS, TJMS, TJMA). Targeted case-level verification via Legal Data Hunter (\texttt{legaldatahunter.com}) is documented in the repository's validation suite.
 
 \subsubsection{Search queries}
 
-Three keyword query groups were used:
+Three Portuguese query groups were used:
 \begin{itemize}[noitemsep]
-  \item \emph{Primary:} \texttt{água abastecimento fornecimento saneamento}
-  \item \emph{Secondary:} \texttt{corte suspensão fornecimento água}
-  \item \emph{Tertiary:} \texttt{proteção manancial recursos hídricos ambiental}
+  \item \emph{Primary:} \texttt{\'agua abastecimento fornecimento saneamento}
+  \item \emph{Secondary:} \texttt{corte suspens\~ao fornecimento \'agua}
+  \item \emph{Tertiary:} \texttt{prote\c{c}\~ao manancial recursos h\'idricos ambiental}
 \end{itemize}
 
 \subsection{Canada}
 
-Canadian decisions were collected via the CanLII REST API (Canadian Legal Information Institute), which provides free programmatic access to a database of 94,502+ legal documents from federal and provincial courts, tribunals, and administrative bodies. Three collection methods were used:
-
-\begin{enumerate}[noitemsep]
-  \item \textbf{CanLII keyword search} across all available databases: 228 cases
-  \item \textbf{113 additional CanLII databases} not covered in the main search endpoint: 157 cases
-  \item \textbf{Superior/appellate court expanded run}: 2,833 cases
-  \item \textbf{Legal Data Hunter semantic search} across the full CanLII corpus: additional cases surfacing water law by substance rather than title keyword
-\end{enumerate}
-
-A key methodological note: CanLII's \texttt{caseBrowse} endpoint does not return \texttt{decisionDate}; year was extracted from the citation string using a regex pattern matching the four-digit year following the jurisdiction code.
+Canadian decisions (3,218 unique records, 2016--2026) were collected via the CanLII REST API (\url{https://www.canlii.org}) across three passes: (1) main keyword search across core databases (228 cases), (2) 113 supplemental tribunal/court databases (157 cases), and (3) an expanded superior and appellate court run (2,833 cases). Because CanLII's \texttt{caseBrowse} metadata endpoint returns case titles and citations without full decision text, Release v0.3.1 enriches all 549 resolvable appellate and federal/superior court citations (\texttt{ONCA}, \texttt{BCSC}, \texttt{BCCA}, \texttt{NSSC}, \texttt{FC}, \texttt{FCA}, \texttt{NSCA}, \texttt{SCC}, \texttt{TCC}, \texttt{CHRT}, \texttt{SST}; 98.7\% resolution rate) with full decision texts and public URLs from the open Access to Administrative Justice (\texttt{api.a2aj.ca}) corpus.
 
 \subsection{Netherlands}
 
-Dutch judicial decisions are published as structured XML via the Rechtspraak Open Data API (\url{https://data.rechtspraak.nl/}), a fully open, authentication-free service. Two scrapers were used:
-
-\begin{enumerate}[noitemsep]
-  \item \textbf{Base scraper} (\texttt{rechtspraak\_scraper.py}): targeted the Raad van State (RvS, the supreme administrative court) and all 11 district courts (Rechtbanken), yielding 17,783 district court decisions (2016--2026).
-  \item \textbf{Expanded scraper} (\texttt{rechtspraak\_expanded.py}): targeted RvS (100,221 total decisions all years), CBb (College van Beroep voor het bedrijfsleven: 17,768), and GHARL (Gerechtshof Arnhem-Leeuwarden: 480), filtered to 2016--2026 yielding 50,871 decisions.
-\end{enumerate}
-
-The two NL datasets were combined with ECLI-based deduplication, yielding 68,654 unique decisions.
+Dutch judicial decisions (68,654 unique ECLI-deduplicated records, 2016--2026) were harvested as structured XML via the Rechtspraak Open Data API (\url{https://data.rechtspraak.nl/}) using two scrapers targeting (1) all 11 district courts (\emph{Rechtbanken}, 17,783 decisions) and (2) the \emph{Afdeling bestuursrechtspraak van de Raad van State} (RvS), \emph{College van Beroep voor het bedrijfsleven} (CBb), and \emph{Gerechtshof Arnhem-Leeuwarden} (GHARL) (50,871 decisions in the 2016--2026 window).
 
 %------------------------------------------------------------------
-\section{Dataset Schema}
+\section{Dataset Schema (v0.3.1)}
 %------------------------------------------------------------------
 
 \subsection{Core fields (all countries)}
@@ -126,167 +108,170 @@ The two NL datasets were combined with ECLI-based deduplication, yielding 68,654
 Field & Type & Description \\
 \midrule
 \texttt{country} & string & Brazil / Canada / Netherlands \\
-\texttt{tribunal} & string & Court code (e.g., TJDFT, ONCA, RvS) \\
+\texttt{tribunal} & string & Court code (e.g., TJDFT, TJSP, ONCA, RvS) \\
 \texttt{court\_name} & string & Full court name \\
-\texttt{case\_id} & string & Unique case identifier (process number or ECLI) \\
-\texttt{title} & string & Case title or ementa header \\
-\texttt{date} & string & Decision date (YYYY-MM-DD) \\
-\texttt{year} & integer & Decision year \\
-\texttt{case\_type} & string & Procedural class (e.g., Apelação Cível) \\
-\texttt{chamber} & string & Chamber or division \\
-\texttt{judge} & string & Reporting judge \\
-\texttt{legal\_area} & string & Legal area or rechtsgebied \\
-\texttt{summary} & string & Decision summary (ementa / inhoudsindicatie) \\
-\texttt{url} & string & Source URL \\
+\texttt{case\_id} & string & Unique case identifier (CNJ process number, neutral citation, or ECLI) \\
+\texttt{title} & string & Case title or header \\
+\texttt{date} & string & Decision date (ISO \texttt{YYYY-MM-DD} or \texttt{DD/MM/YYYY}) \\
+\texttt{year} & integer & Four-digit decision year \\
+\texttt{case\_type} & string & Procedural class (e.g., \emph{Apela\c{c}\~ao C\'ivel}, \emph{Beroep}) \\
+\texttt{chamber} & string & Chamber or judicial division \\
+\texttt{judge} & string & Reporting judge (\emph{relator}) where available \\
+\texttt{legal\_area} & string & Source portal legal area or \emph{rechtsgebied} \\
+\texttt{summary} & string & Decision summary (\emph{ementa} / \emph{inhoudsindicatie} / keywords) \\
+\texttt{url} & string & Source URL (backfilled via A2AJ for 549 Canadian rows in v0.3.1) \\
 \bottomrule
 \end{longtable}
 
-\subsection{Jurimetric variables}
-
-Seven binary or categorical variables were coded via the jurimetric engine (see Section~\ref{sec:coding}):
+\subsection{Jurimetric variables (8 coded fields)}
 
 \begin{longtable}{@{}lll@{}}
 \toprule
 Variable & Type & Description \\
 \midrule
-\texttt{hr\_language} & binary & Human rights / right-to-water framing \\
-\texttt{sust\_language} & binary & Sustainability / environmental framing \\
-\texttt{governance\_cat} & categorical & Dispute type (12 categories) \\
-\texttt{win\_loss} & categorical & user\_wins / utility\_wins / mixed / unclear \\
-\texttt{mp\_involvement} & binary & Ministério Público as litigant (Brazil only) \\
+\texttt{hr\_language} & binary & Human rights / right-to-water framing (water-relevant cases) \\
+\texttt{sust\_language} & binary & Sustainability / environmental framing (water-relevant cases) \\
+\texttt{governance\_cat} & categorical & Dispute taxonomy (19 substantive categories + \texttt{other\_water} + \texttt{not\_water\_related}) \\
+\texttt{win\_loss} & categorical & \texttt{user\_wins} / \texttt{utility\_wins} / \texttt{mixed} / \texttt{unclear} (Brazil; \texttt{not\_coded} elsewhere) \\
+\texttt{mp\_involvement} & binary & Minist\'erio P\'ublico or \emph{a\c{c}\~ao civil p\'ublica} (Brazil) \\
 \texttt{indigenous\_water} & binary & Indigenous / First Nations water rights \\
-\texttt{public\_interest} & binary & Collective action / diffuse rights framing \\
+\texttt{public\_interest} & binary & Collective action / public-interest framing \\
+\texttt{post\_marco\_legal} & binary & Brazil only: \texttt{1} on/after 15 July 2020 (\emph{Lei} 14.026/2020), \texttt{0} before \\
 \bottomrule
 \end{longtable}
 
 %------------------------------------------------------------------
-\section{Jurimetric Coding Engine}
+\section{Jurimetric Coding Engine and Multi-Coder Validation}
 \label{sec:coding}
 %------------------------------------------------------------------
 
-The jurimetric coding engine (\texttt{utils/jurimetric\_coding.py}) applies approximately 120 regex patterns across four languages (Portuguese, English, Dutch, French) to classify each decision.
+\subsection{21-Category Taxonomy and Water-Core False-Positive Filter}
 
-\subsection{Human rights and sustainability language}
+The coding engine (\texttt{utils/jurimetric\_coding.py}, pure Python standard library) applies multilingual regular expressions across Portuguese, English, Dutch, and French. Release v0.3.0/v0.3.1 expanded the dispute taxonomy from 12 to 21 labels: 19 substantive governance categories (\texttt{tariff\_dispute}, \texttt{connection\_refusal}, \texttt{sanitation\_sewage}, \texttt{flood\_protection}, \texttt{pipe\_leak\_damage}, \texttt{riparian\_waterway}, \texttt{flooding}, \texttt{spatial\_planning\_water}, \texttt{waterboard\_governance}, \texttt{water\_infrastructure\_contract}, \texttt{environmental\_protection}, \texttt{water\_quality}, \texttt{irrigation\_agricultural}, \texttt{groundwater}, \texttt{informal\_settlement}, \texttt{hydroelectric\_dam}, \texttt{water\_theft\_fraud}, \texttt{regulatory\_permit}, and \texttt{fisheries\_water}), a genuine residual (\texttt{other\_water}), and an upstream false-positive filter (\texttt{not\_water\_related}).
 
-\texttt{hr\_language} is set to 1 if the decision summary (not the full text) contains explicit human rights or right-to-water framing—phrases such as \emph{direito humano à água}, \emph{right to water}, \emph{mensenrecht op water}, or \emph{droit à l'eau}. The restriction to summary-only text was adopted after early tests showed a 98\%+ false positive rate when the full record was searched, due to the legal\_area field containing ``Direito à Água / Saneamento'' as a classification label.
+Two v0.3.1 refinements eliminate cross-field contamination discovered during forensic auditing: (1) synthetic scraper-assigned \texttt{legal\_area} labels (\texttt{"Direito \`a \'Agua / Saneamento"} and \texttt{"Water Law"}) are excluded from governance matching so non-water cases cannot pass the water-core filter via metadata alone; and (2) pure electricity utility disputes (\emph{energia el\'etrica}) lacking substantive water or sanitation terms are routed directly to \texttt{not\_water\_related}. Post-2017 Brazilian land-regularization terms (\emph{Lei} 13.465/2017: \texttt{REURB}, \emph{n\'ucleo urbano informal}) are included in \texttt{informal\_settlement}.
 
-\texttt{sust\_language} is set to 1 if the summary contains sustainability, environmental protection, or intergenerational equity language.
+\subsection{Inter-Coder Reliability and Outcome Validation}
 
-\subsection{Governance categories}
-
-\texttt{governance\_cat} assigns each case to one of 12 categories based on keyword patterns applied to all text fields. Categories were derived inductively from pilot coding of 500 Brazilian decisions and refined to produce mutually exclusive, exhaustive coverage. The \texttt{other\_water} category serves as a residual.
-
-\subsection{Win/loss}
-
-\texttt{win\_loss} is coded from outcome language in the summary: phrases indicating the user's claim succeeded (\emph{provimento}, \emph{procedente}), the utility prevailed (\emph{improvimento}, \emph{improcedente}), or mixed outcomes. The high \texttt{unclear} count (9,108) reflects the TJDFT Elasticsearch output, which often provides only a brief excerpt of the decision rather than a full ementa with outcome language.
-
-%------------------------------------------------------------------
-\section{Coverage and Limitations}
-%------------------------------------------------------------------
-
-\subsection{Brazil}
-Coverage is limited to 8 of 27 state courts. The 19 inaccessible courts include several of the most populous states (Minas Gerais, Paraná, Ceará, Pernambuco), which likely contain a disproportionate share of water law litigation. The dataset therefore underrepresents Brazil's Northeast and Interior, which also have the highest rates of precarious water access—precisely the regions where Legal Last Mile dynamics would be most acute. Results for Brazil should be interpreted as a partial view weighted toward the South, Southeast (minus MG), and Centre-West (TJDFT).
-
-\subsection{Canada}
-Canada's CanLII API returns decisions where water law appears in the title or keywords. Substantive water law decisions where water is one issue among many may be missed. The semantic search supplement (Legal Data Hunter) partially addresses this but does not achieve exhaustive coverage. First Nations water rights cases are almost certainly undercounted: many disputes are resolved through negotiation, administrative channels, or the specific Indigenous rights framework of the Canadian courts, and may not appear in the general CanLII corpus with keyword matches.
-
-\subsection{Netherlands}
-The Rechtspraak Open Data API is comprehensive: all published decisions are available as structured XML. Coverage should approach the universe of published water law decisions. The primary limitation is that Netherlands courts have a general low publication rate for lower-instance decisions (not all rechtbank decisions are published), meaning the district court data likely undercounts total litigation volume.
+Four validation benchmarks are archived in \texttt{validation/}:
+\begin{enumerate}[noitemsep]
+  \item \textbf{207-case stratified gold-standard \& three-coder audit:} Across a 207-decision stratified sample coded independently by the human author, a first LLM coder (Claude), and a blind second LLM coder (Gemini 4 Carbon), population-weighted precision of the \texttt{not\_water\_related} filter is \textbf{99.77\%--99.79\%}. On the 91-case reproducibility subsample with the documented S\~ao Paulo \emph{mananciais} watershed-protection rule applied, Author--Claude agreement is 90.1\% ($\kappa = 0.832$, 95\% bootstrap CI $[0.721, 0.926]$; binary \texttt{WATER}/\texttt{NOT\_WATER} $\kappa = 0.932$, $n = 59$), and full 207-case blind second-model replication yields $\kappa = 0.836$ (binary $\kappa = 0.873$).
+  \item \textbf{Dutch \emph{Beslissing} \& appellant coding (\texttt{utils/nl\_outcome\_coding.py}, \texttt{utils/nl\_appellant\_coding.py}):} Rule-based XML parsing of the operative \emph{Beslissing} section (separating ancillary \emph{schadevergoeding} rejections from main appeal dispositions) achieves substantial blind concordance ($\kappa = 0.702$, $n = 166$), while caption party coding distinguishing \texttt{WATER\_BOARD}, \texttt{MUNICIPALITY}, \texttt{WATER\_UTILITY}, \texttt{ENERGY\_UTILITY}, \texttt{COMPANY}, and \texttt{PRIVATE\_ANONYMISED} appellants achieves $\kappa = 0.741$ ($n = 140$).
+  \item \textbf{Brazilian appellate disposition audit (\texttt{validation/brazil\_outcomes/}):} Tail-disposition parsing across \texttt{unclear} Brazilian summaries (after correcting negated \emph{n\~ao provido} and cross-appeal patterns) shows appellate affirmances (\texttt{DESPROVIDO}, 71.9\% of recognized dispositions) outnumbering reversals (\texttt{PROVIDO}, 19.2\%) by nearly four to one.
+  \item \textbf{Canadian A2AJ full-text benchmark:} Blind full-text coding of 150 Canadian decisions retrieved via \texttt{api.a2aj.ca} confirmed that title-only metadata severely undercounted substantive categories; applying A2AJ full texts across all 549 resolvable citations in v0.3.1 increased identified Canadian water-law cases from 163 to 261 (+60.1\%) and \texttt{indigenous\_water} cases from 1 to 34.
+\end{enumerate}
 
 %------------------------------------------------------------------
-\section{Empirical Findings}
+\section{Empirical Findings (v0.3.1)}
 %------------------------------------------------------------------
 
 \subsection{Brazil}
 
-Table~\ref{tab:brazil} presents the governance category distribution for Brazil's 11,724 decisions.
+Of 11,724 scraped Brazilian records, 8,152 are substantive water-governance decisions and 3,572 (30.5\%) are non-water false positives filtered into \texttt{not\_water\_related}. Table~\ref{tab:brazil} reports the top categories among the 8,152 water-relevant decisions (with shares of both the 8,152 water corpus and all 11,724 scraped rows).
 
 \begin{table}[h]
 \centering
-\caption{Brazil governance categories (11,724 cases, 2016--2026)}
+\caption{Brazil governance categories in v0.3.1 (8,152 water-relevant of 11,724 scraped cases)}
 \label{tab:brazil}
-\begin{tabular}{@{}lrr@{}}
+\begin{tabular}{@{}lrrr@{}}
 \toprule
-Category & Count & \% \\
+Category & Count & \% of Water Cases ($8{,}152$) & \% of Raw ($11{,}724$) \\
 \midrule
-Tariff dispute & 5,634 & 48.1\% \\
-Other water & 4,252 & 36.3\% \\
-Connection refusal & 1,160 & 9.9\% \\
-Sanitation/sewage & 265 & 2.3\% \\
-Riparian/waterway & 47 & 0.4\% \\
-Informal settlement & 96 & 0.8\% \\
+Tariff dispute (\texttt{tariff\_dispute}) & 5,425 & 66.5\% & 46.3\% \\
+Connection refusal / cutoff (\texttt{connection\_refusal}) & 1,158 & 14.2\% & 9.9\% \\
+Other water (\texttt{other\_water} residual) & 853 & 10.5\% & 7.3\% \\
+Sanitation / sewage (\texttt{sanitation\_sewage}) & 247 & 3.0\% & 2.1\% \\
+Pipe leak / property damage (\texttt{pipe\_leak\_damage}) & 189 & 2.3\% & 1.6\% \\
+Infrastructure / PPP contract (\texttt{water\_infrastructure\_contract}) & 73 & 0.9\% & 0.6\% \\
+Water quality (\texttt{water\_quality}) & 44 & 0.5\% & 0.4\% \\
+Informal settlement / REURB (\texttt{informal\_settlement}) & 27 & 0.3\% & 0.2\% \\
+Remaining 9 water categories combined & 136 & 1.7\% & 1.2\% \\
+\midrule
+\emph{Filtered non-water (\texttt{not\_water\_related})} & \emph{3,572} & --- & \emph{30.5\%} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The near-absence of informal settlement cases (0.8\%) is the dataset's most theoretically significant finding. In Brazil, 12--15\% of the urban population lives in informal settlements (\emph{favelas}, \emph{loteamentos irregulares}) without formal utility contracts. If litigation were distributed proportionally, informal settlement disputes would represent a substantial fraction of the docket. Their near-absence is consistent with the Administrative Ghost hypothesis: these populations lack the documentary prerequisites—formal address, registered utility contract, property title—required to establish legal standing as water users in the first instance.
-
-By contrast, tariff disputes (48.1\%) require an existing formal service contract to bring, structurally selecting for already-connected populations who can litigate the \emph{terms} of their service.
-
-Win/loss outcomes show utilities prevailing in approximately 70\% of resolved cases (1,476 utility wins vs. 629 user wins), with 511 mixed outcomes. Human rights language appears in only 1.9\% of Brazilian decisions (226 of 11,724), despite Brazil's constitutional right to sanitation (Art. 6, CF/1988, as amended).
+Even after adding post-2017 \texttt{REURB} (\emph{n\'ucleo urbano informal}) patterns, informal settlement water litigation accounts for just 27 decisions (0.33\% of water-relevant litigation), whereas tariff disputes (5,425; 66.5\%) and connection/disconnection disputes among metered or contractually recognized users (1,158; 14.2\%) dominate the docket. Explicit right-to-water language (\texttt{hr\_language}) appears in 201 water decisions (2.5\%), and Minist\'erio P\'ublico participation (\texttt{mp\_involvement}) in 240 (2.9\%). Across dated Brazilian decisions, 3,555 precede and 5,066 follow the 15 July 2020 \emph{Marco Legal do Saneamento} (\emph{Lei} 14.026/2020).
 
 \subsection{Netherlands}
 
-The Netherlands' 68,654 decisions show near-zero household-level disputes (Table~\ref{tab:nl}). This reflects the pre-litigation absorption model: universal service obligations, mandatory administrative review (\emph{bezwaar}/\emph{beroep}), and Ombudsman mechanisms resolve household disputes before they reach courts. Published decisions address systemic water governance—permits, water board decisions, environmental regulation—not household access.
+Because Rechtspraak keyword searches sweep broad administrative dockets (such as asylum decisions mentioning countries or general spatial permits), the v0.3.1 water-core filter reclassifies 67,664 of 68,654 scraped Dutch records (98.6\%) as \texttt{not\_water\_related}, isolating 990 genuine water-governance decisions (Table~\ref{tab:nl}).
 
 \begin{table}[h]
 \centering
-\caption{Netherlands governance categories (68,654 cases, 2016--2026)}
+\caption{Netherlands governance categories in v0.3.1 (990 water-relevant of 68,654 scraped cases)}
 \label{tab:nl}
-\begin{tabular}{@{}lrr@{}}
+\begin{tabular}{@{}lrrr@{}}
 \toprule
-Category & Count & \% \\
+Category & Count & \% of Water Cases ($990$) & \% of Raw ($68{,}654$) \\
 \midrule
-Other water & 68,110 & 99.2\% \\
-Irrigation/agricultural & 170 & 0.2\% \\
-Regulatory/permit & 97 & 0.1\% \\
-Flooding/drainage & 72 & 0.1\% \\
+Other water (\texttt{other\_water} residual) & 338 & 34.1\% & 0.49\% \\
+Flood protection / dikes (\texttt{flood\_protection}) & 212 & 21.4\% & 0.31\% \\
+Spatial planning / \emph{watertoets} (\texttt{spatial\_planning\_water}) & 98 & 9.9\% & 0.14\% \\
+Water board governance (\texttt{waterboard\_governance}) & 79 & 8.0\% & 0.12\% \\
+Riparian / waterway (\texttt{riparian\_waterway}) & 76 & 7.7\% & 0.11\% \\
+Flooding / \emph{waterschade} (\texttt{flooding}) & 73 & 7.4\% & 0.11\% \\
+Environmental / Natura 2000 (\texttt{environmental\_protection}) & 32 & 3.2\% & 0.05\% \\
+Groundwater (\texttt{groundwater}) & 29 & 2.9\% & 0.04\% \\
+Sanitation / \emph{riolering} (\texttt{sanitation\_sewage}) & 23 & 2.3\% & 0.03\% \\
+Connection / supply access (\texttt{connection\_refusal}) & 8 & 0.8\% & 0.01\% \\
+Remaining 5 water categories combined & 22 & 2.2\% & 0.03\% \\
+\midrule
+\emph{Filtered non-water (\texttt{not\_water\_related})} & \emph{67,664} & --- & \emph{98.56\%} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-No Netherlands decision in the dataset invokes human rights or right-to-water framing. This is not evidence that the Netherlands lacks effective water rights—the opposite is true—but rather that water access is institutionally settled in the Netherlands to a degree that never requires rights-based judicial mobilization.
+Dutch litigation centres on public-law flood defence (\emph{dijken}/\emph{waterkeringen}, 21.4\%), spatial planning \emph{watertoets} review (9.9\%), and \emph{waterschap} levies and \emph{peilbesluiten} (8.0\%). Household tariff disputes (0) and informal settlement disputes (0) are completely absent, and connection disputes number only 8 across a decade---reflecting statutory disconnection safeguards under the \emph{Drinkwaterwet} and \emph{Regeling afsluitbeleid voor kleinverbruikers van drinkwater} and pre-litigation resolution via \emph{bezwaar}.
 
 \subsection{Canada}
 
-Canada's 3,218 decisions show an intermediate pattern (Table~\ref{tab:canada}): dominated by general water decisions (95.7\%), with small proportions of hydroelectric/dam and irrigation/agricultural disputes. The near-absence of connection refusal and tariff disputes, combined with the structural fragmentation of Canadian water governance across provincial, federal, and First Nations jurisdictions, is consistent with a model of fragmented opacity: household disputes may exist but are absorbed or deflected by jurisdictional complexity before reaching courts.
+In Canada, filtering out non-water tort and procedural matches leaves 261 confirmed water-governance decisions across 3,218 scraped records (Table~\ref{tab:canada}), heavily enriched by the 549-case A2AJ full-text pass.
 
 \begin{table}[h]
 \centering
-\caption{Canada governance categories (3,218 cases, 2016--2026)}
+\caption{Canada governance categories in v0.3.1 (261 water-relevant of 3,218 scraped cases)}
 \label{tab:canada}
-\begin{tabular}{@{}lrr@{}}
+\begin{tabular}{@{}lrrr@{}}
 \toprule
-Category & Count & \% \\
+Category & Count & \% of Water Cases ($261$) & \% of Raw ($3{,}218$) \\
 \midrule
-Other water & 3,080 & 95.7\% \\
-Hydroelectric/dam & 44 & 1.4\% \\
-Irrigation/agricultural & 40 & 1.2\% \\
-Sanitation/sewage & 18 & 0.6\% \\
-Flooding & 11 & 0.3\% \\
+Other water (\texttt{other\_water} residual) & 73 & 28.0\% & 2.27\% \\
+Sanitation / wastewater (\texttt{sanitation\_sewage}) & 42 & 16.1\% & 1.31\% \\
+Riparian / waterway (\texttt{riparian\_waterway}) & 42 & 16.1\% & 1.31\% \\
+Irrigation / agricultural (\texttt{irrigation\_agricultural}) & 38 & 14.6\% & 1.18\% \\
+Flooding (\texttt{flooding}) & 12 & 4.6\% & 0.37\% \\
+Tariff / utility rate (\texttt{tariff\_dispute}) & 11 & 4.2\% & 0.34\% \\
+Environmental protection (\texttt{environmental\_protection}) & 11 & 4.2\% & 0.34\% \\
+Regulatory / Water Act permit (\texttt{regulatory\_permit}) & 10 & 3.8\% & 0.31\% \\
+Connection / supply refusal (\texttt{connection\_refusal}) & 4 & 1.5\% & 0.12\% \\
+Remaining 7 water categories combined & 18 & 6.9\% & 0.56\% \\
+\midrule
+\emph{Filtered non-water (\texttt{not\_water\_related})} & \emph{2,957} & --- & \emph{91.89\%} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The dataset contains only 1 case coded as \texttt{indigenous\_water}—almost certainly a severe undercount given the scale of First Nations water crises in Canada, and consistent with the argument that Indigenous water disputes are resolved (or suppressed) through channels other than the general court system.
+Crucially, A2AJ full-text enrichment increased detected \texttt{indigenous\_water} cases from 1 (under title-only matching) to 34 (13.0\% of water-relevant Canadian decisions), demonstrating that Indigenous water governance and First Nations drinking-water litigation frequently appear under constitutional, administrative, or representative party captions that omit the word ``water'' from the case title.
 
 \subsection{Comparative summary}
 
 \begin{table}[h]
 \centering
-\caption{Comparative jurimetric summary}
+\caption{Comparative jurimetric summary (v0.3.1; percentages of water-relevant corpus)}
 \label{tab:comparative}
 \begin{tabular}{@{}llll@{}}
 \toprule
 Dimension & Brazil & Canada & Netherlands \\
 \midrule
-Total decisions & 11,724 & 3,218 & 68,654 \\
-Dominant dispute & Tariff (48\%) & General (96\%) & General (99\%) \\
-Connection refusal & 9.9\% & $<$0.1\% & $<$0.1\% \\
-Informal settlement & 0.8\% & 0\% & 0\% \\
-HR language & 1.9\% & 0\% & 0\% \\
-Utility win rate & $\sim$70\% & N/A & N/A \\
-Pre-litigation absorption & Low & Medium & High \\
+Scraped records / Water-relevant & 11,724 / 8,152 & 3,218 / 261 & 68,654 / 990 \\
+Dominant water category & Tariff (66.5\%) & Sanitation \& Riparian (32.2\%) & Flood \& Planning (31.3\%) \\
+Connection refusal & 1,158 (14.2\%) & 4 (1.5\%) & 8 (0.8\%) \\
+Informal settlement & 27 (0.3\%) & 1 (0.4\%) & 0 (0\%) \\
+Right-to-water framing & 201 (2.5\%) & 4 (1.5\%) & 0 (0\%) \\
+Indigenous water rights & 1 ($<$0.1\%) & 34 (13.0\%) & 0 (0\%) \\
+Pre-litigation absorption & Low & Fragmented / Tribunal-split & High (\emph{Drinkwaterwet} / \emph{Awb}) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -295,28 +280,26 @@ Pre-litigation absorption & Low & Medium & High \\
 \section{AI Disclosure}
 %------------------------------------------------------------------
 
-This dataset was built with the assistance of Claude (Anthropic), an AI assistant. Claude assisted with: scraper development (web scrapers for Brazilian state courts, CanLII, and Rechtspraak.nl, including pagination logic and authentication handling); data pipeline (merge, deduplication, and normalization scripts); jurimetric coding engine (regex patterns across four languages); and repository deposit workflows (Zenodo, Harvard Dataverse, DANS, OSF). All research design decisions, methodological choices, variable definitions, and intellectual interpretations are those of the human researcher.
+Scraper development, normalization pipelines, multilingual regex coding, and documentation were developed with AI assistance from Claude (Anthropic), with independent blind second-model validation and code auditing conducted using OpenAI Codex and Google Gemini (via Antigravity). Consistent with COPE and ICMJE authorship standards, AI tools are not listed as authors; all research design decisions, eligibility rules, variable definitions, and scholarly interpretations are the sole responsibility of the human author.
 
 %------------------------------------------------------------------
 \section{Acknowledgements}
 %------------------------------------------------------------------
 
-This research is inspired by the work of Professor LaDawn Haglund on comparative water law, water governance, and the judicialization of water and sanitation in Brazil. The Canadian collection was significantly enriched through the Legal Data Hunter platform (\url{https://legaldatahunter.com}), which provides semantic search across 18M+ legal documents. CanLII (\url{https://www.canlii.org}) and Rechtspraak.nl (\url{https://www.rechtspraak.nl}) provided the public APIs that made systematic collection possible.
+This research builds on the scholarship of Professor LaDawn Haglund on comparative water governance and the judicialization of water and sanitation in Brazil \citep{haglund2014,haglund2019,haglund2019b}. Canadian full-text enrichment and cross-jurisdictional verification drew on the open Access to Administrative Justice API (\url{https://api.a2aj.ca}), CanLII (\url{https://www.canlii.org}), Legal Data Hunter (\url{https://legaldatahunter.com}), and Rechtspraak Open Data (\url{https://www.rechtspraak.nl}).
 
 %------------------------------------------------------------------
 \section{Data Availability}
 %------------------------------------------------------------------
 
-The dataset is permanently archived and freely accessible at:
-
+Release v0.3.1 (\texttt{water\_law\_global\_coded\_v0.3.1.csv}, SHA-256 \texttt{2ae49b8ace98005ae...}) and its validation suite are archived at:
 \begin{itemize}[noitemsep]
   \item \textbf{Zenodo} (primary archive): \url{https://doi.org/10.5281/zenodo.19836413}
   \item \textbf{Harvard Dataverse}: \url{https://doi.org/10.7910/DVN/C9PEFS}
   \item \textbf{DANS Data Station SSH}: \url{https://doi.org/10.17026/SS/RVDBUF}
   \item \textbf{OSF}: \url{https://osf.io/admrq}
+  \item \textbf{GitHub}: \url{https://github.com/jrklaus8/water-law-dataset}
 \end{itemize}
-
-Scrapers, coding engine, and documentation: \url{https://github.com/jrklaus8/water-law-dataset}
 
 %------------------------------------------------------------------
 \bibliographystyle{plainnat}
