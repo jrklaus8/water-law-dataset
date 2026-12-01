@@ -38,6 +38,22 @@ MIN_STUDIES_PER_MODERATOR <- 10 # ANALYSIS_PLAN.md S8, explicit.
 
 effect_sizes <- read.csv("05_analysis/effect_sizes/effect_sizes.csv", stringsAsFactors = FALSE)
 extraction <- read.csv("03_extraction/extracted_data/extraction_database.csv", stringsAsFactors = FALSE)
+linked_path <- "03_extraction/extracted_data/linked_reports_2026-09-28.csv"
+linked_reports <- if (file.exists(linked_path)) read.csv(linked_path, stringsAsFactors = FALSE) else data.frame()
+
+# Build sample_cluster_id from linked_reports_2026-09-28.csv so companion or
+# shared-sample report pairs (e.g. S294/S366, S526/S539) are detected alongside
+# duplicate study_ids before any pooling is attempted (R-04).
+cluster_map <- setNames(extraction$study_id, extraction$study_id)
+if (nrow(linked_reports) > 0 && all(c("study_id_a", "study_id_b") %in% names(linked_reports))) {
+  for (idx in seq_len(nrow(linked_reports))) {
+    sa <- linked_reports$study_id_a[idx]
+    sb <- linked_reports$study_id_b[idx]
+    root_id <- if (sa %in% names(cluster_map)) cluster_map[[sa]] else sa
+    cluster_map[[sa]] <- root_id
+    cluster_map[[sb]] <- root_id
+  }
+}
 
 # effect_sizes.csv itself has no jurisdiction/context columns (see its
 # schema in DATA_DICTIONARY.md) -- moderator and subgroup candidates live
@@ -92,14 +108,31 @@ for (fam in families) {
   # family -- that's exactly the dependence CODEBOOK.md S12 says needs a
   # deliberate multilevel/RVE/multivariate decision, not an accident.
   dupe_studies <- fam_data %>% count(study_id) %>% filter(n > 1)
-  if (nrow(dupe_studies) > 0) {
+  fam_data$sample_cluster_id <- ifelse(fam_data$study_id %in% names(cluster_map),
+                                        unname(cluster_map[fam_data$study_id]),
+                                        fam_data$study_id)
+  dupe_clusters <- fam_data %>% count(sample_cluster_id) %>% filter(n > 1)
+  if (nrow(dupe_studies) > 0 || nrow(dupe_clusters) > 0) {
     warning(sprintf(
-      "Family %s: %d study/studies contribute more than one pooled effect (%s). ",
-      fam, nrow(dupe_studies), paste(dupe_studies$study_id, collapse = ", ")),
+      "Family %s: non-independent effects detected (%d multi-row study_id(s), %d linked/shared-sample cluster(s): %s). ",
+      fam, nrow(dupe_studies), nrow(dupe_clusters),
+      paste(unique(c(dupe_studies$study_id, dupe_clusters$sample_cluster_id)), collapse = ", ")),
       "ANALYSIS_PLAN.md S11 requires a deliberate dependence-modeling decision ",
       "(multilevel / robust-variance / multivariate) before pooling these as if ",
       "independent -- this script does NOT make that decision for you. Resolve ",
       "before trusting the model fit below.")
+  }
+
+  # R-02: Guard against pooling incompatible effect-measure scales (e.g. raw OR
+  # with linear beta or percentage points; ratio measures must be on log scale).
+  if ("effect_measure_scale" %in% names(fam_data) && length(unique(na.omit(fam_data$effect_measure_scale))) > 1) {
+    stop(sprintf("Family %s mixes incompatible effect_measure_scale values (%s); harmonize to a single scale (e.g. log OR) before pooling.",
+                 fam, paste(unique(na.omit(fam_data$effect_measure_scale)), collapse = ", ")))
+  }
+  if ("effect_measure" %in% names(fam_data) && length(unique(na.omit(fam_data$effect_measure))) > 1) {
+    warning(sprintf("Family %s pooled rows carry %d distinct effect_measure labels (%s). Verify all yi/sei values share a common analysis scale (e.g. log(OR) with delta-method SE) before interpreting rma().",
+                    fam, length(unique(na.omit(fam_data$effect_measure))),
+                    paste(head(unique(na.omit(fam_data$effect_measure)), 4), collapse = "; ")))
   }
 
   # ANALYSIS_PLAN.md S5: random effects, because studies are expected to

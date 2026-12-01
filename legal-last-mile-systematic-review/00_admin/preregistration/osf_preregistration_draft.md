@@ -1,7 +1,7 @@
 # OSF Generalized Systematic Review Registration — Transparent Retrospective / Post-Execution Protocol Registration
 
-**Frozen at Release `0.2.0-interim` (2026-10-14).** Snapshot: the git commit tagged `v0.2.0-interim` of
-`github.com/jrklaus8/water-law-dataset` (branch `claude/legal-last-mile-review-spec-8ri0zs`). The tag marks the commit that carries this file, which is the **complete state after open items A13, A14 and A8 were closed**; record its full hash (`git rev-parse 'v0.2.0-interim^{commit}'`) on the OSF form. The tag is pushed by the researcher from a local clone. An earlier local tag on `a23f63e`, made before those three items were closed, is superseded and was never pushed.
+**Frozen at Release `0.2.0-interim` (2026-10-14; count typo on line 80 reconciled 2026-12-01).** Snapshot: the git commit tagged `v0.2.0-interim` of
+`github.com/jrklaus8/water-law-dataset` (branch `main`). The tag marks the commit that carries this file, which is the **complete state after open items A13, A14 and A8 were closed**; record its full hash (`git rev-parse 'v0.2.0-interim^{commit}'`) on the OSF form. The tag is pushed by the researcher from a local clone. An earlier local tag on `a23f63e`, made before those three items were closed, is superseded and was never pushed.
 
 Status: **ready for upload; not yet submitted.** The AI that prepared this file has no OSF account access, so the
 submission itself can only be done by the researcher. Every section maps to a section of `PROTOCOL.md`; where the two differ,
@@ -77,7 +77,7 @@ Not departed from: the research question, the eligibility *wording*, the codeboo
 | Full-text decisions | **1,072 included reports** and **1,205 excluded** |
 | Distinct studies | **1,070** on the definite same-data links (S294/S366, S097/S098); **1,068** counting the partial-overlap links (S681/S682, S357/S369); the 5 RoB 2 report rows are 4 trials |
 | Extraction | 1,072 rows of 92 fields |
-| Effect-size rows | **58**: Family A 16, Family B 5, Family C 16 and 21 reasoned non-fits; **none pooled** |
+| Effect-size rows | **52**: Family A 13, Family B 3, Family C 15 and 21 reasoned non-fits; **none pooled** |
 | Human involvement | 197 full-text includes confirmed by the researcher (S001–S200 less three the researcher later excluded); a further 262 full-text records adjudicated by the researcher (172 exclusions, 90 inclusions; A6, A16, A19, A22–A26, A28), so 459 of 2,277 full-text decisions (20.2%) carry human verification or adjudication (the AI's own scope check of 18 SWiM core studies is recorded as AI-checked, not as a human confirmation); no human second extractor |
 
 **Closed between the first draft of this registration and the freeze (2026-10-14, all PI rulings, reviewer CK).** (1) Open item A13: the adjusted odds ratio of S331 (Sarfo 2025, 4.27, 95% CI 3.07–5.93, n = 938) is an effect-size row placed with the reasoned non-fits, because its outcome is compliance with a notice deadline, not household access; Families A, B and C and every SWiM table are unchanged. (2) Open item A14: ten included studies whose full text is a landing page or absent carry the `full_text_status` values `landing_page_only` (8) and `abstract_only` (2); no count and no decision changed. (3) Open item A8: the disclosure statements (funding, competing interests, author contributions in the 14 standard CRediT roles, ethics, AI-tool provenance) are complete. These are the reasons the freeze was moved from the first release commit `a23f63e` to the later commit.

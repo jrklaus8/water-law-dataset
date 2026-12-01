@@ -40,14 +40,14 @@ Method: the *earliest* tool keyword in `risk_of_bias_tool` decides (substring ma
 | Tool | Studies | % |
 |---|---|---|
 | RoB 2 | 5 | 0.5 |
-| ROBINS-I | 53 | 4.9 |
+| ROBINS-I | 52 | 4.9 |
 | JBI Cross-Sectional | 127 | 11.8 |
 | MMAT | 195 | 18.2 |
 | CASP Qualitative | 248 | 23.1 |
 | AMSTAR 2 | 18 | 1.7 |
-| Legal Framework | 426 | 39.7 |
+| Legal Framework | 427 | 39.8 |
 
-Tool-applicable studies (all tools except NONE): 1,072; unrated among them: 0. NONE studies: 0 (0 with an explicit NOT APPLICABLE note, 0 blank by design). Causal-capable designs (ROBINS-I + RoB 2): 58. CASP + MMAT: 443; with Legal Framework: 869. JBI "High concern" (sparse extraction): 51 of 127. Legal Framework studies with legal_measurement_quality populated: 373 of 426.
+Tool-applicable studies (all tools except NONE): 1,072; unrated among them: 0. NONE studies: 0 (0 with an explicit NOT APPLICABLE note, 0 blank by design). Causal-capable designs (ROBINS-I + RoB 2): 57. CASP + MMAT: 443; with Legal Framework: 870. JBI "High concern" (sparse extraction): 51 of 127. Legal Framework studies with legal_measurement_quality populated: 374 of 427.
 
 ## Jurisdiction coverage (free-text fields; rule-based buckets, see current_figures.py)
 
@@ -55,7 +55,7 @@ Tool-applicable studies (all tools except NONE): 1,072; unrated among them: 0. N
 
 ## Certainty scale and ratings
 
-`mechanism_certainty` numeric levels: 0: 4, 1: 326, 2: 713, 3: 25, 4: 4; every study carries a 0-4 code (narrative values normalised 2026-10-14). ROBINS-I ratings: Moderate 44, Serious 9. RoB 2 ratings: Some concerns 5.
+`mechanism_certainty` numeric levels: 0: 4, 1: 327, 2: 713, 3: 24, 4: 4; every study carries a 0-4 code (narrative values normalised 2026-10-14). ROBINS-I ratings: Moderate 43, Serious 9. RoB 2 ratings: Some concerns 5.
 
 ## Effect sizes
 

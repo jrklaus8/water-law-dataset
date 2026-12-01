@@ -52,23 +52,23 @@ unfinished normalization):
 
 | Tool (design family) | n | % |
 |---|---|---|
-| Legal Institutional Evidence Appraisal Framework (doctrinal/documentary/jurimetric) | 426 | 40% |
+| Legal Institutional Evidence Appraisal Framework (doctrinal/documentary/jurimetric) | 427 | 40% |
 | CASP Qualitative | 248 | 23% |
 | MMAT (mixed methods) | 195 | 18% |
 | JBI Cross-Sectional | 130 | 12% |
-| ROBINS-I (non-randomized intervention/quasi-experimental) | 60 | 5% |
+| ROBINS-I (non-randomized intervention/quasi-experimental) | 52 | 5% |
 | AMSTAR 2 (secondary systematic reviews) | 18 | 2% |
-| NONE (no validated tool applies — narrative/conceptual/simulation studies) | 11 | 1% |
+| NONE (no validated tool applies — narrative/conceptual/simulation studies) | 0 | 0% |
 | RoB 2 (randomized controlled trials) | 5 | 0.4% |
 
 **This is the same underlying pattern the 2026-09-16 note already identified, now confirmed
-at more than 3x the corpus size**: only 58 of 1,072 studies (6% — the 60 ROBINS-I plus 5 RoB
+at more than 3x the corpus size**: only 57 of 1,072 studies (5% — the 52 ROBINS-I plus 5 RoB
 2; an earlier draft said "77 (7%)") use a design capable of supporting a causal claim about a
-legal/administrative mechanism's effect on access. The other 94% are doctrinal/documentary
-analysis (39%), qualitative research (23%), mixed-methods (18%), cross-sectional observational
-association (12%), or secondary reviews and no-tool studies (3%). This
-is corroborated by `mechanism_certainty`: only 29 of 1,072 studies (3%) reach level 3
-("quasi-experimental evidence") or 4 ("experimental evidence"), and every one of them is a ROBINS-I or RoB 2 study; 326 (30%) sit at level 1
+legal/administrative mechanism's effect on access. The other 95% are doctrinal/documentary
+analysis (40%), qualitative research (23%), mixed-methods (18%), cross-sectional observational
+association (12%), or secondary reviews and no-tool studies (2%). This
+is corroborated by `mechanism_certainty`: only 28 of 1,072 studies (3%) reach level 3
+("quasi-experimental evidence") or 4 ("experimental evidence"), and every one of them is a ROBINS-I or RoB 2 study; 327 (31%) sit at level 1
 ("documented association") and 713 (66%) at level 2. 0 of 1,072 studies now carry narrative
 text rather than the 0–4 numeric code. Until 2026-10-14, 567 (52%) did, and 22 studies of other designs carried a 3 or 4, an inconsistency
 inherited across different extraction-batch eras; the field was then normalised to the design-driven scale of `CODEBOOK.md` §9 (script
@@ -110,8 +110,8 @@ not a deliberate sampling frame.
 
 ## Measurement quality patterns
 
-`legal_measurement_quality` and `outcome_measurement_quality` are populated for 373 of the
-426 Legal Framework studies (87%) and for most of the quantitative-tool populations
+`legal_measurement_quality` and `outcome_measurement_quality` are populated for 374 of the
+427 Legal Framework studies (87%) and for most of the quantitative-tool populations
 (ROBINS-I, JBI, RoB 2) via the `covariates`/`outcome`-related fields used in today's
 rule-based appraisals — but **not as a dedicated, uniform quality-coding pass**: these fields
 were populated at different points across many extraction batches spanning weeks, using an
@@ -179,7 +179,7 @@ on both today's risk-of-bias ratings and the Phase 11 quantitative-feasibility j
 
 - **Family A (legal recognition/eligibility, 20 effect-size rows):** the studies underlying
   this family are drawn mainly from the ROBINS-I and JBI Cross-Sectional populations. Of
-  today's 60 rule-based ROBINS-I ratings, 44 land at "Moderate" confounding risk and 9 at
+  today's 60 rule-based ROBINS-I ratings, 43 land at "Moderate" confounding risk and 9 at
   "Serious" — meaning even the strongest-designed quasi-experimental studies in this family
   carry real, undocumented confounding risk by this project's own conservative reading.
   **Low-to-moderate confidence**, not because the individual studies are necessarily weak,

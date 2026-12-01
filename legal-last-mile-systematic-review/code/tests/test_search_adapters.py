@@ -14,7 +14,7 @@ import pubmed_adapter as pm  # noqa: E402
 import ris_adapter as ris  # noqa: E402
 import wos_adapter as wos  # noqa: E402
 
-csv.field_size_limit(sys.maxsize)
+csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 
 
 class TestRis(unittest.TestCase):

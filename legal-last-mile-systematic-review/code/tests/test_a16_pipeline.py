@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'code/screening'))
-csv.field_size_limit(sys.maxsize)
+csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 import apply_a16_adjudications as apply_mod  # noqa: E402
 import resolve_a16_pending_reversals as resolve_mod  # noqa: E402
 

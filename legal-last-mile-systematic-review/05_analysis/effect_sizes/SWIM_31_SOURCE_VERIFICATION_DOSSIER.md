@@ -283,7 +283,7 @@
 | Effect measure | percentage_comparison_with_p_value (unadjusted group comparison) |
 | Estimate | Poor drinking-water exposure (CalEnviroScreen 4.0 indicator): 83% (ID-DAC, n=97) vs 79% (GDC, n=56), p=0.1363; overall DAC vulnerability 83% vs 81%, p=0.3147; median household income $34,276 vs $36,450, p=0.7893. |
 | CI (lower, upper) / SE | none, none / none |
-| Sample size | 153 (97 ID-DAC + 56 GDC census places) |
+| Sample size | 97 ID-DAC census places and 56 GDC census places (n = 97 and n = 56; Table 1, p. 13) |
 | Direction text | null (no statistically significant difference at conventional thresholds) |
 | Adjusted | unadjusted |
 | Where the AI says it looked | table: Table 1; section: 2.4 Irrigation district and GDC disadvantaged community comparison; 3.3 Agricultural poverty paradox; location: p.6: research question 3 on SGMA interaction with water management; p.12-13: Table 1 socioeconomic/environmental burden comparison ID-DACs (... |
@@ -859,7 +859,7 @@
 | Exposure | Post-2021 period in Minas Gerais, Brazil, after Arsae-MG (the state water/sewage economic regulator) introduced a new regulatory norm (Regulation Arsae-MG No. 150/2021) and periodic compliance inspections targeting municipal implementation of an income-eligibility-based water/sewage social tariff. |
 | Comparator | The same 572 municipalities in the pre-regulatory-enforcement period (2020), before the new norm and inspection regime (panel before/after comparison, no separate control group). |
 | Effect measure | Random-effects GLS panel regression coefficient (REGU dummy) on the DIST Index (% of CadUnico-eligible households actually enrolled in the social tariff, 0-100 scale) |
-| Estimate | +19.21 percentage points (Model 1, p<0.01), consistent at +19.16 and +18.82 across 2 alternate specifications (Models 2-3); a robustness-check panel retroactively extended to 2018-2021 found a smaller but still significant ~13-13.5 percentage-point effect (0-1 scaled index). |
+| Estimate | +19.21 percentage points (Model 1, p<0.01), consistent at +19.16 and +18.82 across 2 alternate specifications (Models 2-3); a robustness-check panel retroactively extended to 2018-2021 found a smaller but still significant effect: REGU 0.1345 (SE 0.0059), 0.1348 (0.0059) and 0.1313 (0.0060) on the 0-1 index (Table 6, p. 18), 'about a 13% increase' (p. 17). |
 | CI (lower, upper) / SE | none, none / 0.8174 |
 | Sample size | 1,144 municipality-year observations (572 municipalities x 2 years); robustness check 2,280 observations (570 municipalities x 4 years) |
 | Direction text | positive (regulatory enforcement associated with higher social-tariff implementation/enrollment) |
@@ -1023,7 +1023,7 @@
 | Comparator | Gun (rural-type) administrative districts as the reference category for the si/gun coefficient; lower financial independence and lower local tax burden per person as the implicit comparison for the fiscal coefficients, within the same 152-local-government sample. |
 | Effect measure | Tobit regression coefficient on a Coulter distributional-inequity coefficient (0-100, censored dependent variable) |
 | Estimate | Administrative district unit (si=1): significant NEGATIVE coefficient (improves equity) in 2021 on average unit price (-0.9174, p<0.01), cost-recovery rate (-0.9064, p<0.05), revenue-water ratio (-0.8489, p<0.05), water-supply rate (-0.8566, p<0.01), and number of employees (-1.1569, p<0.01); not significant for customer satisfaction. Degree of financial independence: significant POSITIVE coefficient (worsens equity) on all 6 variables at p<0.01 in all 3 years (e.g. average unit price 2021: 0.1353). Local tax burde... |
-| CI (lower, upper) / SE | none, none / 0.3006-0.6 depending on variable/year (see extraction_database.csv S593, Tables 9-14) |
+| CI (lower, upper) / SE | none, none / 0.3006 (2021, average unit price, Table 9, p. 10); the standard errors of this row across Tables 9-14 range from 0.3006 to 0.4217 |
 | Sample size | 152 local governments per year (2010, 2016, 2021); 18 Tobit models total (6 outcome variables x 3 years) |
 | Direction text | mixed: administrative si classification and local tax burden per person are associated with GREATER equity (lower inequity coefficient); municipal fiscal autonomy (financial independence) is associated with LESS equity (higher inequity coefficient) |
 | Adjusted | adjusted (controls for mayoral re-election, private-consignment status, local-public-enterprise status) |

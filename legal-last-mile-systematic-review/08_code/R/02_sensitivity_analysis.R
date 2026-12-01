@@ -22,7 +22,7 @@ effect_sizes <- read.csv("05_analysis/effect_sizes/effect_sizes.csv", stringsAsF
 extraction <- read.csv("03_extraction/extracted_data/extraction_database.csv", stringsAsFactors = FALSE)
 
 effect_sizes <- effect_sizes %>%
-  left_join(extraction %>% select(study_id, risk_of_bias_rating, country, study_design),
+  left_join(extraction %>% select(study_id, risk_of_bias_tool, risk_of_bias_rating, country, study_design),
             by = "study_id")
 
 pooled <- effect_sizes %>% filter(included_in_pooled_estimate == TRUE)
@@ -62,20 +62,28 @@ for (fam in unique(pooled$synthesis_family)) {
   fam_data <- pooled %>% filter(synthesis_family == fam)
   results <- list()
 
+  if ("effect_measure_scale" %in% names(fam_data) && length(unique(na.omit(fam_data$effect_measure_scale))) > 1) {
+    stop(sprintf("Family %s mixes incompatible effect_measure_scale values; harmonize to a common scale before sensitivity pooling.", fam))
+  }
+  if ("effect_measure" %in% names(fam_data) && length(unique(na.omit(fam_data$effect_measure))) > 1) {
+    warning(sprintf("Family %s sensitivity rows span multiple effect_measure strings; verify common scale (e.g. log OR).", fam))
+  }
+
   results[["full_sample"]] <- fit_and_summarize(fam_data, "full sample (baseline)")
 
   # 1. Risk of bias: exclude high-risk studies -- does the finding depend
   #    on weaker studies?
   if ("risk_of_bias_rating" %in% names(fam_data) && any(!is.na(fam_data$risk_of_bias_rating))) {
-    # NOTE: "high risk" spans different labels across tools (RoB 2: "high";
-    # ROBINS-I: "serious"/"critical"; JBI/CASP/MMAT: their own vocabulary --
-    # RISK_OF_BIAS.md S1 deliberately does not use one universal scale).
-    # This pattern-matches common high-risk labels across tools rather
-    # than assuming one vocabulary; verify it actually caught every
-    # high-risk study in this family before trusting the result.
-    high_risk_pattern <- "high|serious|critical"
-    low_risk_only <- fam_data %>%
-      filter(!grepl(high_risk_pattern, risk_of_bias_rating, ignore.case = TRUE))
+    # R-03: Match tool-specific high-risk rating prefixes explicitly so compound
+    # certainty text (e.g. 'Moderate-high') is never misclassified and AMSTAR 2
+    # 'Low' / 'Critically Low' are properly excluded alongside High/Serious/Critical.
+    is_high_risk <- (
+      (grepl("RoB 2", fam_data$risk_of_bias_tool, ignore.case = TRUE) & grepl("^High\\b", fam_data$risk_of_bias_rating, ignore.case = TRUE)) |
+      (grepl("ROBINS-I", fam_data$risk_of_bias_tool, ignore.case = TRUE) & grepl("^(Serious|Critical)\\b", fam_data$risk_of_bias_rating, ignore.case = TRUE)) |
+      (grepl("AMSTAR 2", fam_data$risk_of_bias_tool, ignore.case = TRUE) & grepl("^(Low|Critically Low)\\b", fam_data$risk_of_bias_rating, ignore.case = TRUE)) |
+      grepl("^High concern\\b", fam_data$risk_of_bias_rating, ignore.case = TRUE)
+    )
+    low_risk_only <- fam_data[!is_high_risk, , drop = FALSE]
     results[["exclude_high_risk"]] <- fit_and_summarize(low_risk_only, "excluding high-risk-of-bias studies")
   } else {
     results[["exclude_high_risk"]] <- data.frame(
@@ -108,10 +116,20 @@ for (fam in unique(pooled$synthesis_family)) {
   #    comparisons, not a single pooled re-fit with design as a covariate
   #    (that's meta-regression, already covered in 01_meta_analysis.R S8).
   if ("study_design" %in% names(fam_data)) {
-    obs_only <- fam_data %>% filter(grepl("observ", study_design, ignore.case = TRUE))
+    is_exp <- !grepl("quasi", fam_data$study_design, ignore.case = TRUE) &
+              grepl("experiment|randomi|\\brct\\b", fam_data$study_design, ignore.case = TRUE)
+    is_quasi <- grepl("quasi|difference.in.differences|discontinuity|instrumental|synthetic.control|event.study",
+                      fam_data$study_design, ignore.case = TRUE)
+    is_obs <- !is_exp & !is_quasi & grepl("observ|cross.sectional|cohort|survey|panel|regression|econometric",
+                                          fam_data$study_design, ignore.case = TRUE)
+
+    obs_only <- fam_data[is_obs, , drop = FALSE]
     results[["observational_only"]] <- fit_and_summarize(obs_only, "observational-only subset")
 
-    exp_only <- fam_data %>% filter(grepl("experiment|randomi", study_design, ignore.case = TRUE))
+    obs_plus_quasi <- fam_data[is_obs | is_quasi, , drop = FALSE]
+    results[["observational_plus_quasi"]] <- fit_and_summarize(obs_plus_quasi, "observational + quasi-experimental subset")
+
+    exp_only <- fam_data %>% filter(!grepl("quasi", study_design, ignore.case = TRUE) & grepl("experiment|randomi", study_design, ignore.case = TRUE))
     results[["experimental_only"]] <- fit_and_summarize(exp_only, "experimental-only subset")
   }
 

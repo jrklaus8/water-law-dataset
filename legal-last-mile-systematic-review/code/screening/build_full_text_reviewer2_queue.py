@@ -50,7 +50,7 @@ import csv
 import sys
 from pathlib import Path
 
-csv.field_size_limit(sys.maxsize)
+csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 
 OUTPUT_FIELDS = [
     "record_id", "title", "authors", "year", "doi", "url",

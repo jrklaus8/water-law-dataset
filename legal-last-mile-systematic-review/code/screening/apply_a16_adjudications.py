@@ -30,7 +30,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-csv.field_size_limit(sys.maxsize)
+csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 CODES = {f'E{i:02d}' for i in range(1, 13)}
 MARK = 'A16 adjudication'
 DEC_COL, CODE_COL, COMMENT_COL = 'researcher_decision (include/exclude)', 'researcher_exclusion_code (E01-E12)', 'researcher_comment'

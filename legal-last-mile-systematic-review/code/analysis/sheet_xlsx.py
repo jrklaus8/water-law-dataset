@@ -13,7 +13,7 @@ import csv
 import sys
 from pathlib import Path
 
-csv.field_size_limit(sys.maxsize)
+csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 ROOT = Path(__file__).resolve().parents[2]
 A16_CSV = ROOT / '02_screening/full_text/A16_ADJUDICATION_SHEET_2026-10-04.csv'
 SE_CSV = ROOT / '03_extraction/second_extractor/second_extractor_sheet_BLANK_2026-10-04.csv'

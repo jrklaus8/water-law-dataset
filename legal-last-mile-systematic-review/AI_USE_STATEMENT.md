@@ -86,3 +86,7 @@ Exact model versions were **not** recorded decision by decision; what the reposi
 The only Claude version string in the data is `claude_sonnet_5` (60 rows) and "Claude Sonnet 5" in `_reviewer2_codex/AI_USE_AND_TOOLS_DISCLOSURE.md` for the 2026-10-03/04 sessions; for every other Claude decision only the stage and the date are logged, so a journal that requires the exact model version for those cannot be given one from the repository. The costs of Anthropic Claude and OpenAI Codex were paid personally by the author and the Google Gemini runs used the author's free-tier API key; the author has no relationship with any of the vendors (`00_admin/disclosures/FUNDING_AND_COMPETING_INTERESTS_TEMPLATE.md`).
 
 *The per-decision reviewer labels and `CHANGELOG.md` dates identify when each AI decision was made.*
+
+### Post-freeze blind second-AI audit (`2026-11-18` to `2026-12-01`)
+
+An independent second-model audit (`Gemini 4 Carbon`, logged as `gemini-4-carbon-medium` in `00_admin/AI_USE_LEDGER.csv` and archived under `gemini_review/` across `PRs #10–#45`) re-screened `1,487` records blind, re-extracted `237` unique included studies (`277` study-passes / `2,493` rows, scored via `code/analysis/score_second_extractor_sheet.py` in `03_extraction/second_extractor/GEMINI_DUAL_AI_CONCORDANCE_SUMMARY_2026-12-01.md`), and re-appraised `169` studies blind. **All outputs of this pass are AI-versus-AI checks (`0` human-checked) and are not counted toward human verification.**

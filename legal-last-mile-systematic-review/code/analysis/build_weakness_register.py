@@ -99,7 +99,7 @@ def render():
 def main():
     csv_text, md_text = render()
     OUT_CSV.write_text(csv_text, encoding='utf-8', newline='')
-    OUT_MD.write_text(md_text, encoding='utf-8')
+    OUT_MD.write_text(md_text, encoding='utf-8', newline='\n')
     print(f'wrote {OUT_CSV.name} ({csv_text.count(chr(10)) - 1}... rows) and {OUT_MD.name}'.replace('... rows', ' rows'))
 
 

@@ -22,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import current_figures as cf  # noqa: E402
 import audit_sparse_records as asr  # noqa: E402
 
-csv.field_size_limit(sys.maxsize)
+csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 ROOT = cf.ROOT
 OUT = ROOT / '02_screening/full_text/MISSING_FULLTEXTS_REQUEST_LIST_2026-10-04.csv'
 OUT_A19 = ROOT / '02_screening/full_text/A19_NINE_FULLTEXTS_TO_RETRIEVE_2026-10-04.csv'

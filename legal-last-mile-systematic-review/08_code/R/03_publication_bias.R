@@ -61,13 +61,31 @@ for (fam in unique(pooled$synthesis_family)) {
     next
   }
 
+  if ("effect_measure_scale" %in% names(fam_data) && length(unique(na.omit(fam_data$effect_measure_scale))) > 1) {
+    stop(sprintf("Family %s mixes incompatible effect_measure_scale values; harmonize to a common scale before funnel/asymmetry analysis.", fam))
+  }
+
   model <- rma(yi = fam_data$effect_estimate, sei = fam_data$standard_error, method = "REML")
 
   png(sprintf("05_analysis/publication_bias/%s_funnel.png", fam), width = 800, height = 800)
   funnel(model, main = sprintf("Family %s (k=%d)", fam, k))
   dev.off()
 
-  egger <- tryCatch(regtest(model, model = "lm"), error = function(e) NULL)
+  # R-05: Standard Egger SE regression (predictor = "sei") has inflated Type I
+  # error on log odds ratios due to mathematical correlation between log(OR) and
+  # its standard error; prefer Peters (2006) inverse sample size (predictor = "ni")
+  # whenever numeric sample sizes are supplied for ratio measures.
+  is_or <- "effect_measure" %in% names(fam_data) && all(grepl("\\bOR\\b|odds ratio", na.omit(fam_data$effect_measure), ignore.case = TRUE))
+  num_n <- if ("sample_size" %in% names(fam_data)) suppressWarnings(as.numeric(fam_data$sample_size)) else rep(NA_real_, nrow(fam_data))
+  if (is_or && all(!is.na(num_n) & num_n > 0)) {
+    model_ni <- rma(yi = fam_data$effect_estimate, sei = fam_data$standard_error, ni = num_n, method = "REML")
+    egger <- tryCatch(regtest(model_ni, model = "lm", predictor = "ni"), error = function(e) NULL)
+  } else {
+    if (is_or) {
+      warning(sprintf("Family %s uses odds ratios without numeric sample_size for Peters (2006) 1/n test; Egger SE regression on log(OR) can inflate Type I error.", fam))
+    }
+    egger <- tryCatch(regtest(model, model = "lm"), error = function(e) NULL)
+  }
   begg <- tryCatch(ranktest(model), error = function(e) NULL)
 
   tests <- data.frame(

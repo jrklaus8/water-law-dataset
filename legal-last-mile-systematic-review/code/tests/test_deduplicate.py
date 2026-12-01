@@ -15,11 +15,11 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'code/search'))
 import deduplicate as dd  # noqa: E402
 
-csv.field_size_limit(sys.maxsize)
+csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 
 
-def rec(title, year='2020', doi='', abstract='', **kw):
-    return dict(title=title, authors='A', year=year, doi=doi, url='', database='db', search_id='S1', abstract=abstract, **kw)
+def rec(title, year='2020', doi='', abstract='', url='', **kw):
+    return dict(title=title, authors='A', year=year, doi=doi, url=url, database='db', search_id='S1', abstract=abstract, **kw)
 
 
 class TestIdentity(unittest.TestCase):
@@ -85,6 +85,15 @@ class TestMerging(unittest.TestCase):
         self.assertEqual(kept[0]['abstract'], 'An abstract.'); self.assertEqual(log[0]['match_rule'], 'doi_match+abstract_backfilled')
         kept, _ = dd.deduplicate([rec('Same', doi='10.1/z', abstract='First.'), rec('Same', doi='10.1/z', abstract='Second.')])
         self.assertEqual(kept[0]['abstract'], 'First.')  # an existing abstract is never overwritten
+
+    def test_doi_and_url_backfilled_and_nfkd_diacritics_folded_on_title_year_match(self):
+        a = rec('Acesso à água e esgotamento sanitário em São Paulo', year='2022', doi='', url='')
+        b = rec('Acesso a agua e esgotamento sanitario em Sao Paulo', year='2022', doi='10.1590/sp2022', url='https://example.org/sp')
+        kept, log = dd.deduplicate([a, b])
+        self.assertEqual(len(kept), 1)
+        self.assertEqual(kept[0]['doi'], '10.1590/sp2022')
+        self.assertEqual(kept[0]['url'], 'https://example.org/sp')
+        self.assertEqual(log[0]['match_rule'], 'title_year_match+doi_backfilled+url_backfilled')
 
     def test_a_hash_collision_between_unrelated_records_is_disambiguated(self):
         orig = dd.compute_record_id

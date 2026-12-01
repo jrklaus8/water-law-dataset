@@ -11,11 +11,11 @@
 
 | Tool | Now | After the proposal |
 |---|---|---|
-| Legal Framework | 426 | 426 |
+| Legal Framework | 427 | 427 |
 | CASP Qualitative | 248 | 248 |
 | MMAT | 195 | 195 |
 | JBI Cross-Sectional | 127 | 127 |
-| ROBINS-I | 53 | 53 |
+| ROBINS-I | 52 | 52 |
 | AMSTAR 2 | 18 | 18 |
 | RoB 2 | 5 | 5 |
 

@@ -17,7 +17,7 @@
 - **W09** (Full-text screening): 785 of 1,072 inclusions are AI-only
 - **W11** (All AI stages): The same AI family made the screening, extraction, appraisal and classification decisions, so its errors can be correlated across stages
 - **W12** (Extraction): Every extraction was made by one AI and none has been checked by a second extractor; the extraction error rate is unmeasured
-- **W16** (Risk of bias): 1,043 of 1,072 risk-of-bias ratings are rule-based batch ratings from extracted fields, not signalling-question readings of the paper; most domains a…
+- **W16** (Risk of bias): 1,042 of 1,072 risk-of-bias ratings are rule-based batch ratings from extracted fields, not signalling-question readings of the paper; most domains a…
 - **W19** (Synthesis): The syntheses are vote counts of direction: they ignore effect size, precision and sample size, weight all studies equally, are not causal, and rest…
 - **W20** (Synthesis): The direction coding (raw sign, outcome polarity, exposure orientation) was derived by the AI; the author has confirmed it for 0 of 31 studies, and a…
 - **W21** (Synthesis): The researcher's scope rulings on synthesis studies (A26 and A28: studies moved to the reasoned non-fits or excluded) were made after the effect rows…
@@ -42,7 +42,7 @@
 | [W13](#w13) | Extraction | medium | Some extractions are thin: 10 are from an abstract or metadata only, 63 are flagged sparse by the 2026-10-04 audit (the two sets overlap), and 40 record no page, table o… | open, disclosed |
 | [W14](#w14) | Extraction | medium | Extraction is per report, not per study: 1,072 reports describe 1,070 distinct studies on the definite links (1,068 with partial overlap), and other overlapping samples… | open, disclosed |
 | [W15](#w15) | Classification | medium | The evidence map was labelled by the AI: 493 of 1,072 studies carry the catch-all mechanism family "multiple", and mechanism certainty (0 to 4) is design-capped and not… | open |
-| [W16](#w16) | Risk of bias | high | 1,043 of 1,072 risk-of-bias ratings are rule-based batch ratings from extracted fields, not signalling-question readings of the paper; most domains are "Can't tell". No… | open, disclosed |
+| [W16](#w16) | Risk of bias | high | 1,042 of 1,072 risk-of-bias ratings are rule-based batch ratings from extracted fields, not signalling-question readings of the paper; most domains are "Can't tell". No… | open, disclosed |
 | [W17](#w17) | Risk of bias | low | "High concern" on a JBI cross-sectional rating usually means sparse extraction, not poor conduct (51 of 127 JBI ratings) | open, disclosed |
 | [W18](#w18) | Synthesis | medium | No certainty-of-evidence rating (GRADE) and no publication-bias or heterogeneity assessment exist; the meta-analysis, heterogeneity and publication-bias folders are empt… | open, by design |
 | [W19](#w19) | Synthesis | high | The syntheses are vote counts of direction: they ignore effect size, precision and sample size, weight all studies equally, are not causal, and rest on very few studies… | open, by design |
@@ -231,7 +231,7 @@
 
 ### W16
 
-**Risk of bias.** 1,043 of 1,072 risk-of-bias ratings are rule-based batch ratings from extracted fields, not signalling-question readings of the paper; most domains are "Can't tell". No human has checked any rating. The Legal Framework instrument, used for 426 studies, is the project's own and is not validated.
+**Risk of bias.** 1,042 of 1,072 risk-of-bias ratings are rule-based batch ratings from extracted fields, not signalling-question readings of the paper; most domains are "Can't tell". No human has checked any rating. The Legal Framework instrument, used for 427 studies, is the project's own and is not validated.
 
 - **Why it matters:** Ratings that cannot discriminate cannot support any statement about certainty.
 - **Likely direction of bias:** Unknown; ratings are uninformative rather than biased in a known direction.

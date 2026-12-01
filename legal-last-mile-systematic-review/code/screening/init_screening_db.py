@@ -50,7 +50,7 @@ from pathlib import Path
 # ProQuest conference-abstract-supplement records can carry a single
 # concatenated abstract field past Python's default 131072-char csv limit
 # (e.g. an entire journal supplement issue indexed as one record).
-csv.field_size_limit(sys.maxsize)
+csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 
 SCHEMA = [
     "record_id", "database", "title", "authors", "year", "doi", "url", "abstract",

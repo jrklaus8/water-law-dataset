@@ -22,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import current_figures as cf  # noqa: E402
 import build_manuscript_pieces as bmp  # noqa: E402
 
-csv.field_size_limit(sys.maxsize)
+csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 ROOT = cf.ROOT
 TEMPLATE = Path(__file__).resolve().parent / 'evidence_atlas_template.html'
 OUT = ROOT / '06_outputs/EVIDENCE_ATLAS_INTERACTIVE.html'

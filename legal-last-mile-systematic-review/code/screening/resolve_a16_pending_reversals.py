@@ -41,7 +41,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-csv.field_size_limit(sys.maxsize)
+csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 CODES = {f'E{i:02d}' for i in range(1, 13)}
 REL = dict(FT='02_screening/full_text/full_text_screening_database.csv', EL='02_screening/exclusion_log/exclusion_log.csv',
            ED='03_extraction/extracted_data/extraction_database.csv', EM='05_analysis/descriptive/evidence_map.csv',

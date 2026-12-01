@@ -23,7 +23,7 @@ import current_figures as cf  # noqa: E402
 import source_text_tools as T  # noqa: E402
 from swim_dossier_curated import CURATED  # noqa: E402
 
-csv.field_size_limit(sys.maxsize)
+csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 ROOT = cf.ROOT
 OUT_MD = ROOT / '05_analysis/effect_sizes/SWIM_31_SOURCE_VERIFICATION_DOSSIER.md'
 OUT_CSV = ROOT / '05_analysis/effect_sizes/SWIM_31_SOURCE_PDF_MANIFEST.csv'

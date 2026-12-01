@@ -65,12 +65,14 @@ import difflib
 import hashlib
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 # ProQuest conference-abstract-supplement records can carry a single
 # concatenated abstract field past Python's default 131072-char csv limit
 # (e.g. an entire journal supplement issue indexed as one record).
-csv.field_size_limit(sys.maxsize)
+# Clamp to 2**31 - 1 for Windows 64-bit C long portability.
+csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 
 NORMALIZED_FIELDS = ["title", "authors", "year", "doi", "url", "database", "search_id"]
 OPTIONAL_FIELDS = ["abstract"]  # carried through when present; never required
@@ -95,6 +97,17 @@ def normalize_title(title: str) -> str:
     title = re.sub(r"[^a-z0-9 ]", "", title)
     title = re.sub(r"\s+", " ", title)
     return title
+
+
+def normalize_title_for_match(title: str) -> str:
+    """NFKD diacritic-folded title normalizer used for duplicate matching so accented
+    letters (e.g. 'São Paulo' vs 'Sao Paulo', 'água' vs 'agua') fold to ASCII base
+    characters without altering legacy SHA-1 record_id keys in normalize_title()."""
+    decomposed = unicodedata.normalize("NFKD", (title or "").strip().lower())
+    folded = "".join(ch for ch in decomposed if not unicodedata.combining(ch))
+    folded = re.sub(r"[^a-z0-9 ]", "", folded)
+    folded = re.sub(r"\s+", " ", folded)
+    return folded
 
 
 def compute_record_id(rec: dict) -> str:
@@ -164,7 +177,7 @@ def deduplicate(records: list[dict]) -> tuple[list[dict], list[dict]]:
                   f"-- reassigned to {rec['record_id']}: {rec.get('title', '')[:80]!r}")
         seen_ids[rec["record_id"]] = rec.get("title", "")
         doi = normalize_doi(rec.get("doi", ""))
-        title_norm = normalize_title(rec.get("title", ""))
+        title_norm = normalize_title_for_match(rec.get("title", ""))
 
         match_idx = None
         match_rule = None
@@ -183,19 +196,27 @@ def deduplicate(records: list[dict]) -> tuple[list[dict], list[dict]]:
                     break
 
         if match_idx is not None:
-            # Never let a merge silently discard a richer record's abstract.
+            # Never let a merge silently discard a richer record's abstract, DOI, or URL.
             # File processing order (alphabetical by filename) has no
             # relationship to data quality -- an older, title-only source
             # can easily be "kept" over a newer duplicate that has an
-            # abstract. Backfill rather than drop it.
-            upgraded_abstract = False
+            # abstract or DOI. Backfill rather than drop them.
+            tags = []
             if not (kept[match_idx].get("abstract") or "").strip() and (rec.get("abstract") or "").strip():
                 kept[match_idx]["abstract"] = rec["abstract"]
-                upgraded_abstract = True
+                tags.append("+abstract_backfilled")
+            if not (kept[match_idx].get("doi") or "").strip() and (rec.get("doi") or "").strip():
+                kept[match_idx]["doi"] = rec["doi"]
+                if doi:
+                    kept_doi_index[doi] = match_idx
+                tags.append("+doi_backfilled")
+            if not (kept[match_idx].get("url") or "").strip() and (rec.get("url") or "").strip():
+                kept[match_idx]["url"] = rec["url"]
+                tags.append("+url_backfilled")
             merge_log.append({
                 "dropped_record_id": rec["record_id"],
                 "kept_record_id": kept[match_idx]["record_id"],
-                "match_rule": match_rule + ("+abstract_backfilled" if upgraded_abstract else ""),
+                "match_rule": match_rule + "".join(tags),
                 "dropped_title": rec.get("title", ""),
                 "kept_title": kept[match_idx].get("title", ""),
             })

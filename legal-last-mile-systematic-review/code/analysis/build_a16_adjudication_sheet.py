@@ -8,7 +8,7 @@ import csv, glob, json, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import current_figures as cf  # noqa: E402
-csv.field_size_limit(sys.maxsize)
+csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 ROOT = cf.ROOT
 R2 = ROOT / '_reviewer2_codex'
 OUT_CSV = ROOT / '02_screening/full_text/A16_ADJUDICATION_SHEET_2026-10-04.csv'

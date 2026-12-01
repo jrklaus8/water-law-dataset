@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / 'code/screening/bulk_import_full_text_results.py'
 REAL = ROOT / '02_screening/full_text/full_text_screening_database.csv'
-csv.field_size_limit(sys.maxsize)
+csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 
 
 class TestBulkImport(unittest.TestCase):

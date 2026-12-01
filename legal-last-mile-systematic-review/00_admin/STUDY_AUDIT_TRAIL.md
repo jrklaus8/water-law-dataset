@@ -14,7 +14,7 @@ One row per included study (1,072 rows). For any study ID it answers: who decide
 | Extracted from a full text (of which 53 flagged sparse in the 2026-10-04 audit) | 1,062 |
 | Extracted from an abstract or metadata only | 10 |
 | Extraction checked by a second extractor | 0 (a blind 60-study sample is prepared, not done) |
-| Risk of bias rated from a signalling-question form on file / by a rule applied to the extracted fields | 29 / 1,043 |
+| Risk of bias rated from a signalling-question form on file / by a rule applied to the extracted fields | 30 / 1,042 |
 | Risk-of-bias rating checked by a human | 0 |
 | In a structured synthesis (families A, B, C) | 31 (human-verified inclusion 13, AI-checked only 18) |
 | Direction coding confirmed by the author | 0 |

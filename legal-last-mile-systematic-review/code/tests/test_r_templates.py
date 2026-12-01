@@ -16,7 +16,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-csv.field_size_limit(sys.maxsize)
+csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 ES, ED = '05_analysis/effect_sizes/effect_sizes.csv', '03_extraction/extracted_data/extraction_database.csv'
 HAVE_R = shutil.which('Rscript') is not None and subprocess.run(['Rscript', '-e', 'library(metafor);library(dplyr);library(ggplot2)'], capture_output=True).returncode == 0
 

@@ -32,7 +32,7 @@ from docx.oxml import OxmlElement  # noqa: E402
 from docx.oxml.ns import qn  # noqa: E402
 from docx.shared import Inches, Pt, RGBColor  # noqa: E402
 
-csv.field_size_limit(sys.maxsize)
+csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 ROOT = cf.ROOT
 OUT = ROOT / '06_outputs/EXECUTIVE_SUMMARY_2026-10-14.docx'
 REPORT_DATE = '14 October 2026'

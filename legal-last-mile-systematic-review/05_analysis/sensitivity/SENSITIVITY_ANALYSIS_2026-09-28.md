@@ -41,9 +41,9 @@ Studies: 1,072 → 1,062. Risk-of-bias tool distribution:
 | MMAT | 195 | 194 | -1 |
 | JBI Cross-Sectional | 127 | 125 | -2 |
 | CASP Qualitative | 248 | 242 | -6 |
-| Legal Framework | 426 | 425 | -1 |
+| Legal Framework | 427 | 426 | -1 |
 | AMSTAR 2 | 18 | 18 | +0 |
-| ROBINS-I | 53 | 53 | +0 |
+| ROBINS-I | 52 | 52 | +0 |
 | RoB 2 | 5 | 5 | +0 |
 
 Every tool population keeps its rank order; the largest reductions are CASP Qualitative (6), JBI Cross-Sectional (2), MMAT (1).

@@ -22,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import current_figures as cf  # noqa: E402
 import source_text_tools as T  # noqa: E402
 
-csv.field_size_limit(sys.maxsize)
+csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 ROOT = cf.ROOT
 SE = ROOT / '03_extraction/second_extractor'
 BLANK = SE / 'second_extractor_sheet_BLANK_2026-10-04.csv'

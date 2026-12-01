@@ -49,7 +49,7 @@ def render():
 
 
 def main():
-    OUT.write_text(render(), encoding='utf-8')
+    OUT.write_text(render(), encoding='utf-8', newline='\n')
     print(f'wrote {OUT.name}')
 
 

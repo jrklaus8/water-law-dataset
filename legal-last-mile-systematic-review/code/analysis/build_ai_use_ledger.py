@@ -99,6 +99,8 @@ def build():
     add('Evidence classification', 'Design class, mechanism family, outcome family, certainty', 'AI (Claude), with controlled vocabularies the researcher approved', 'evidence_map.csv', len(em), 'evidence-map rows', ('', ''), 0, 'The researcher ruled on the vocabularies (items A5, A10) and on individual overrides')
     add('Synthesis', 'Effect-size table, direction coding, SWiM drafts, sensitivity analysis', 'AI (Claude)', 'effect_sizes.csv; SWiM family documents', F['swim_core_studies'], 'synthesis studies', ('', ''), F['swim_core_inclusion_human_verified'],
         f"Inclusion human-verified for {F['swim_core_inclusion_human_verified']}; {F['swim_core_ai_checked_not_human']} AI-checked only; the author has confirmed the direction coding of {F['swim_core_direction_ck_confirmed']}")
+    add('Blind second-AI audit', 'Blind screening, 9-field second extraction (237 unique studies / 277 passes), RoB re-appraisal, and repository audit', 'AI (Gemini, gemini-4-carbon-medium), blind second model', 'gemini_review/ (PRs #10-#45)', 237, 'unique extracted studies (plus 1,487 screened, 169 RoB)', ('2026-11-18', '2026-12-01'), 0,
+        'An AI-versus-AI check across 36 audit PRs; 0 human-checked; not counted as human verification')
     n_py = len([p for p in (ROOT / 'code').rglob('*.py') if '__pycache__' not in p.parts])
     add('Code and documentation', 'Every script in code/ and every document in this repository was drafted by the AI', 'AI (Claude)', 'git history', n_py, 'Python scripts under code/', ('', ''), 'no independent review recorded', 'The verifier and unit tests (code/tests/) check the numbers and some of the code; the researcher approved merges and rulings, and no line-by-line human code review is recorded')
     return rows
@@ -133,7 +135,7 @@ def render():
 def main():
     csv_text, md_text = render()
     OUT_CSV.write_text(csv_text, encoding='utf-8', newline='')
-    OUT_MD.write_text(md_text, encoding='utf-8')
+    OUT_MD.write_text(md_text, encoding='utf-8', newline='\n')
     print(f'wrote {OUT_CSV.name} ({csv_text.count(chr(10)) - 1} rows) and {OUT_MD.name}')
 
 

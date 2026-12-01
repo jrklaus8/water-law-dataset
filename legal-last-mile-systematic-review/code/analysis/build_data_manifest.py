@@ -12,7 +12,7 @@ import hashlib
 import sys
 from pathlib import Path
 
-csv.field_size_limit(sys.maxsize)
+csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / '10_reproducibility/DATA_MANIFEST.csv'
 COLUMNS = ['path', 'role', 'produced_by', 'bytes_lf_normalised', 'rows', 'columns', 'sha256_lf_normalised']
