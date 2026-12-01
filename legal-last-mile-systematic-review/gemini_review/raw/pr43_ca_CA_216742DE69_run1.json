@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_216742DE69",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "e38f956afcb2d5d3b194d81c144b36cf31f9210b3d24c099eb8ba0055f05ad11",
+  "prompt_sha256": "210ae6809ce60dc615060b8ee6aeb5fd940622f70e6aa4f0b40d88821a43d7f9",
+  "started_at": "2026-12-01T16:53:25.658320+00:00",
+  "completed_at": "2026-12-01T16:54:33.170867+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "company_or_developer",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "[1] This ruling requires an interpretation of R. 12-5(47) and (48) of the Supreme Court Rules as they relate to evidence of former employees of the Province and District.",
+        "section": "Introduction"
+      },
+      {
+        "quote": "[7] For the reasons that follow, once the Discovery Transcripts have been tendered in evidence, the plaintiffs may call Mr. Doyle and Ms. Smith as part of their case and may cross-examine them.",
+        "section": "Summary of Decision"
+      },
+      {
+        "quote": "[18] In my view, Rules 12-5(46), (47) and (48) are a \"complete code\" of what happens when a party proposes to read-in a discovery transcript of a former employee of a party adverse in interest and then seeks to cross-examine that person.",
+        "section": "Discussion"
+      }
+    ],
+    "false_positive_trigger": "NONE",
+    "governance_cat": "not_water_related",
+    "hr_or_indigenous_framing": false,
+    "procedural_outcome": "INTERIM_OR_PROCEDURAL",
+    "rationale": "This decision is strictly a mid-trial procedural/evidentiary ruling interpreting British Columbia Supreme Court Civil Rules 12-5(46), (47), and (48) regarding tendering discovery transcripts and cross-examining former employees of the Province of British Columbia and the District of Sicamous. Although the corporate plaintiff's name is \"Waterway Houseboats Ltd.\", the full text contains zero description of the underlying substantive cause of action or factual dispute, making the underlying water relevance impossible to determine from the text alone (\"UNCERTAIN\": procedural-only order where subject matter cannot be determined). On the procedural issue decided, the court ruled in favour of the plaintiffs' proposed trial procedure over the objections of the Province and the District.",
+    "respondent_type": "federal_or_provincial_crown",
+    "water_relevance": "UNCERTAIN",
+    "water_user_outcome": "not_applicable"
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "item_id": "CA_B54A05DE35",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "1f7ee0828508b561393792ca0a60d8d80cf4152878d8eb64d2c199bb4871d5fc",
+  "prompt_sha256": "62a10a936fd703be38fd377f930efa398f3f6b6a5c7b0afda21d4678d27bd207",
+  "started_at": "2026-12-01T17:15:17.814868+00:00",
+  "completed_at": "2026-12-01T17:15:47.430724+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "company_or_developer",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "This application arises in the context of a dispute about logging being conducted by Cooper Creek in the Salisbury Creek area, near Argenta and Johnsons Landing, British Columbia, located near the northeast corner of Kootenay Lake, north of Nelson, British Columbia.",
+        "section": "Introduction"
+      },
+      {
+        "quote": "For the reasons given, I dismiss Cooper Creek's application for Norwich orders in its entirety. Mr. Perry is entitled to his costs of this application.",
+        "section": "Conclusion"
+      }
+    ],
+    "false_positive_trigger": "surname_or_party_name",
+    "governance_cat": "not_water_related",
+    "hr_or_indigenous_framing": false,
+    "procedural_outcome": "LOSS",
+    "rationale": "This decision concerns an application by a logging company (Cooper Creek Cedar Ltd.) for a Norwich pre-trial discovery order to obtain social media and website account information regarding anti-logging old-growth forest protesters on the Salisbury Creek Forest Service Road. Water is completely absent as a substantive issue; the keyword match stems from 'Cooper Creek' in the corporate plaintiff's name (and place names like Salisbury Creek and Kootenay Lake). The plaintiff's application was dismissed in its entirety with costs to the individual respondent.",
+    "respondent_type": "individual",
+    "water_relevance": "NOT_WATER_RELATED",
+    "water_user_outcome": "not_applicable"
+  }
+}

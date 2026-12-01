@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_710C68DDEC",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "6a8c55c1219d995f8fe2fda75e332d6f87d1cab5634c185f05bf6734b46e6fd5",
+  "prompt_sha256": "47b11886e1a109ea9b764b04069fb5c7789c135bcc8da97d5f7420c5c7d46ee9",
+  "started_at": "2026-12-01T16:52:23.246738+00:00",
+  "completed_at": "2026-12-01T16:53:15.412781+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "municipality_or_crown",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "The City of Coquitlam (\"the City\") seeks leave to appeal a Reconsideration Decision of the British Columbia Utilities Commission (\"BCUC\") issued April 2, 2020 and indexed as Order No. G-75-20.",
+        "section": "Introduction, para. 1"
+      },
+      {
+        "quote": "In 1955 the Public Utilities Commission of British Columbia approved by way of a \"certificate of public convenience and necessity\" (\"CPCN\") the construction of a Nominal Pipe Size 20 (\"NPS 20\") Intermediate Pressure gas line by the British Columbia Electric Company Ltd. (\"BCEC\"), 5.5 kilometres of which was to be located along Como Lake Avenue in the municipality of Coquitlam.",
+        "section": "Background, para. 3"
+      },
+      {
+        "quote": "Accordingly, I would grant leave to appeal.",
+        "section": "Disposition, para. 41"
+      }
+    ],
+    "false_positive_trigger": "other",
+    "governance_cat": "not_water_related",
+    "hr_or_indigenous_framing": false,
+    "procedural_outcome": "INTERIM_OR_PROCEDURAL",
+    "rationale": "This decision concerns an application by the City of Coquitlam for leave to appeal a British Columbia Utilities Commission reconsideration order authorizing FortisBC Energy Inc. to abandon a permanently decommissioned natural gas pipeline (NPS 20 Intermediate Pressure gas line) in place on municipal lands and to split future removal costs. It is entirely a natural gas utility infrastructure and regulatory jurisdiction dispute, with water-related terms appearing only incidentally via a street name (\"Como Lake Avenue\"), generic statutory boilerplate (\"watercourse\" in ss. 32-33 of the Utilities Commission Act), and utility/pipeline terminology. Leave to appeal was granted without pronouncing on the ultimate merits.",
+    "respondent_type": "company_or_developer",
+    "water_relevance": "NOT_WATER_RELATED",
+    "water_user_outcome": "not_applicable"
+  }
+}

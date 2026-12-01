@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_BD0DE45A66",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "0197d821e99905cec9c76d66de5ec21e4f08b1f7bf5c36af304467dac3acf7cf",
+  "prompt_sha256": "f00a9078590fd98306aa374734edc93e0d5ec79b3f95ae99159de405327041c6",
+  "started_at": "2026-12-01T17:14:16.527183+00:00",
+  "completed_at": "2026-12-01T17:14:57.250482+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "company_or_developer",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "The appellants Kevin Flood and Anne Marie Laniak (“the Flood appellants”), and Joseph Papic and Susan Papic (“the Papic appellants”), rented single-family dwellings to students in Windsor, Ontario.",
+        "section": "OVERVIEW"
+      },
+      {
+        "quote": "Mr. Flood and Mr. Papic were charged with Fire Code violations that apply to lodging houses following investigations by Shawn Boutette, a city fire-prevention officer.",
+        "section": "OVERVIEW"
+      },
+      {
+        "quote": "For the reasons that follow, I would dismiss the appeals.",
+        "section": "OVERVIEW"
+      }
+    ],
+    "false_positive_trigger": "surname_or_party_name",
+    "governance_cat": "not_water_related",
+    "hr_or_indigenous_framing": false,
+    "procedural_outcome": "LOSS",
+    "rationale": "This appeal concerns tort and Charter claims (negligent investigation, malicious prosecution, bad faith, and municipal planning delay) brought by student-housing landlords/developers (including appellant Kevin Flood) against a municipal fire inspector and the City of Windsor following unsuccessful Fire Code prosecutions regarding lodging houses. It has no substantive connection to water services or water resources; the match was triggered solely by the appellant's surname 'Flood'. The Court of Appeal dismissed the landlords' appeals.",
+    "respondent_type": "municipality",
+    "water_relevance": "NOT_WATER_RELATED",
+    "water_user_outcome": "not_applicable"
+  }
+}

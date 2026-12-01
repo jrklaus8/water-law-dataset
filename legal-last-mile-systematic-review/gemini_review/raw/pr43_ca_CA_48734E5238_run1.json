@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_48734E5238",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "4b9e1cdc775b6a6b43a63bd2a8f4cf8b259a007ef4dae730370eb0b12e8681f8",
+  "prompt_sha256": "3b7bfaf03782c445efed8beaf3ac6175084ed0b39e53c14c20a450ac4c91b0f6",
+  "started_at": "2026-12-01T17:09:14.024308+00:00",
+  "completed_at": "2026-12-01T17:09:46.006084+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "company_or_developer",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "At issue in this consolidated proceeding is the issuance of commercial elver fishing licences by the Minister of Fisheries and Oceans (the Minister) for the 2022 spring/summer fishing season.",
+        "section": "I. Overview, para 1"
+      },
+      {
+        "quote": "Each Applicant filed a Notice of Application seeking judicial review of the Minister’s decision (the Decision) to reduce its allocated IQ for the 2022 fishing season by 13.7% to support increased First Nations access to the fishery.",
+        "section": "I. Overview, para 2"
+      },
+      {
+        "quote": "Accordingly, I will dismiss the Applicants’ applications for judicial review.",
+        "section": "I. Overview, para 8"
+      }
+    ],
+    "false_positive_trigger": "NONE",
+    "governance_cat": "fisheries_water",
+    "hr_or_indigenous_framing": true,
+    "procedural_outcome": "LOSS",
+    "rationale": "Three commercial fishing companies sought judicial review of the Minister of Fisheries and Oceans' decision to reduce their 2022 commercial elver (juvenile American eel) individual quotas by 13.7% without financial compensation in order to reallocate quota within the total allowable catch to support First Nations moderate livelihood fishing access (referencing R v Marshall treaty fishing rights and ss. 2.3-2.4 of the Fisheries Act). This concerns fisheries management and aquatic resource conservation rather than household/municipal water or sewage services, and the applications for judicial review were dismissed.",
+    "respondent_type": "federal_or_provincial_crown",
+    "water_relevance": "WATER_RESOURCE_OR_ENV",
+    "water_user_outcome": "not_applicable"
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_1A2CE18064",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "da98c162035190feb1a2b4106c1d85ff372eeff93d0dee431b3fc18e274b6cc1",
+  "prompt_sha256": "8eff933d2b53d6c3a2fba8e6348fda0b443c158191fb4daa4f1b31668415f1ad",
+  "started_at": "2026-12-01T16:50:49.642273+00:00",
+  "completed_at": "2026-12-01T16:51:21.532990+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "individual_household_or_tenant",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "The Tenant testified that the water at the rental unit was well water, and he noticed that the water was brown and oily and smelled bad, so he notified the Landlord.",
+        "section": "Water quality, para 10"
+      },
+      {
+        "quote": "The difficulty with the Tenant’s application and submissions concerning the water is that the evidence is insufficient to establish the Landlord deliberately or intentionally withheld water.",
+        "section": "Withheld vital services, para 22"
+      },
+      {
+        "quote": "As such, I do not find that the Landlord was unreasonable in the steps taken to address the issues with the water and therefore the Landlord did not breach their responsibility under section 20(1) of the Act.",
+        "section": "Contaminated water, para 42"
+      }
+    ],
+    "false_positive_trigger": "NONE",
+    "governance_cat": "water_quality",
+    "hr_or_indigenous_framing": true,
+    "procedural_outcome": "LOSS",
+    "rationale": "Residential tenancy dispute (T2 and T6 applications under the Ontario Residential Tenancies Act, 2006) in which a tenant alleged contaminated domestic well drinking water, breach of maintenance standards under s. 20(1), and withholding/interference with vital water services under s. 21(1) (alongside renovation/flooring/shower claims). Substantively concerns household drinking-water service and quality (WATER_SERVICE_ACCESS / water_quality) and explicitly invokes the statutory vital-service duty under s. 21(1) of the RTA. Both applications were dismissed on the merits because public health testing obtained by the landlord showed uncontaminated water, the tenant's earlier sample was inconclusive, and the tenant impeded the landlord's testing efforts.",
+    "respondent_type": "landlord_or_strata",
+    "water_relevance": "WATER_SERVICE_ACCESS",
+    "water_user_outcome": "utility_or_state_win"
+  }
+}

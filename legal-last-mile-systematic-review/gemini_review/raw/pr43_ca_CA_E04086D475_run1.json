@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_E04086D475",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "dab0181ef3f14ff9e35f9e5b4e25fb356d34744ca5803415338861c479a46ab4",
+  "prompt_sha256": "6f56af694047a8136223b995741571ebb83db96dc07d1809d60ac34edc37fc58",
+  "started_at": "2026-12-01T16:54:33.203914+00:00",
+  "completed_at": "2026-12-01T16:55:18.778683+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "company_or_developer",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "On April 5, 2017 Acciona entered into a project agreement with GVS&DD concerning the construction of a wastewater treatment plant in North Vancouver, BC (the \"Project Agreement\").",
+        "section": "Background"
+      },
+      {
+        "quote": "On January 20, 2022 GVS&DD terminated the Project Agreement. It alleges the termination was in accordance with the terms of the Project Agreement, after Acciona breached the agreement.",
+        "section": "Background"
+      },
+      {
+        "quote": "The plaintiff was successful on the main matter in contention, the application to require Mr. Dobrovolny to attend for cross examination. The plaintiff is granted costs of the application as costs in the cause.",
+        "section": "Result"
+      }
+    ],
+    "false_positive_trigger": "NONE",
+    "governance_cat": "water_infrastructure_contract",
+    "hr_or_indigenous_framing": false,
+    "procedural_outcome": "INTERIM_OR_PROCEDURAL",
+    "rationale": "The underlying action is a commercial infrastructure contract dispute between contractor Acciona Wastewater Solutions LP and the Greater Vancouver Sewerage and Drainage District (a regional sewage and drainage utility) over the termination of a Project Agreement to construct a municipal wastewater treatment plant in North Vancouver (water_relevance = WATER_SERVICE_ACCESS; governance_cat = water_infrastructure_contract). This specific decision is an early-stage interlocutory procedural chambers ruling granting the plaintiff contractor's application to cross-examine an affiant and granting in part its document production request in advance of an interim injunction hearing over a leaked board report (INTERIM_OR_PROCEDURAL). Because the dispute is strictly between an infrastructure contractor and a regional sewerage utility with no household, tenant, Indigenous, or end water user party, water_user_outcome is not_applicable and hr_or_indigenous_framing is false.",
+    "respondent_type": "water_utility",
+    "water_relevance": "WATER_SERVICE_ACCESS",
+    "water_user_outcome": "not_applicable"
+  }
+}

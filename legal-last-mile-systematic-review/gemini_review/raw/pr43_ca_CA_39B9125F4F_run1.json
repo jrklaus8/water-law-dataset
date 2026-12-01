@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_39B9125F4F",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "653c49fb503ccb61f809c9107cd12ae158986f2378d6e061b483b82acf9b4a32",
+  "prompt_sha256": "dbcbc59305578038a877719da146c0bacc92d1754a7d0b5b983ffd31cfe29ec4",
+  "started_at": "2026-12-01T16:59:50.280334+00:00",
+  "completed_at": "2026-12-01T17:00:20.302615+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "company_or_developer",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "On June 1, 2017, the corporate applicant filed a Notice of Civil Claim seeking an order that two fishing vessels seized by Her Majesty the Queen in Right of Canada as represented by the Minister of Fisheries and Oceans under the Fisheries Act, R.S.C., 1985, c. F-14, and their equipment and gear, be returned upon deposit of security and any other terms and conditions that the Court saw fit to impose.",
+        "section": "INTRODUCTION"
+      },
+      {
+        "quote": "The Minister, under the authority of the Fisheries Act, is tasked with the proper management and control of the commercial fishery.",
+        "section": "Irreparable Harm and the Balance of Convenience"
+      },
+      {
+        "quote": "For the reasons stated above, the application is dismissed.",
+        "section": "CONCLUSION"
+      }
+    ],
+    "false_positive_trigger": "NONE",
+    "governance_cat": "fisheries_water",
+    "hr_or_indigenous_framing": false,
+    "procedural_outcome": "LOSS",
+    "rationale": "This British Columbia Supreme Court decision concerns an interlocutory application by a corporate commercial fishing vessel owner (McNeill Fishing Ltd.) seeking replevin/mandatory injunctive return of two commercial prawn fishing vessels seized by Fisheries Officers under s. 51 of the federal Fisheries Act for alleged violations of licence conditions and a prior court prohibition order. Because the dispute substantively involves commercial fisheries regulation and enforcement under the Fisheries Act rather than domestic/municipal water or sewage services, it falls under WATER_RESOURCE_OR_ENV and fisheries_water. The corporate plaintiff's application was dismissed for lack of irreparable harm and on the balance of convenience (LOSS), and water_user_outcome is not_applicable as no household, tenant, or community water service access is at issue.",
+    "respondent_type": "federal_or_provincial_crown",
+    "water_relevance": "WATER_RESOURCE_OR_ENV",
+    "water_user_outcome": "not_applicable"
+  }
+}

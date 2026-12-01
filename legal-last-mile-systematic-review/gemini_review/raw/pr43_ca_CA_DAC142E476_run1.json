@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_DAC142E476",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "7119e983fd6c34a64ce653dd30befa1caeca02daf162394ce86bfb80c123babc",
+  "prompt_sha256": "eb3698ec8fb33c835701d1e3a9b98ceb16187cbee2529bf1433a63bf93c41482",
+  "started_at": "2026-12-01T17:14:16.538709+00:00",
+  "completed_at": "2026-12-01T17:15:17.792114+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "company_or_developer",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "[1] This is an application made pursuant to s. 25 of the Builders Lien Act, S.B.C. 1997, c. 45 [BLA] by the defendant Anthem entities (collectively \"Anthem\"), for cancellation of claims of liens made by Mainland Civil Cite Services Inc. (\"Mainland\").",
+        "section": "INTRODUCTION / OVERVIEW"
+      },
+      {
+        "quote": "[3] Anthem owned, developed, and ultimately sold several different townhome and apartment developments in the \"Coyote Creek\" area of Surrey, BC near 152nd Street and Sitka Drive (the \"Developments\").",
+        "section": "BACKGROUND FACTS"
+      },
+      {
+        "quote": "[63] Pursuant to s. 25(1)(a) and s. 22 of the BLA, the Lien filed against Site 1 is cancelled.",
+        "section": "DISPOSITION AND COSTS"
+      }
+    ],
+    "false_positive_trigger": "surname_or_party_name",
+    "governance_cat": "not_water_related",
+    "hr_or_indigenous_framing": false,
+    "procedural_outcome": "LOSS",
+    "rationale": "This is a purely commercial construction/builders lien dispute under s. 25 of the British Columbia Builders Lien Act between civil site-servicing contractors (Plaintiffs Mainland Civil Site Services Inc. and Mainland Infrastructure Canada Inc.) and residential townhome/apartment real estate developers (Defendants Anthem Coyote Creek entities). There is no water service, sewage, drainage, or water resource issue in dispute; naive keyword matching was triggered solely by \"Coyote Creek\" in the defendant limited partnerships' names (reflecting the Coyote Creek neighbourhood of Surrey, BC, as well as a case citation to Skookum Creek Power Partnership). On the defendant developers' s. 25 application in the action, Plaintiff Mainland lost as its primary $1,137,267.20 builders lien was cancelled as out of time and unrelated to the liened parcel, with wrongful-filing damages under s. 19 and costs awarded to Anthem (while a smaller conceded $164,920.27 lien remained on reduced security).",
+    "respondent_type": "company_or_developer",
+    "water_relevance": "NOT_WATER_RELATED",
+    "water_user_outcome": "not_applicable"
+  }
+}

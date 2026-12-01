@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_9B0A7D48B9",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "9f88254542b24da8e14e05b8651b6e18f0c6e2a913679a8fe1598ec42b35377b",
+  "prompt_sha256": "ddd5a268fc0c334179399e2f43f55215d71d48f32a0e45f5a1ba4328cb4745d2",
+  "started_at": "2026-12-01T17:00:51.604718+00:00",
+  "completed_at": "2026-12-01T17:01:20.993258+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "indigenous_first_nation",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "On January 27, 2012, Squamish specifically requested that their allocation for Fraser sockeye be increased from 20,000 pieces to 70,000 pieces.",
+        "section": "I. Factual background, para 8"
+      },
+      {
+        "quote": "Specifically, Squamish’s request for an increase in its allocation triggered the duty to consult, the duty owed was not at the low end of the consultation spectrum and the duty to consult was not reasonably and adequately discharged.",
+        "section": "II. The issues and summary of conclusions, para 16"
+      },
+      {
+        "quote": "As a result of the Department’s failure to consult adequately with Squamish, I would allow the appeal, set aside the judgment of the Federal Court and order the respondent to pay the costs to the appellants in this Court and the Federal Court.",
+        "section": "VIII. Remedy, para 82"
+      }
+    ],
+    "false_positive_trigger": "NONE",
+    "governance_cat": "fisheries_water",
+    "hr_or_indigenous_framing": true,
+    "procedural_outcome": "WIN",
+    "rationale": "This appeal substantively concerns fisheries management and First Nations communal fishing licence allocations for Fraser River sockeye salmon under the Fisheries Act (WATER_RESOURCE_OR_ENV / fisheries_water, with no drinking-water or municipal water/wastewater service issue). The Squamish Indian Band challenged the Minister of Fisheries and Oceans' partial refusal of its request for an increased food, social and ceremonial sockeye salmon allocation, invoking section 35(1) Aboriginal fishing rights, the honour of the Crown and the constitutional duty to consult. The Federal Court of Appeal allowed the appeal with costs, set aside the Federal Court judgment and declared that the Crown breached its duty to consult.",
+    "respondent_type": "federal_or_provincial_crown",
+    "water_relevance": "WATER_RESOURCE_OR_ENV",
+    "water_user_outcome": "user_win"
+  }
+}

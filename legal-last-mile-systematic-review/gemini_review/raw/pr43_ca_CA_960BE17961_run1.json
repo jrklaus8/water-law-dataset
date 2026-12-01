@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_960BE17961",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "5ec036d07cc07a161eaa5f4c8f1d723e32ed5632faa4e5a724bd37bce29940ce",
+  "prompt_sha256": "ee8d03d1df33d3c040511d8f9ff6ce5d73c7d9162b59acb91fe5bf15624e7b4c",
+  "started_at": "2026-12-01T16:59:50.285722+00:00",
+  "completed_at": "2026-12-01T17:00:51.566122+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "individual_household_or_tenant",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "The main issue underlying both the tenant-rights (T2) and the maintenance (T6) applications relates to a control of hot/cold water supply in the rental unit.",
+        "section": "Determinations, para 2"
+      },
+      {
+        "quote": "I land on this abatement amount because the ability to control hot/cold water, or to have certain access to a stable provision of hot and cold water for any purpose, is an important daily need that is usually taken for granted.",
+        "section": "Analysis, para 25"
+      },
+      {
+        "quote": "The problem was not in the supply of hot water or cold water, but in the control of the temperature between hot and cold. So to be clear, I find the maintenance problem in respect of the hot water system did not create, or contribute to, any loss of a vital service.",
+        "section": "Analysis, para 30"
+      }
+    ],
+    "false_positive_trigger": "NONE",
+    "governance_cat": "other_water",
+    "hr_or_indigenous_framing": true,
+    "procedural_outcome": "PARTIAL",
+    "rationale": "Residential tenant brought T2 (vital-service withholding/interference under ss. 2 and 21(1) of the Residential Tenancies Act, 2006) and T6 (s. 20 maintenance) applications against his landlord over an 82-day failure of the unit's well-fed tankless hot water system, which caused domestic water to oscillate between freezing cold and scalding hot. This directly concerns household domestic water service and statutory vital-service obligations (WATER_SERVICE_ACCESS; hr_or_indigenous_framing = true). Because water was never shut off or contaminated and the breach concerned delayed repair/temperature regulation of the domestic hot-water system rather than connection refusal, tariff, sewage, or pipe-leak damage, governance_cat is coded other_water. The Board dismissed the T2 vital-service and substantial-interference claims and denied travel damages, but granted a $600 rent abatement plus $48 filing fee for unreasonable repair delay on the T6 maintenance claim (PARTIAL / partial).",
+    "respondent_type": "landlord_or_strata",
+    "water_relevance": "WATER_SERVICE_ACCESS",
+    "water_user_outcome": "partial"
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_2EC99D2D8C",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "6237703d55e2ad66a613b531bffe5f1c777d59848c67509045e219a7a458aae2",
+  "prompt_sha256": "2ca55572f95a3add44821fd84899c97e9844cfa52ef8bc7c254749062208960d",
+  "started_at": "2026-12-01T17:14:16.535356+00:00",
+  "completed_at": "2026-12-01T17:15:07.044041+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "ngo_or_class",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "The purpose of the Society is stated in the Petition to be \"to preserve the remaining old growth forests in the area designated in Tree Farm Licence 46.\"",
+        "section": "II. Background"
+      },
+      {
+        "quote": "Here, the petitioner's claim is for an order for a declaration that the MBR prohibit the indiscriminate destruction of marbled murrelet nests by the logging of old growth trees in TFL 46.",
+        "section": "IV. Legal Framework"
+      },
+      {
+        "quote": "For the reasons above, I conclude that the Petition would serve no useful purpose, and it has the appearance of an improper purpose. As a result, I find that the whole Petition is unnecessary and should be struck out, subject to my consideration of the possibility of an amendment, below.",
+        "section": "VII. Analysis"
+      }
+    ],
+    "false_positive_trigger": "place_or_institution_name",
+    "governance_cat": "not_water_related",
+    "hr_or_indigenous_framing": false,
+    "procedural_outcome": "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+    "rationale": "This proceeding is not water-related. The Friends of Fairy Creek Society petitioned for a declaration that the federal Migratory Birds Regulations, 2022 prohibit the indiscriminate destruction of marbled murrelet nests by old-growth forest logging in Tree Farm Licence 46 on Vancouver Island. Naive water-keyword matching was triggered by 'Fairy Creek' in the petitioner society's institutional/place name (alongside an incidental reference to waterfowl in a cited case). The federal and provincial Crown respondents successfully moved under Rule 9-5(1)(a) and (b) to strike out the Petition as disclosing no reasonable claim and being unnecessary (the text is truncated before the final disposition paragraph on leave to amend, but the Court explicitly held at para. 117 that the whole Petition should be struck out).",
+    "respondent_type": "federal_or_provincial_crown",
+    "water_relevance": "NOT_WATER_RELATED",
+    "water_user_outcome": "not_applicable"
+  }
+}

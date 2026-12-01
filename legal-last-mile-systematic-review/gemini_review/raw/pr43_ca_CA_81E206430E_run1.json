@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_81E206430E",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "bbaf026c8af965117d5d8d98e49985373ce93432bcbf06f349ae4d88cb357aa4",
+  "prompt_sha256": "bd512ac76f22026e3852906a529b933d443674f5e0704a0c8d0781614f182605",
+  "started_at": "2026-12-01T16:54:33.226519+00:00",
+  "completed_at": "2026-12-01T16:55:07.594823+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "company_or_developer",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "The Minister of Fisheries, Oceans and the Canadian Coast Guard [the Minister] set the actual total allowable catch [TAC] for the commercial fall herring fishery in the southern Gulf of St. Lawrence for the fall of 2020 at 12,000 t, while allocating quotas for the catch to commercial licensees based on a figure of 18,000 t [the Decision].",
+        "section": "I. Overview, para 1"
+      },
+      {
+        "quote": "In the case at hand, the legal context of the Decision is the power of the Minister to manage fisheries in accordance with the Fisheries Act, RSC, 1985, c F-14 [the Act].",
+        "section": "IV. Analysis, para 36"
+      },
+      {
+        "quote": "As explained in greater detail in these Reasons, this application is dismissed, because I find that the Decision is a discretionary policy decision and, having considered the parties’ arguments in the context of the principles governing judicial review of such decisions, I find that the Decision is reasonable.",
+        "section": "I. Overview, para 5"
+      }
+    ],
+    "false_positive_trigger": "NONE",
+    "governance_cat": "fisheries_water",
+    "hr_or_indigenous_framing": false,
+    "procedural_outcome": "LOSS",
+    "rationale": "Commercial fishing companies comprising the southern Gulf of St. Lawrence large purse seine fleet sought judicial review of the federal Minister of Fisheries, Oceans and the Canadian Coast Guard's decision setting the fall 2020 herring Total Allowable Catch (TAC) at 12,000 t while over-allocating fleet quotas based on 18,000 t under the Fisheries Act. This substantively concerns marine fisheries resource management (WATER_RESOURCE_OR_ENV / fisheries_water) with no household or municipal water service access component. The Federal Court dismissed the application on the merits, holding that the quota and TAC decision was a reasonable discretionary policy decision.",
+    "respondent_type": "federal_or_provincial_crown",
+    "water_relevance": "WATER_RESOURCE_OR_ENV",
+    "water_user_outcome": "not_applicable"
+  }
+}

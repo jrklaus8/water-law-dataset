@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_A5085CFB7A",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "57937da78b0c0c69d2dfa35a627e4e2dc05e6c2d53aebe7033947a71ca421ec4",
+  "prompt_sha256": "7cb692d6a6e230398f7e25a3b363a5fbb3534378d3ee2ce0be72ff617b231bb9",
+  "started_at": "2026-12-01T17:02:19.140583+00:00",
+  "completed_at": "2026-12-01T17:03:01.406655+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "indigenous_first_nation",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "Opaskwayak Cree Nation [OCN] asserts that it has suffered a wide range of impacts from the construction and operation of the Grand Rapids dam in West-Central Manitoba.",
+        "section": "I. Overview, para 1"
+      },
+      {
+        "quote": "OCN’s action is allowed in part. The expropriation of the reserve gave rise to a fiduciary duty. The Court finds that in the particular circumstances of this case, that duty extended to the impacts of the dam on OCN’s way of life throughout its traditional territory, not only on the reserve.",
+        "section": "I. Overview, para 2"
+      },
+      {
+        "quote": "The flooding of large areas of land and the artificial variations in water flows have caused increased siltation, the alteration of sandbars, the accumulation of debris and significant erosion.",
+        "section": "II.E. The Impacts of the Grand Rapids Dam on OCN, para 27"
+      }
+    ],
+    "false_positive_trigger": "NONE",
+    "governance_cat": "hydroelectric_dam",
+    "hr_or_indigenous_framing": true,
+    "procedural_outcome": "PARTIAL",
+    "rationale": "Action by Opaskwayak Cree Nation against the federal Crown for breach of sui generis fiduciary duty and the honour of the Crown in approving the expropriation of the Bignell reserve for the Grand Rapids hydroelectric dam without mitigating or compensating the flooding and hydrological impacts on watercourses, fishing, trapping, hunting and Cree way of life in the Saskatchewan River delta (Treaty 5 territory). This substantively concerns hydroelectric dam reservoir flooding and water resource/ecosystem impacts rather than domestic drinking-water or sewage service access. The Federal Court allowed the action in part, holding that Canada breached its fiduciary duty and awarding approximately $27 million in equitable compensation while rejecting OCN's larger retrospective damages claim.",
+    "respondent_type": "federal_or_provincial_crown",
+    "water_relevance": "WATER_RESOURCE_OR_ENV",
+    "water_user_outcome": "partial"
+  }
+}

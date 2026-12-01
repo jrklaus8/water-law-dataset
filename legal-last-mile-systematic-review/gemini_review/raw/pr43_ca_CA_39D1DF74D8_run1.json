@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_39D1DF74D8",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "480d07d3e09ba58cb1beb7f2c1192394aad43abe0a451fe1bd2485bb645d8bdb",
+  "prompt_sha256": "c10342bbbc180aa469de4ddd4ea0aff810477e8aed881776c51f43eb6fc00c83",
+  "started_at": "2026-12-01T17:10:38.174122+00:00",
+  "completed_at": "2026-12-01T17:11:14.356919+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "other_or_unclear",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "In this summary trial, the plaintiff seeks a declaration that the defendant ships, the Western Breeze and the Neekis are trespassing on the plaintiff's property which is a small craft harbour in Steveston, British Columbia referred to as the Paramount Site.",
+        "section": "Reasons for Judgment, para 1"
+      },
+      {
+        "quote": "I find that there is no current contract for moorage or storage in place. At best there was an annual implied contract by virtue of the invoice offer being accepted by the defendants who paid the fee.",
+        "section": "Is there a Contract between the Parties for Moorage?, para 39"
+      },
+      {
+        "quote": "I grant a declaration that the Western Breeze and the Neekis are trespassing on the plaintiff's property and are causing a nuisance.",
+        "section": "The Application for an Injunction, para 69"
+      }
+    ],
+    "false_positive_trigger": "maritime_vessel_or_shipping",
+    "governance_cat": "not_water_related",
+    "hr_or_indigenous_framing": false,
+    "procedural_outcome": "WIN",
+    "rationale": "This is an admiralty action in rem and in personam concerning maritime vessel moorage and berthage rights at a small craft harbour. The plaintiff harbour authority sought and obtained a declaration of trespass and private nuisance and a permanent injunction requiring two corporate shipowners to relocate two inactive commercial fishing vessels occupying dock slips after expiration of their implied annual moorage contract. Despite party names containing 'Harbour' and 'Fisheries', the dispute involves commercial maritime berthage/property law rather than water service access, water resource management, or substantive fisheries regulation.",
+    "respondent_type": "company_or_developer",
+    "water_relevance": "NOT_WATER_RELATED",
+    "water_user_outcome": "not_applicable"
+  }
+}

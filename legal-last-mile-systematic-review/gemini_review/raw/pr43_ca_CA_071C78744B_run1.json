@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_071C78744B",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "133855aefc3d2bf746773bd8b20d83f6cb996a447496a31781a7396d37a37fd8",
+  "prompt_sha256": "5c42b521844b974ae02d13caca02e3152be3a18e8c72f704cf8d6b6871d1262e",
+  "started_at": "2026-12-01T17:00:51.599035+00:00",
+  "completed_at": "2026-12-01T17:02:19.115277+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "company_or_developer",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "This is the appeal of the Prothonotary’s (Aylen) decision dismissing the Homalco and Tla’amin First Nations’ [collectively the Sister Nations] motion to be added as respondents in the underlying application for judicial review [Judicial Review] or alternatively, for an order granting leave to intervene in the Judicial Review.",
+        "section": "I. Introduction"
+      },
+      {
+        "quote": "In December 2020, the Applicants were issued finfish aquaculture licenses subject to the conditions that no new fish could be introduced into Discovery Islands’ facilities and all farms had to be free of fish by June 30, 2022.",
+        "section": "II. Background"
+      },
+      {
+        "quote": "While none of the Applicants in the Judicial Review or in the injunction motion sought or seek declarations or other remedies regarding aboriginal rights or titles, the Sister Nations brought a motion to be added as a respondent. The critical grounds alleged is that the quashing of the Decision would nullify an accommodation made by the Crown to protect their s 35(1) rights.",
+        "section": "II. Background"
+      }
+    ],
+    "false_positive_trigger": "NONE",
+    "governance_cat": "fisheries_water",
+    "hr_or_indigenous_framing": true,
+    "procedural_outcome": "INTERIM_OR_PROCEDURAL",
+    "rationale": "The underlying Federal Court judicial review concerns the Minister of Fisheries and Oceans' decision to phase out marine finfish salmon aquaculture licenses in the Discovery Islands amidst wild salmon conservation concerns and First Nations consultations, placing the dispute squarely within WATER_RESOURCE_OR_ENV and fisheries_water (with no household/municipal drinking water or sewage service at issue). In this interlocutory procedural ruling, the Court dismissed an appeal by the Homalco and Tla'amin First Nations (supported by the Minister and opposed by the commercial aquaculture Applicants) from a Prothonotary's order denying them respondent joinder or intervener status, as well as a protective intervention motion by the Laichkwiltach Nation. Section 35(1) Aboriginal and treaty fishing rights and Crown consultation/accommodation arguments were centrally invoked by the moving First Nations.",
+    "respondent_type": "federal_or_provincial_crown",
+    "water_relevance": "WATER_RESOURCE_OR_ENV",
+    "water_user_outcome": "not_applicable"
+  }
+}

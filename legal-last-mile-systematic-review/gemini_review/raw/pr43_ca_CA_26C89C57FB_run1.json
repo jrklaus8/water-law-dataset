@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_26C89C57FB",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "77d3675c4430c167f1e60bfcc5b32c218bf08bd23f5c6d3f092eb62eff92c2a3",
+  "prompt_sha256": "36c546b841ea2abbf8d31e86fed19d964bd1ebcbe92de9464c32712f2ce06bf0",
+  "started_at": "2026-12-01T17:10:38.179648+00:00",
+  "completed_at": "2026-12-01T17:11:19.948534+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "indigenous_first_nation",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "This is a joint request by the Plaintiffs Chief Michelle Glasgow, on her own behalf and on behalf of the members of Sipekne’katik (referred to collectively as the “Sipekne’katik”) and Defendant Attorney General of Canada to release a five-week trial scheduled to begin May 12, 2025 together with all of the pre-trial deadlines I established as case management judge.",
+        "section": "Introduction, para 1"
+      },
+      {
+        "quote": "Sipekne’katik commenced this proceeding in 2021. It raises a number of important issues regarding access to, and regulation of, the fisheries in their ancestral lands. At the heart of this litigation are related, critical questions regarding the scope and content of the Plaintiffs’ treaty and constitutional right to fish for (or for the purpose of earning) a moderate livelihood.",
+        "section": "Context, para 3"
+      },
+      {
+        "quote": "I am prepared to provide the parties with time to mediate but it must be done with reasonable despatch. The litigation will be temporarily paused but only until December 12, 2024.",
+        "section": "Decision, para 37"
+      }
+    ],
+    "false_positive_trigger": "NONE",
+    "governance_cat": "fisheries_water",
+    "hr_or_indigenous_framing": true,
+    "procedural_outcome": "INTERIM_OR_PROCEDURAL",
+    "rationale": "The underlying action by Sipekne’katik First Nation against the Attorney General of Canada concerns Mi’kmaq treaty and s. 35 constitutional rights to access and harvest marine fisheries for a moderate livelihood under the Peace and Friendship Treaties of 1760 and the federal Fisheries Act, without any household or community drinking-water or wastewater service component (WATER_RESOURCE_OR_ENV; fisheries_water; hr_or_indigenous_framing = true). This decision is an interlocutory case-management ruling on a joint motion by the First Nation Plaintiffs and the Federal Crown (opposed by commercial fishery intervenor UFCA) to adjourn scheduled 2025 trial dates and pause pre-trial deadlines so the parties can pursue mediation; the Court released the trial dates and paused litigation until December 12, 2024 rather than suspending it indefinitely (INTERIM_OR_PROCEDURAL; water_user_outcome = not_applicable as the First Nation and Crown moved jointly on a purely procedural scheduling motion with no merits adjudication).",
+    "respondent_type": "federal_or_provincial_crown",
+    "water_relevance": "WATER_RESOURCE_OR_ENV",
+    "water_user_outcome": "not_applicable"
+  }
+}

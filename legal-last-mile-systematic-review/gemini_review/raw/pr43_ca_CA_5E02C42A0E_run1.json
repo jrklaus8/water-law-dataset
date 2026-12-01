@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_5E02C42A0E",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "fce5e1f4fb7b4af3dc0bc374473d3312b364131e9df6ba38f949a9e51413b2bf",
+  "prompt_sha256": "24a1600250773c4a752c8584f5db709efcb62a44b48007d4e9c91bbd943fdcf0",
+  "started_at": "2026-12-01T16:58:42.094653+00:00",
+  "completed_at": "2026-12-01T16:59:23.240251+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "company_or_developer",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "In the underlying application for judicial review, the applicants seek to set aside the Total Allowable Catch [TAC]—the catch limit for the harvesting of elver, being young eels measuring less than 10 cm in length—set by the Minister of Fisheries, Oceans and the Canadian Coast Guard [Minister] for the 2024 elver fishery season [the 2024 TAC decision]; maintained again at the same limit as in each year since 2005.",
+        "section": "I. Overview, para 1"
+      },
+      {
+        "quote": "For the reasons that follow, I am granting the Attorney General’s motion to remove Mr. Feigenbaum as an applicant and granting in part the Attorney General’s motion to strike portions of the applicants’ affidavits.",
+        "section": "I. Overview, para 4"
+      },
+      {
+        "quote": "Mr. Feigenbaum’s motion to compel further production to supplement the Certified Tribunal Record and for leave for the issuance of subpoenas is dismissed.",
+        "section": "ORDER in T-252-24"
+      }
+    ],
+    "false_positive_trigger": "NONE",
+    "governance_cat": "fisheries_water",
+    "hr_or_indigenous_framing": false,
+    "procedural_outcome": "INTERIM_OR_PROCEDURAL",
+    "rationale": "This Federal Court interlocutory order resolves three preliminary motions in an ongoing judicial review brought by commercial elver fishery/aquaculture corporations, an industry association, and a corporate principal challenging the Minister of Fisheries and Oceans' 2024 Total Allowable Catch (TAC) decision for the elver fishery under the Fisheries Act. Substantively, the dispute concerns commercial fisheries management (WATER_RESOURCE_OR_ENV / fisheries_water) rather than household or municipal water service access. Procedurally, it is an interlocutory pre-hearing ruling (INTERIM_OR_PROCEDURAL) in which the federal Crown largely prevailed: the Court removed the individual shareholder as an applicant for lack of standing, struck extensive portions of the applicants' affidavits and exhibits, dismissed the motion for further Rule 318 production and subpoenas, and awarded $2,500 in costs to the respondents while allowing the underlying judicial review to proceed to the merits.",
+    "respondent_type": "federal_or_provincial_crown",
+    "water_relevance": "WATER_RESOURCE_OR_ENV",
+    "water_user_outcome": "not_applicable"
+  }
+}

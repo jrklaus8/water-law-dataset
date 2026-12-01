@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_B0E3F419CB",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "c8e3ba1d7d6c37db70e6af844bbec65510db4ff9a4a072d25754f9797f6e16cb",
+  "prompt_sha256": "f187615aae76ee2378d264d9e9976075d992b1348511000ed888ba988bb7c53a",
+  "started_at": "2026-12-01T17:06:49.411853+00:00",
+  "completed_at": "2026-12-01T17:07:53.873459+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "municipality_or_crown",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "The petitioner, Greater Vancouver Sewerage and Drainage District (\"Metro\"), and the respondent, Wastech Services Ltd. (\"Wastech\"), are parties to an agreement by which Metro agreed to compensate Wastech for services relating to the transportation of waste from the Greater Vancouver Regional District (\"GVRD\") to various locations in British Columbia.",
+        "section": "Introduction"
+      },
+      {
+        "quote": "On December 20, 1996, Metro and Wastech entered into a Comprehensive Agreement (defined in the Award as the \"CA\"), respecting the operation and management of the municipal solid waste disposal system in the GVRD.",
+        "section": "Background Facts"
+      },
+      {
+        "quote": "Over that period of time, the CA provided that Wastech would transport solid waste to various locations, being the Vancouver Landfill (\"VLF\"), the Burnaby Waste to Energy Facility (\"Burnaby Incinerator\") and the Cache Creek Landfill (\"CCLF\").",
+        "section": "Background Facts"
+      }
+    ],
+    "false_positive_trigger": "surname_or_party_name",
+    "governance_cat": "not_water_related",
+    "hr_or_indigenous_framing": false,
+    "procedural_outcome": "WIN",
+    "rationale": "Although the petitioner's statutory corporate name is the Greater Vancouver Sewerage and Drainage District (\"Metro\"), the dispute is entirely non-water-related: it concerns an application for leave to appeal a commercial arbitration award under a 20-year Comprehensive Agreement for municipal solid waste hauling and allocation to landfills (Vancouver Landfill and Cache Creek Landfill) and the Burnaby Incinerator, turning on contractual good faith under Bhasin and leave to appeal criteria under Sattva. The naive keyword match is triggered solely by \"Sewerage and Drainage\" in the petitioner's party name. Within the provided text (which truncates at para. 79), the Court resolves each statutory element for leave to appeal under s. 31 of the Arbitration Act (question of law, importance to the parties, and arguable merit/miscarriage of justice) in the petitioner's favour.",
+    "respondent_type": "company_or_developer",
+    "water_relevance": "NOT_WATER_RELATED",
+    "water_user_outcome": "not_applicable"
+  }
+}

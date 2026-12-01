@@ -1,0 +1,184 @@
+{
+  "item_id": "CA_C2716C4972",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "c62145acfe3d730f7da81dab95dd43a9f54f143bf13d41549b18e43ad66fedbd",
+  "prompt_sha256": "04083dd0214782b45e45f81f6579f1940a29737217d1719e0f3b51e1bc25b8bc",
+  "started_at": "2026-12-01T17:09:14.013677+00:00",
+  "completed_at": "2026-12-01T17:10:38.154608+00:00",
+  "raw_request": {
+    "type_name": "ca_blind_jurimetric_coder",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "false_positive_trigger",
+        "claimant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "water_user_outcome",
+        "hr_or_indigenous_framing",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "false_positive_trigger": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "surname_or_party_name",
+            "place_or_institution_name",
+            "maritime_vessel_or_shipping",
+            "indoor_plumbing_or_slip_fall",
+            "metaphor_or_boilerplate",
+            "other"
+          ]
+        },
+        "claimant_type": {
+          "type": "string",
+          "enum": [
+            "individual_household_or_tenant",
+            "indigenous_first_nation",
+            "company_or_developer",
+            "municipality_or_crown",
+            "water_utility",
+            "ngo_or_class",
+            "other_or_unclear"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "municipality",
+            "water_utility",
+            "federal_or_provincial_crown",
+            "landlord_or_strata",
+            "company_or_developer",
+            "individual",
+            "other_or_unclear"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE_OR_DISMISSED_PROCEDURAL",
+            "SETTLEMENT_OR_CONSENT",
+            "INTERIM_OR_PROCEDURAL",
+            "UNCLEAR"
+          ]
+        },
+        "water_user_outcome": {
+          "type": "string",
+          "enum": [
+            "user_win",
+            "utility_or_state_win",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "hr_or_indigenous_framing": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "claimant_type": "company_or_developer",
+    "confidence": "high",
+    "evidence_quotes": [
+      {
+        "quote": "This is a complex breach of contract action relating to the construction of the North Shore Wastewater Treatment Plant.",
+        "section": "Summary"
+      },
+      {
+        "quote": "The underlying proceeding is a complex civil action arising from the design, construction, and partial financing of the Project. Acciona was the designer/builder of the facility.",
+        "section": "Background, para 6"
+      },
+      {
+        "quote": "In the result, I would dismiss both of Acciona's applications for leave to appeal. Given this conclusion, it is unnecessary to consider the District's applications for leave to cross appeal and for a stay.",
+        "section": "Disposition, para 71"
+      }
+    ],
+    "false_positive_trigger": "NONE",
+    "governance_cat": "water_infrastructure_contract",
+    "hr_or_indigenous_framing": false,
+    "procedural_outcome": "LOSS",
+    "rationale": "The underlying action is a major public wastewater infrastructure contract dispute between the designer/builder (Acciona Wastewater Solutions LP) and the regional sewerage utility corporation (Greater Vancouver Sewerage and Drainage District, part of Metro Vancouver) over the design, construction, financing, and contract termination of the North Shore Wastewater Treatment Plant. Because it concerns municipal/regional wastewater treatment infrastructure, it falls under WATER_SERVICE_ACCESS and specifically water_infrastructure_contract. At this appellate chambers instance, Acciona sought leave to appeal two pre-trial document production orders upholding case-by-case privilege over Task Force and Closed Board Meeting deliberations concerning completion of the wastewater plant project; both applications for leave to appeal were dismissed (LOSS for the applicant/appellant). Because the dispute is a commercial construction and privilege contest between an infrastructure contractor and a sewerage utility rather than a water user seeking service or protection, water_user_outcome is not_applicable, and no human-rights or Indigenous framing is raised (references to the 'Community Charter' are to British Columbia's municipal statute).",
+    "respondent_type": "water_utility",
+    "water_relevance": "WATER_SERVICE_ACCESS",
+    "water_user_outcome": "not_applicable"
+  }
+}
