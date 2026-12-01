@@ -4,6 +4,24 @@ All notable changes to the repository root (the court-decision dataset tools and
 
 The format follows [Keep a Changelog](https://keepachangelog.com/); versions follow the numbers in `pyproject.toml` and `CITATION.cff`. History before version 0.3.0 is **not reconstructed here**: it is in Git history and in the version list of the Zenodo record `10.5281/zenodo.19836413`. No entry below was written from memory.
 
+## [Unreleased] — 2026-11-27, appellant identity, relevance test, data-quality checks
+
+### Added
+- `utils/nl_text_features.py` and `utils/nl_appellant_coding.py` with 9 offline tests: caption-based coding of who brought the challenge for 3,519 Dutch decisions, plus a water-term density test against random control samples. Results and caveats in `validation/nl_outcomes/README.md` (addendum). Not human-validated.
+- `validation/DATA_QUALITY_REPORT_2026-11-27.md`: missing-field and consistency audit of the deposited coded dataset (Brazil court unidentified for 1,884 rows; Canada text empty for all rows; documents that disagree with the file).
+- `validation/canada_ldh/`: coverage test of Legal Data Hunter for the Canadian rows (143 citations): full text for BC courts only, about 10% of the set.
+- `validation/brazil_outcomes/`: audit of the 61.8% `unclear` Brazil outcomes. Diagnosis only; no labels changed.
+
+## [Unreleased] — 2026-11-26, Netherlands outcome coding (first pass)
+
+### Added
+- `utils/nl_outcome_coding.py`: resumable Rechtspraak.nl retrieval and rule-based outcome classifier (FUTURE_WORK.md Priority 1). Each label records the rule that fired; unresolved cases stay UNCLASSIFIED.
+- `tests/test_nl_outcome_coding.py`: 13 offline tests, including the multi-step disposition that the recipe in FUTURE_WORK.md mislabels.
+- `validation/nl_outcomes/`: 4,980 machine-coded decisions (2,182 specific-category, 1,337 keyword-matched `other_water`, plus a random `other_water` sample), per-category summary with Wilson intervals, a 150-row blind check sheet for a human coder, and a README stating the limits. **Not human-validated.**
+
+### Changed
+- `FUTURE_WORK.md`: status note on Priority 1 recording two defects in its recipe.
+
 ## [Unreleased] — 2026-10-27, open-research and reproducibility audit
 
 This entry records changes made while auditing the repository; see [`docs/audit-report.md`](docs/audit-report.md). Nothing here changes the collected data, the scrapers' behaviour or the coding rules.

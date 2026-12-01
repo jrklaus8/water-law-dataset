@@ -1,292 +1,262 @@
+#!/usr/bin/env python3
+"""Outcome coding for Dutch (Rechtspraak.nl) decisions: FUTURE_WORK.md Priority 1.
+
+Standard library only. Resumable: results are appended to a JSONL checkpoint, one line per ECLI.
+
+What it does
+  1. Fetches the full XML of an ECLI from data.rechtspraak.nl (public Open Data, about 10 requests per second allowed).
+  2. Extracts the dispositive part (the paragraphs after the last "Beslissing" heading, or after the last
+     "De Afdeling/De rechtbank ... :" operative lead-in when no heading exists).
+  3. Applies rule-based classification to the ordered operative clauses and records WHICH rule fired.
+  4. Anything the rules do not resolve is labelled UNCLASSIFIED for LLM or human review (never guessed).
+
+Labels (perspective: the party whose challenge the court decided, i.e. the appellant or applicant at the
+instance that produced this decision; see the `multi_step` flag for chains that overturn and re-decide):
+  WIN, LOSS, PARTIAL, INADMISSIBLE, REMAND, INTERIM (tussenuitspraak, no final outcome yet), NO_MERITS_RULING
+  (withdrawn, costs-only), UNCLASSIFIED, NO_TEXT, FETCH_FAILED.
+
+Known limits (also written to the output so nobody forgets them)
+  * "WIN" means the challenge was upheld, not that the appellant was an individual or that water access improved.
+    Appellant identity is NOT coded here (see FUTURE_WORK.md, optional extension).
+  * Where an appeal court upholds the hoger beroep, annuls, and then itself decides the original beroep, the
+    label follows the FINAL merits clause on the original proceeding and `multi_step` is set to 1.
+  * Rule precision is unmeasured until a manual sample is coded; use validation/ for that.
+
+Usage
+  python utils/nl_outcome_coding.py fetch  --ids ids.txt --out outcomes.jsonl [--rate 8]
+  python utils/nl_outcome_coding.py classify-text "verklaart het beroep gegrond"
 """
-nl_outcome_coding.py
-====================
-Closes the dataset's single most-cited limitation (see "Known Limitations" in
-README.md and Priority 1 in FUTURE_WORK.md): the 68,654 Netherlands decisions
-carry dispute-type coding but no outcome variable, so the dataset can show
-*what* is litigated but not *who prevails*.
-
-Pipeline (mirrors the FUTURE_WORK.md Priority 1 walkthrough, consolidated into
-one runnable script):
-  1. Retrieve full decision XML for every NL ECLI via the rechtspraak.nl Open
-     Data content API (no auth; ~10 req/s documented limit) — same endpoint
-     and request pattern as scrapers/netherlands/rechtspraak_scraper.py
-  2. Extract the "Beslissing" (operative-conclusion) section from the XML
-  3. Classify WIN / LOSS / PARTIAL / INADMISSIBLE / REMAND / UNCLASSIFIED via
-     regex (resolves ~85-90% per the validated 200-case manual sample in
-     FUTURE_WORK.md)
-  4. Pass UNCLASSIFIED residue through an LLM fallback (push accuracy from
-     ~87% to ~96%)
-  5. Merge the resulting `outcome` column back into water_law_global_coded.csv
-
-Usage:
-  export DATA_DIR=./data
-  export ANTHROPIC_API_KEY=...      # only required for the LLM fallback pass
-  python utils/nl_outcome_coding.py [--skip-llm] [--limit N]
-
-Estimated runtime: ~2 hours for the full 68,654-case retrieval at 10 req/s
-(per FUTURE_WORK.md). Progress checkpoints to <DATA_DIR>/nl_outcome_TEMP.json
-every 250 ECLIs — safe to interrupt (Ctrl-C) and resume by re-running.
-"""
-import os, re, sys, json, time, argparse
-import urllib.request, urllib.parse, ssl
+import argparse
+import json
+import re
+import sys
+import threading
+import time
+import urllib.error
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from collections import Counter
-sys.stdout.reconfigure(encoding='utf-8')
 
-try:
-    import pandas as pd
-except ImportError:
-    raise SystemExit('pip install pandas')
+BASE = "https://data.rechtspraak.nl/uitspraken/content?id="
+TAG = re.compile(r"<[^>]+>")
+WS = re.compile(r"\s+")
 
-# ── HTTP setup — matches scrapers/netherlands/rechtspraak_scraper.py exactly ──
-ctx = ssl.create_default_context()
-ctx.check_hostname = False
-ctx.verify_mode = ssl.CERT_NONE
-HDRS = {'User-Agent': 'research/water-law-dataset (academic use; contact your-email@example.com)'}
-
-CONTENT_URL = 'https://data.rechtspraak.nl/uitspraken/content'
-
-DL = Path(os.getenv('DATA_DIR', '.'))
-CSV_IN     = DL / 'water_law_global_coded.csv'
-CHECKPOINT = DL / 'nl_outcome_TEMP.json'
-RATE_DELAY = 0.1   # ~10 req/s — the rate documented in FUTURE_WORK.md Step 1
-
-
-# ════════════════════════════════════════════════════════════════════════════
-# Step 1 — Retrieve full decision XML
-# ════════════════════════════════════════════════════════════════════════════
-def fetch_decision_xml(ecli, retries=3):
-    url = CONTENT_URL + '?id=' + urllib.parse.quote(ecli)
-    req = urllib.request.Request(url, headers=HDRS)
-    for attempt in range(retries):
-        try:
-            with urllib.request.urlopen(req, timeout=20, context=ctx) as r:
-                return r.read().decode('utf-8', errors='replace')
-        except Exception:
-            if attempt == retries - 1:
-                return None
-            time.sleep(2 ** attempt)
-    return None
-
-
-# ════════════════════════════════════════════════════════════════════════════
-# Step 2 — Extract the Beslissing (operative conclusion)
-# ════════════════════════════════════════════════════════════════════════════
-# Regex-against-raw-XML, not a full XML parse — this matches how
-# rechtspraak_scraper.parse_content() already extracts <inhoudsindicatie>,
-# and avoids adding an lxml dependency to a stdlib-only scraping toolchain.
-_SECTION_RE = re.compile(
-    r'<section[^>]*role="([^"]*)"[^>]*>(.*?)</section>', re.DOTALL | re.IGNORECASE)
-_HEADING_RE = re.compile(
-    r'>(?:\d+(?:\.\d+)*\.?\s*)?Beslissing<.*?</(?:para|nr|section)>(.*?)'
-    r'(?:</uitspraak>|</section>|$)', re.DOTALL | re.IGNORECASE)
-_TAG_RE = re.compile(r'<[^>]+>')
-
-
-def _strip_tags(fragment):
-    return re.sub(r'\s+', ' ', _TAG_RE.sub(' ', fragment)).strip()
-
-
-def extract_beslissing(xml_text):
-    """Return the Beslissing section text, or the best available fallback."""
-    sections = _SECTION_RE.findall(xml_text)
-    for role, body in reversed(sections):           # Beslissing is always last
-        if 'beslissing' in role.lower():
-            return _strip_tags(body)
-    m = _HEADING_RE.search(xml_text)
-    if m:
-        return _strip_tags(m.group(1))[:3000]
-    # Last resort: operative conclusions sit at the tail of the body text
-    return _strip_tags(xml_text)[-1500:]
-
-
-# ════════════════════════════════════════════════════════════════════════════
-# Step 3 — Classify via regex (resolves ~85-90% per the validated sample)
-# ════════════════════════════════════════════════════════════════════════════
-# Order matters: more specific dispositions are checked before the generic
-# WIN/LOSS phrases they could otherwise be swallowed by (e.g. a remand often
-# also "vernietigt" the lower decision, but REMAND is the more informative label).
-OUTCOME_PATTERNS = [
-    ('INADMISSIBLE', r'niet-ontvankelijk|onbevoegd'),
-    ('REMAND',       r'verwijst de zaak terug|draagt.*?opnieuw te beslissen'),
-    ('PARTIAL',      r'gedeeltelijk gegrond'),
-    ('WIN',          r'verklaart het beroep gegrond|vernietigt\b'),
-    ('LOSS',         r'verklaart het beroep ongegrond|bevestigt de aangevallen'),
+# Operative clause patterns. Order within a clause list is by position in the text, not by this table.
+# Each entry: (compiled regex, kind). "kind" is later mapped to a label.
+CLAUSES = [
+    (re.compile(r"verklaart\s+(?:het|de|zowel\s+het)\s+(?:\w+\s+){0,3}?(?:beroep|beroepen|bezwaar|bezwaren|verzet|hoger beroep|verzoek)\b[^;:]{0,160}?gedeeltelijk\s+gegrond"), "partial"),
+    (re.compile(r"verklaart\s+(?:het|de|zowel\s+het)\s+(?:\w+\s+){0,3}?(?:beroep|beroepen|bezwaar|bezwaren|verzet|hoger beroep|verzoek)\b[^;:]{0,160}?(?:niet[- ]ontvankelijk)"), "inadmissible"),
+    (re.compile(r"verklaart\s+(?:het|de|zowel\s+het)\s+(?:\w+\s+){0,3}?(?:beroep|beroepen|bezwaar|bezwaren|verzet|hoger beroep|verzoek)\b[^;:]{0,160}?ongegrond"), "dismissed"),
+    (re.compile(r"verklaart\s+(?:het|de|zowel\s+het)\s+(?:\w+\s+){0,3}?(?:beroep|beroepen|bezwaar|bezwaren|verzet|hoger beroep|verzoek)\b[^;:]{0,160}?gegrond"), "upheld"),
+    (re.compile(r"verklaart\s+(?:het|de)\s+(?:\w+\s+){0,3}?(?:beroep|beroepen|bezwaar|hoger beroep)\s+(?:\w+\s+){0,6}?kennelijk\s+ongegrond"), "dismissed"),
+    (re.compile(r"verklaart\s+zich\s+onbevoegd|onbevoegd\s+is\s+om\s+kennis\s+te\s+nemen|niet[- ]ontvankelijk"), "inadmissible"),
+    (re.compile(r"bevestigt\s+de\s+(?:aangevallen|bestreden)\s+uitspraak|bekrachtigt\s+de\s+(?:aangevallen|bestreden)\s+uitspraak"), "dismissed"),
+    (re.compile(r"wijst\s+(?:het|de)\s+(?:\w+\s+){0,3}?verzoek(?:en)?\s+(?:\w+\s+){0,4}?af\b|wijst\s+het\s+verzoek\s+om\s+voorlopige\s+voorziening\s+af|wijst\s+af\b"), "dismissed"),
+    (re.compile(r"wijst\s+(?:het|de)\s+(?:\w+\s+){0,3}?verzoek(?:en)?\s+(?:\w+\s+){0,4}?toe\b|treft\s+(?:de\s+)?voorlopige\s+voorziening|schorst\s+(?:het\s+)?(?:\w+\s+)?besluit"), "upheld"),
+    (re.compile(r"verwijst\s+de\s+zaak\s+(?:terug|naar)|draagt\s+(?:de\s+)?(?:\w+\s+){0,3}?op\s+een\s+nieuw\s+besluit|opnieuw\s+(?:te\s+)?beslissen|doet\s+de\s+zaak\s+zelf\s+af\s+niet"), "remand"),
+    (re.compile(r"verklaart\s+(?:het\s+)?(?:hoger\s+)?beroep\s+(?:\w+\s+){0,3}?(?:ingetrokken|vervallen)|doet\s+aantekening\s+van\s+(?:de\s+)?intrekking|beroep\s+is\s+ingetrokken"), "procedural"),
+    (re.compile(r"veroordeelt\s+(?:het\s+)?(?:college|de\s+\w+|\w+)\s+tot\s+(?:vergoeding\s+van\s+)?(?:de\s+)?proceskosten|wijst\s+af\b"), "costs"),
+    (re.compile(r"vernietigt\s+(?:het|de)\s+(?:bestreden\s+)?(?:besluit|uitspraak|beschikking)"), "annul"),
+    (re.compile(r"herroept\s+(?:het|de)|vernietigt\b"), "annul"),
 ]
-_OUTCOME_RE = [(label, re.compile(pattern, re.I)) for label, pattern in OUTCOME_PATTERNS]
+
+HEADING = re.compile(r"^\s*(?:\d+\.\s*)?Beslissing\s*$", re.I)
+LEADIN = re.compile(r"(?:De\s+Afdeling[^:]{0,120}|De\s+(?:voorzieningenrechter|rechtbank|enkelvoudige\s+kamer|meervoudige\s+kamer|Centrale\s+Raad[^:]{0,60}|Raad[^:]{0,60}|rechter)[^:]{0,120}|Het\s+College[^:]{0,120}|Het\s+Hof[^:]{0,120}|Hoge\s+Raad[^:]{0,60}):\s*$", re.I)
 
 
-def classify_outcome_regex(beslissing_text):
-    text = beslissing_text.lower()
-    for label, rx in _OUTCOME_RE:
-        if rx.search(text):
-            return label
-    return 'UNCLASSIFIED'
+def _norm(t):
+    return t.replace("\u2011", "-").replace("\u2010", "-").replace("\u00a0", " ")
 
 
-# ════════════════════════════════════════════════════════════════════════════
-# Step 4 — LLM fallback for UNCLASSIFIED residue
-# ════════════════════════════════════════════════════════════════════════════
-OUTCOME_PROMPT = """You are classifying the outcome of a Dutch administrative court decision.
-Read the following "Beslissing" (operative conclusion) paragraph and classify the outcome
-as exactly one of:
-
-  WIN          — the appellant's appeal was upheld (fully or substantially)
-  LOSS         — the appeal was dismissed; the original decision stands
-  PARTIAL      — the appeal was partly upheld and partly dismissed
-  INADMISSIBLE — the court declined jurisdiction or declared the appeal inadmissible
-  REMAND       — the case was sent back to a lower court or authority for fresh decision
-  UNCLEAR      — genuinely ambiguous; cannot be classified from this text alone
-
-Respond with ONLY the label. No explanation, no punctuation.
-
-Beslissing text:
-\"\"\"{text}\"\"\"
-"""
-_VALID_LLM_LABELS = {'WIN', 'LOSS', 'PARTIAL', 'INADMISSIBLE', 'REMAND', 'UNCLEAR'}
-LLM_MODEL = os.getenv('NL_OUTCOME_LLM_MODEL', 'claude-haiku-4-5')
+def paragraphs(xml_text):
+    """Return the uitspraak paragraphs as plain-text strings (tags removed, whitespace collapsed)."""
+    start = xml_text.find("<uitspraak")
+    body = xml_text[start:] if start >= 0 else xml_text
+    paras = re.findall(r"<(?:para|title|nr)\b[^>]*>(.*?)</(?:para|title|nr)>", body, flags=re.S)
+    out = []
+    for p in paras:
+        t = WS.sub(" ", _norm(TAG.sub(" ", p))).strip()
+        if t:
+            out.append(t)
+    return out
 
 
-def classify_outcome_llm(beslissing_text, client):
-    message = client.messages.create(
-        model=LLM_MODEL,
-        max_tokens=10,
-        messages=[{'role': 'user',
-                   'content': OUTCOME_PROMPT.format(text=beslissing_text[:2000])}],
-    )
-    label = message.content[0].text.strip().upper()
-    return label if label in _VALID_LLM_LABELS else 'UNCLEAR'
+def dispositive(paras):
+    """Text of the operative part. Prefer the last 'Beslissing' heading; else the last court lead-in ending in ':'."""
+    idx = None
+    for i, p in enumerate(paras):
+        if HEADING.match(p):
+            idx = i + 1
+    if idx is None:
+        for i, p in enumerate(paras):
+            if LEADIN.match(p) and len(p) < 240:
+                idx = i + 1
+    if idx is None:
+        # Fallback: the last paragraphs before the signing block (decisions with neither a heading nor a lead-in).
+        sign = None
+        for i, p in enumerate(paras):
+            if re.match(r"^(Aldus|Dit vonnis|Deze uitspraak is gedaan|Uitgesproken|w\.g\.)", p, re.I):
+                sign = i
+                break
+        end = sign if sign is not None else len(paras)
+        window = paras[max(0, end - 14):end]
+        text = " ".join(window)[-3000:]
+        return ("[fallback window] " + text) if re.search(r"verklaart|bevestigt|vernietigt|herroept|wijst|schorst|bepaalt", text, re.I) else ""
+    tail = paras[idx:]
+    # Stop at the signing block ("Aldus vastgesteld/gedaan/gewezen ...").
+    keep = []
+    for p in tail:
+        if re.match(r"^(Aldus|Dit vonnis|Deze uitspraak|Uitgesproken|Aldus gewezen|Aldus gedaan|w\.g\.)", p, re.I):
+            break
+        keep.append(p)
+    return " ".join(keep)[:4000]
 
 
-# ════════════════════════════════════════════════════════════════════════════
-# Pipeline driver — retrieval + classification with checkpointing
-# ════════════════════════════════════════════════════════════════════════════
-def load_checkpoint():
-    if CHECKPOINT.exists():
-        with open(CHECKPOINT, encoding='utf-8') as f:
-            return json.load(f)
-    return {}
+def find_clauses(text):
+    """Ordered list of (position, kind) for every operative clause found. Overlapping matches keep the first pattern."""
+    hits = []
+    taken = []
+    for rx, kind in CLAUSES:
+        for m in rx.finditer(text):
+            s, e = m.span()
+            if any(not (e <= a or s >= b) for a, b in taken):
+                continue
+            taken.append((s, e))
+            hits.append((s, kind, m.group(0)))
+    hits.sort()
+    return hits
 
 
-def save_checkpoint(results):
-    tmp = CHECKPOINT.with_suffix('.json.tmp')
-    with open(tmp, 'w', encoding='utf-8') as f:
-        json.dump(results, f, ensure_ascii=False)
-    tmp.replace(CHECKPOINT)
+def classify(dispo):
+    """Return (label, rule, multi_step). `rule` names the evidence so a reviewer can audit it."""
+    if not dispo.strip():
+        return "NO_TEXT", "no dispositive part found", 0
+    hits = find_clauses(dispo.lower())
+    if not hits:
+        if re.search(r"tussenuitspraak|bestuurlijke\s+lus|heropent\s+het\s+onderzoek|draagt\s+[^.;]{0,80}\s+op\s+om", dispo.lower()):
+            return "INTERIM", "interim ruling (tussenuitspraak, bestuurlijke lus or order to cure)", 0
+        return "UNCLASSIFIED", "no operative clause recognised", 0
+    kinds = [k for _, k, _ in hits]
+    merits = [k for k in kinds if k in ("upheld", "dismissed", "partial", "inadmissible")]
+    multi = int(("annul" in kinds or "upheld" in kinds) and "dismissed" in kinds and kinds.index("dismissed") > 0
+                and any(k in ("upheld", "annul") for k in kinds[: kinds.index("dismissed")]))
+    low = dispo.lower()
+    interim = re.search(r"tussenuitspraak|bestuurlijke\s+lus|heropent\s+het\s+onderzoek|houdt\s+de\s+behandeling\s+aan|draagt\s+[^.;]{0,80}\s+op\s+om", low)
+    if interim and not merits:
+        return "INTERIM", "interim ruling (tussenuitspraak, bestuurlijke lus or order to cure)", 0
+    if "remand" in kinds and not merits:
+        return "REMAND", "remand clause only", 0
+    if merits:
+        last = merits[-1]
+        mp = {"upheld": "WIN", "dismissed": "LOSS", "partial": "PARTIAL", "inadmissible": "INADMISSIBLE"}
+        label = mp[last]
+        rule = "final merits clause: " + last + "; clauses=" + ",".join(kinds)
+        if "remand" in kinds and label == "WIN":
+            return "WIN", rule + " (with remand)", multi
+        if label == "WIN" and "partial" in kinds:
+            return "PARTIAL", rule, multi
+        if label == "WIN" and re.search(r"rechtsgevolgen[^.;]{0,80}in\s+stand", low):
+            return "PARTIAL", rule + "; annulled but legal effects maintained", multi
+        return label, rule, multi
+    if "annul" in kinds:
+        return "WIN", "annulment only; clauses=" + ",".join(kinds), 0
+    if "procedural" in kinds:
+        return "NO_MERITS_RULING", "withdrawn or lapsed", 0
+    if "costs" in kinds or "proceskosten" in low:
+        return "NO_MERITS_RULING", "costs or procedural order only", 0
+    return "UNCLASSIFIED", "unmapped clauses=" + ",".join(kinds), 0
 
 
-def make_llm_client(skip_llm):
-    if skip_llm:
-        return None
-    try:
-        import anthropic
-        return anthropic.Anthropic()
-    except Exception as e:
-        print(f'  LLM fallback unavailable ({e}) — UNCLASSIFIED rows stay UNCLASSIFIED')
-        return None
+def classify_xml(xml_text):
+    d = dispositive(paragraphs(xml_text))
+    label, rule, multi = classify(d)
+    return {"outcome": label, "rule": rule, "multi_step": multi, "dispositive": d[:2000]}
 
 
-def run_pipeline(eclis, skip_llm=False):
-    results = load_checkpoint()
-    already = sum(1 for e in eclis if e in results)
-    print(f'Resuming from checkpoint: {already:,} of {len(eclis):,} ECLIs already processed')
+class Throttle:
+    def __init__(self, rate):
+        self.gap = 1.0 / rate
+        self.lock = threading.Lock()
+        self.next = 0.0
 
-    client = make_llm_client(skip_llm)
-    llm_calls = 0
+    def wait(self):
+        with self.lock:
+            now = time.monotonic()
+            t = max(now, self.next)
+            self.next = t + self.gap
+        if t > now:
+            time.sleep(t - now)
 
-    for i, ecli in enumerate(eclis):
-        if ecli in results:
-            continue
 
-        xml = fetch_decision_xml(ecli)
+def fetch(ecli, throttle, retries=4):
+    url = BASE + urllib.request.quote(ecli, safe=":")
+    for attempt in range(retries):
+        throttle.wait()
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "water-law-dataset-research/0.3 (academic)"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.read().decode("utf-8", errors="replace"), None
+        except urllib.error.HTTPError as e:
+            if e.code in (404, 410):
+                return None, "http_%d" % e.code
+            err = "http_%d" % e.code
+        except Exception as e:  # noqa: BLE001
+            err = type(e).__name__
+        time.sleep(1.5 * (attempt + 1))
+    return None, err
+
+
+def cmd_fetch(args):
+    ids = [l.strip() for l in Path(args.ids).read_text().splitlines() if l.strip()]
+    out = Path(args.out)
+    done = set()
+    if out.exists():
+        for line in out.read_text(encoding="utf-8").splitlines():
+            try:
+                done.add(json.loads(line)["ecli"])
+            except Exception:  # noqa: BLE001
+                pass
+    todo = [i for i in ids if i not in done]
+    print("to fetch: %d (already done: %d)" % (len(todo), len(done)), flush=True)
+    th = Throttle(args.rate)
+    lock = threading.Lock()
+    n = [0]
+
+    def work(ecli):
+        xml, err = fetch(ecli, th)
+        rec = {"ecli": ecli}
         if xml is None:
-            results[ecli] = 'FETCH_ERROR'
+            rec.update({"outcome": "FETCH_FAILED", "rule": err, "multi_step": 0, "dispositive": ""})
         else:
-            beslissing = extract_beslissing(xml)
-            label = classify_outcome_regex(beslissing)
-            if label == 'UNCLASSIFIED' and client is not None and beslissing:
-                try:
-                    label = classify_outcome_llm(beslissing, client)
-                    llm_calls += 1
-                except Exception as e:
-                    print(f'  LLM error on {ecli}: {e}')
-            results[ecli] = label
+            rec.update(classify_xml(xml))
+        with lock:
+            with out.open("a", encoding="utf-8") as f:
+                f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+            n[0] += 1
+            if n[0] % 200 == 0:
+                print("  %d done" % n[0], flush=True)
 
-        if (i + 1) % 250 == 0 or (i + 1) == len(eclis):
-            save_checkpoint(results)
-            done = i + 1
-            print(f'  {done:,}/{len(eclis):,} retrieved '
-                  f'({llm_calls:,} LLM fallback calls so far) — checkpoint saved')
-
-        time.sleep(RATE_DELAY)
-
-    save_checkpoint(results)
-    return results
+    with ThreadPoolExecutor(max_workers=args.workers) as ex:
+        list(ex.map(work, todo))
+    print("finished", flush=True)
 
 
-# ════════════════════════════════════════════════════════════════════════════
-# Step 5 — Merge outcome back into the main coded dataset
-# ════════════════════════════════════════════════════════════════════════════
-def find_ecli_column(df):
-    """FUTURE_WORK.md assumes a dedicated `ecli` column; the actual
-    merge_national.py schema stores the ECLI in `case_id` (and duplicates it
-    into `title`) for Netherlands rows — there is no separate `ecli` column.
-    Support both so this script works against the schema that really exists."""
-    for col in ('ecli', 'case_id', 'title'):
-        if col in df.columns:
-            return col
-    raise SystemExit('No ECLI-bearing column found (looked for ecli, case_id, title)')
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    f = sub.add_parser("fetch")
+    f.add_argument("--ids", required=True)
+    f.add_argument("--out", required=True)
+    f.add_argument("--rate", type=float, default=8.0)
+    f.add_argument("--workers", type=int, default=6)
+    c = sub.add_parser("classify-text")
+    c.add_argument("text")
+    a = ap.parse_args(argv)
+    if a.cmd == "fetch":
+        cmd_fetch(a)
+    else:
+        print(classify(a.text))
 
 
-def merge_outcomes(df, nl_mask, ecli_col, results):
-    if 'outcome' not in df.columns:
-        df['outcome'] = pd.NA
-    df.loc[nl_mask, 'outcome'] = df.loc[nl_mask, ecli_col].map(results)
-    return df
-
-
-def main():
-    ap = argparse.ArgumentParser(description=__doc__,
-                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--skip-llm', action='store_true',
-                    help='Run regex classification only (no Anthropic API calls)')
-    ap.add_argument('--limit', type=int, default=None,
-                    help='Process only the first N NL ECLIs (smoke-test mode)')
-    args = ap.parse_args()
-
-    if not CSV_IN.exists():
-        raise SystemExit(f'Not found: {CSV_IN}\nSet DATA_DIR or run merge_national.py first.')
-
-    print('Loading dataset...')
-    df = pd.read_csv(CSV_IN, low_memory=False, encoding='utf-8-sig')
-    nl_mask = df['country'].astype(str).str.contains('Netherlands|NL', case=False, na=False)
-    print(f'  {len(df):,} total rows — {int(nl_mask.sum()):,} Netherlands rows')
-
-    ecli_col = find_ecli_column(df)
-    print(f'  Using `{ecli_col}` as the ECLI column for Netherlands rows')
-
-    eclis = df.loc[nl_mask, ecli_col].dropna().unique().tolist()
-    eclis = [e for e in eclis if str(e).startswith('ECLI:')]
-    if args.limit:
-        eclis = eclis[:args.limit]
-    print(f'  {len(eclis):,} unique ECLIs to retrieve/classify')
-    if not eclis:
-        raise SystemExit('No ECLI-formatted values found — check the column mapping above.')
-
-    results = run_pipeline(eclis, skip_llm=args.skip_llm)
-
-    counts = Counter(results[e] for e in eclis if e in results)
-    n_total = sum(counts.values())
-    print('\nOutcome distribution:')
-    for label, n in counts.most_common():
-        print(f'  {label:14s} {n:6,d}  ({100*n/n_total:.1f}%)')
-
-    df = merge_outcomes(df, nl_mask, ecli_col, results)
-    df.to_csv(CSV_IN, index=False)
-    print(f'\nSaved {CSV_IN} — `outcome` populated for '
-          f'{df.loc[nl_mask, "outcome"].notna().sum():,} Netherlands rows')
-
-
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()
