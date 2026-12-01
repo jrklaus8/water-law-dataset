@@ -1,0 +1,178 @@
+{
+  "item_id": "NL_99FF9EF139",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "c1872b84b7cf044643f1084063dba93ada2eb7503f498426e27ff7a53b8f037a",
+  "prompt_sha256": "67d245a08881b66f55f2982a9805450bf040410c5d7f2b804629cdb375e87ab2",
+  "started_at": "2026-12-01T17:09:55.329441+00:00",
+  "completed_at": "2026-12-01T17:10:49.055957+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "MIXED",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "medium",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "Bij besluit van 15 juni 2020 (het bestreden besluit) heeft verweerder aan Motorsport Vereniging Valkenswaard (MVV) op grond van artikel 2.7, tweede lid, van de Wet natuurbescherming (Wnb) vergunning verleend voor het organiseren van crossactiviteiten op het motorcrosscircuit naast het Eurocircuit",
+        "section": "FULL DECISION BODY"
+      },
+      {
+        "quote": "De aanvraag heeft geen betrekking op grondwerkzaamheden of het oppompen van grondwater. Wel is er sprake van het ophogen ten opzichte van het maaiveld.",
+        "section": "FULL DECISION BODY"
+      },
+      {
+        "quote": "verklaart de beroepen gegrond; vernietigt het bestreden besluit;",
+        "section": "BESLISSING (OPERATIVE PART)"
+      }
+    ],
+    "governance_cat": "not_water_related",
+    "procedural_outcome": "WIN",
+    "rationale": "Consolidated administrative appeals brought by environmental NGOs/associations (eisers 1) and private residents (eisers 2) (MIXED) against the Provincial Executive of Noord-Brabant (PROVINCE) challenging a Wet natuurbescherming (Natura 2000) permit granted to a motocross club (MVV) for organizing motocross activities. The dispute centers on nitrogen (NOx) emissions, reference situations, and internal offsetting; mentions of underwater noise on brook lamprey and historic landfill groundwater contamination are purely incidental (the permit involves no groundwater extraction or excavation), making it NOT_WATER_RELATED. The court declared the appeals well-founded, annulled the contested permit, and explicitly declined to maintain its legal effects (WIN, effects_maintained_awb = false).",
+    "respondent_type": "PROVINCE",
+    "water_relevance": "NOT_WATER_RELATED"
+  }
+}

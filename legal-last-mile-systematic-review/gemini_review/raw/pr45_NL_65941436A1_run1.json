@@ -1,0 +1,178 @@
+{
+  "item_id": "NL_65941436A1",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "6d3b920c6260fecfaa84758878283ec042009d2f9f4e662df180c931bcd07469",
+  "prompt_sha256": "10bc5b36d44fa011313caf0e6661ddd80257d50cf4ed27f346e3c52a6f479768",
+  "started_at": "2026-12-01T17:04:48.470324+00:00",
+  "completed_at": "2026-12-01T17:05:28.894639+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "MIXED",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "Bij besluit van 12 maart 2020 heeft het college aan het waterschap Vechtstromen (hierna: het waterschap) een omgevingsvergunning verleend voor het bouwen van een droogzetvoorziening op het perceel Junnerweg nabij 9E in Stegeren.",
+        "section": "Procesverloop"
+      },
+      {
+        "quote": "De droogzetvoorziening betreft een permanente constructie in de bodem van de Vecht, bovenstrooms van de bestaande stuw, waarin schotten worden geplaatst om de Vecht tijdelijk droog te kunnen zetten.",
+        "section": "Inleiding"
+      },
+      {
+        "quote": "Het hoger beroep is ongegrond. De uitspraak dient, voor zover aangevallen, te worden bevestigd.",
+        "section": "Conclusie"
+      }
+    ],
+    "governance_cat": "regulatory_permit",
+    "procedural_outcome": "LOSS",
+    "rationale": "The Council of State (ABRvS) adjudicated a higher appeal brought jointly by an environmental foundation (Stichting Leefbaar Buitengebied) and three private residents ([appellant B], [appellant C], and [appellant D]) (MIXED) against the municipal executive of Ommen (MUNICIPALITY) concerning an environmental building permit (omgevingsvergunning) granted to Waterschap Vechtstromen to construct a permanent dewatering facility (droogzetvoorziening) in the riverbed of the Vecht near the Junne weir for weir inspection, water management, and emergency weir use. Because the dispute concerns river/weir water-management infrastructure and nature/spatial permitting rather than household water or sanitation services, it is classified as WATER_RESOURCE_OR_ENV under regulatory_permit, with br_win_loss_user_vs_utility = not_applicable. Although the District Court below had annulled the objection decisions while maintaining their legal effects, the ABRvS in this higher appeal dismissed all appellants' grounds as ongegrond and affirmed the judgment under appeal (bevestigt de uitspraak, voor zover aangevallen), resulting in a straight LOSS at this instance (effects_maintained_awb = false).",
+    "respondent_type": "MUNICIPALITY",
+    "water_relevance": "WATER_RESOURCE_OR_ENV"
+  }
+}

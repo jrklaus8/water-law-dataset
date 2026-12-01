@@ -1,0 +1,178 @@
+{
+  "item_id": "BR_6C7B379F7D",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "0e59e106807ce1dd5c8990a63e3ae52e9e06d301ecca43d0fac8daa959ba096b",
+  "prompt_sha256": "a2125a6f4ee2eabe132b0e36e956a54219f55716d239bc09b97f81a311aa5487",
+  "started_at": "2026-12-01T17:25:27.119447+00:00",
+  "completed_at": "2026-12-01T17:25:50.113294+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "WATER_UTILITY",
+    "br_win_loss_user_vs_utility": "user_wins",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "AÇÃO CIVIL PÚBLICA. SISTEMA DE ABASTECIMENTO DE ÁGUA. MULTA COMINATÓRIA. INTIMAÇÃO PESSOAL. DESNECESSIDADE PARA SOCIEDADE DE ECONOMIA MISTA. MULTA MANTIDA. RECURSO DESPROVIDO.",
+        "section": "EMENTA / SUMMARY"
+      },
+      {
+        "quote": "Agravo interno interposto pela Companhia Catarinense de Águas e Saneamento - CASAN - contra decisão monocrática que conheceu e negou provimento ao agravo de instrumento",
+        "section": "EMENTA / SUMMARY"
+      },
+      {
+        "quote": "ação civil pública ajuizada pelo Ministério Público do Estado de Santa Catarina, visando à adequação do sistema de abastecimento de água de Formosa do Sul/SC.",
+        "section": "EMENTA / SUMMARY"
+      }
+    ],
+    "governance_cat": "other_water",
+    "procedural_outcome": "LOSS",
+    "rationale": "The decision concerns an internal interlocutory appeal (agravo interno em agravo de instrumento) filed by the water and sanitation utility CASAN (WATER_UTILITY) in a public civil action brought by the Public Prosecutor's Office of Santa Catarina (STATE_BODY) seeking the adequacy of the municipal drinking water supply system of Formosa do Sul/SC (WATER_SERVICE_ACCESS / other_water). CASAN's appeal challenging the daily coercive fine (multa cominatória) enforcing the obligation to upgrade the water supply system was dismissed (RECURSO DESPROVIDO -> procedural_outcome = LOSS), meaning the Public Prosecutor's Office acting for water users prevailed against the utility (br_win_loss_user_vs_utility = user_wins).",
+    "respondent_type": "STATE_BODY",
+    "water_relevance": "WATER_SERVICE_ACCESS"
+  }
+}

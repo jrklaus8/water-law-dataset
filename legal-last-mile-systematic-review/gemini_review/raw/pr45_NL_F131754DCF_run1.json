@@ -1,0 +1,178 @@
+{
+  "item_id": "NL_F131754DCF",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "198c2d1537aa2777e6218f8088c36a32bc8f38e6ea55bd9e0dc5575834cfc89d",
+  "prompt_sha256": "b976ad489a9633d7ad2ee97966a2a72a424b6b1126e66846687b2e91ca9b4b2d",
+  "started_at": "2026-12-01T17:04:48.473126+00:00",
+  "completed_at": "2026-12-01T17:05:32.481755+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "PRIVATE_ANONYMISED",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "Bij besluit van 7 maart 2023 heeft het dagelijks bestuur aan [appellant] € 41.538,-, vermeerderd met een bedrag van € 42,- aan wettelijke rente, als vergoeding voor inkomstenbelastingschade toegekend.",
+        "section": "FULL DECISION BODY"
+      },
+      {
+        "quote": "I. verklaart het beroep gegrond; II. vernietigt het besluit van 7 maart 2023, voor zover het dagelijks bestuur van het Waterschap Limburg geen vergoeding voor deskundigenkosten heeft toegekend;",
+        "section": "BESLISSING (OPERATIVE PART)"
+      },
+      {
+        "quote": "III. bepaalt dat het dagelijks bestuur van het Waterschap Limburg redelijkerwijs gemaakte kosten van deskundige bijstand ten bedrage van € 1.687,50 aan [appellant] vergoedt;",
+        "section": "BESLISSING (OPERATIVE PART)"
+      }
+    ],
+    "governance_cat": "waterboard_governance",
+    "procedural_outcome": "WIN",
+    "rationale": "An anonymised individual ([appellant]) appealed a decision of the executive board of Waterschap Limburg (WATER_BOARD) determining income-tax damages (inkomstenbelastingschade) following a lump-sum nadeelcompensatie award of €206,010. Because this concerns a water board (waterschap) administrative compensation decision rather than household drinking water or sewage service access, water_relevance is WATER_RESOURCE_OR_ENV and governance_cat is waterboard_governance (br_win_loss_user_vs_utility = not_applicable). Although the appellant's arguments on social-insurance premiums and collection interest failed, his challenge regarding expert fees succeeded: the Council of State declared the appeal well-founded (verklaart het beroep gegrond), partially annulled the decision insofar as expert costs were denied, substituted its own order awarding €1,687.50 in expert costs plus litigation costs and court fees, and did not maintain the annulled part's legal effects (effects_maintained_awb = false). Under the coding rules, beroep gegrond corresponds to WIN.",
+    "respondent_type": "WATER_BOARD",
+    "water_relevance": "WATER_RESOURCE_OR_ENV"
+  }
+}

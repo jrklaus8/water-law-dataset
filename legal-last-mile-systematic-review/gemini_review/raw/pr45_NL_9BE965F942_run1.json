@@ -1,0 +1,178 @@
+{
+  "item_id": "NL_9BE965F942",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "e85a9e6df5947e58ffe92e5ac79f9f563a89db74b06bd6eda04285e0e74b9ef9",
+  "prompt_sha256": "72cb84bece0288a59c313c564e5ceeb3a5b51d88221b8e79cb2ea73384cec2e9",
+  "started_at": "2026-12-01T17:09:55.343735+00:00",
+  "completed_at": "2026-12-01T17:10:22.769251+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "COMPANY",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "de besloten vennootschap met beperkte aansprakelijkheid Mokumboot B.V. (hierna: vergunninghoudster), gevestigd te Maarn, gemeente Utrechtse Heuvelrug, appellant,",
+        "section": "OPENING / CAPTION"
+      },
+      {
+        "quote": "Om de grachten te beschermen en het gebruik ervan te reguleren voerde de gemeente Amsterdam sinds 1948 een volumebeleid voor passagiersvervoer te water.",
+        "section": "FULL DECISION BODY"
+      },
+      {
+        "quote": "De Afdeling bestuursrechtspraak van de Raad van State: bevestigt de aangevallen uitspraak.",
+        "section": "BESLISSING (OPERATIVE PART)"
+      }
+    ],
+    "governance_cat": "riparian_waterway",
+    "procedural_outcome": "LOSS",
+    "rationale": "The case concerns municipal regulation of Amsterdam's inland waterways/canals (Verordening op het binnenwater 2010 and Regeling Passagiersvaart Amsterdam 2013) to protect the canals and regulate passenger vessel traffic, specifically the classification and permitting of Mokumboot B.V.'s vessel in the 'Bemand open' segment. This falls under WATER_RESOURCE_OR_ENV (riparian_waterway) rather than household drinking water or sewage service access. Appellant is a private limited company (Mokumboot B.V., COMPANY) appealing against the municipal executive of Amsterdam (MUNICIPALITY). The Council of State declared the appeal unfounded and affirmed the lower court judgment that dismissed the company's challenge (LOSS).",
+    "respondent_type": "MUNICIPALITY",
+    "water_relevance": "WATER_RESOURCE_OR_ENV"
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "item_id": "BR_B156DF339A",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "8776c6a021f1de2b676ddd9fe433fed8e54167aba98777a0eff97b2b601526f0",
+  "prompt_sha256": "278ab85ab56881e5e84e8c41bcaa58fc796c152a05386c9d0bb9b2d008e2b6d5",
+  "started_at": "2026-12-01T17:19:21.478930+00:00",
+  "completed_at": "2026-12-01T17:19:42.280607+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "ENERGY_UTILITY",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "CONCESSIONÁRIA DE SERVIÇO PÚBLICO. FORNECIMENTO DE GÁS CANALIZADO.",
+        "section": "EMENTA / SUMMARY"
+      },
+      {
+        "quote": "Apelação cível interposta por concessionária de serviço público de fornecimento de gás canalizado contra sentença que a condenou ao pagamento de indenização por danos morais",
+        "section": "EMENTA / SUMMARY"
+      },
+      {
+        "quote": "IV. DISPOSITIVO E TESE 5. Recurso provido.",
+        "section": "EMENTA / SUMMARY"
+      }
+    ],
+    "governance_cat": "not_water_related",
+    "procedural_outcome": "WIN",
+    "rationale": "This is a pure piped-gas consumer dispute ('fornecimento de gás canalizado') in which a piped-gas concessionaire appealed a judgment awarding moral damages to residential owners for refusal to connect gas due to defects in the building's internal gas piping (including a leak and incidental water obstruction inside the gas line). Because the dispute concerns gas utility service rather than water or sewage service/resources, water_relevance is NOT_WATER_RELATED, governance_cat is not_water_related, and br_win_loss_user_vs_utility is not_applicable. The appellant gas concessionaire (ENERGY_UTILITY) prevailed against the residential plaintiffs (PRIVATE_ANONYMISED), with the appeal granted in full ('Recurso provido' -> WIN).",
+    "respondent_type": "PRIVATE_ANONYMISED",
+    "water_relevance": "NOT_WATER_RELATED"
+  }
+}

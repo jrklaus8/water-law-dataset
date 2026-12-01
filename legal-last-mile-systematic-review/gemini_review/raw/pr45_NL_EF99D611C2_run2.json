@@ -1,0 +1,178 @@
+{
+  "item_id": "NL_EF99D611C2",
+  "run": 2,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "b26648355d24591ccb74edf1891ec32e734b4419422fefe3b16fef2ace27e84a",
+  "prompt_sha256": "709fe214a6f14969c9bfc1ce8d840ce00fa5538eeac16aec4fa428575bd38b27",
+  "started_at": "2026-12-01T17:26:13.802352+00:00",
+  "completed_at": "2026-12-01T17:27:21.749116+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "NGO_ASSOCIATION",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "medium",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "Bij besluit van 19 november 2021 hebben de ministers het rijksinpassingsplan \"Net op zee Hollandse Kust (west Beta)\" vastgesteld.",
+        "section": "Procesverloop"
+      },
+      {
+        "quote": "Ter uitvoering van het rijksinpassingsplan zijn aan de initiatiefnemer, TenneT, een Wnb-vergunning, een Wnb-ontheffing, een watervergunning en een omgevingsvergunning verleend en maatwerkvoorschriften opgelegd.",
+        "section": "Overwegingen 1"
+      },
+      {
+        "quote": "De beroepen zijn ongegrond. Dit betekent dat het inpassingsplan en de uitvoeringsbesluiten in stand blijven.",
+        "section": "Conclusie 13"
+      }
+    ],
+    "governance_cat": "regulatory_permit",
+    "procedural_outcome": "LOSS",
+    "rationale": "Environmental/health foundation Stichting IJmondig (NGO_ASSOCIATION) challenged the national spatial integration plan (rijksinpassingsplan 'Net op zee Hollandse Kust (west Beta)') and coordinated execution permits issued primarily by national ministers (STATE_BODY, alongside regional/municipal authorities) to grid operator TenneT for subsea and onshore high-voltage electricity cables and expansion of an onshore transformer station. Although the main contested arguments concerned spatial alternatives, noise, health, nitrogen deposition on coastal dunes (managed by drinking-water utility PWN), marine turbidity/species derogations, and cybersecurity rather than household water service access, one of the six formally challenged decisions adjudicated in para. 12 is a Waterwet Chapter 6 water permit (watervergunning) for works in a water system, placing the case in WATER_RESOURCE_OR_ENV (regulatory_permit) with medium confidence given the predominantly energy-infrastructure focus and absence of specific substantive grounds against the watervergunning. All appeals were declared unfounded (ongegrond -> LOSS), with no Awb art. 8:72(3) maintenance of annulled effects.",
+    "respondent_type": "STATE_BODY",
+    "water_relevance": "WATER_RESOURCE_OR_ENV"
+  }
+}

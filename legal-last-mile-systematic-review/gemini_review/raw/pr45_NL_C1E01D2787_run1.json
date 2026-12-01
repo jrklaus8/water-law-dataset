@@ -1,0 +1,178 @@
+{
+  "item_id": "NL_C1E01D2787",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "6380f1cc41895961689290fe7fd573418b8a99ce9ab39db417b8201bf4816599",
+  "prompt_sha256": "543b1076065def021e976fa68a4b4a8256eecde27c8c79b1bc1bf543b6ccd60a",
+  "started_at": "2026-12-01T17:02:50.312344+00:00",
+  "completed_at": "2026-12-01T17:03:24.675981+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "COMPANY",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "Tijdens mijn inspectie bevond ik mij in de slachthal van [naam 1] B.V.",
+        "section": "FULL DECISION BODY"
+      },
+      {
+        "quote": "Naar aanleiding van de bevindingen heeft de minister met het besluit van 5 april 2019 (boetebesluit) de slachterij een boete opgelegd van € 5.000,-, omdat levensmiddelen niet in alle stadia van de productie werden beschermd tegen elke vorm van verontreiniging",
+        "section": "FULL DECISION BODY"
+      },
+      {
+        "quote": "Het College: - vernietigt de aangevallen uitspraak voor zover het de hoogte van de boete betreft; - verklaart het bij de rechtbank ingestelde beroep gegrond;",
+        "section": "BESLISSING (OPERATIVE PART)"
+      }
+    ],
+    "governance_cat": "not_water_related",
+    "procedural_outcome": "PARTIAL",
+    "rationale": "This is a food-hygiene administrative fine case under the Wet dieren and EU Regulation 852/2004, not a water-service or water-resource governance dispute. An NVWA inspector fined a slaughterhouse ([naam 1] B.V.) € 5,000 because dirty water dripping from a ceiling/pipe leak inside the slaughter hall contaminated an already-inspected beef carcass; water is purely incidental as the physical medium of meat contamination. The appellant is a commercial slaughterhouse ([naam 1] B.V., COMPANY) appealing against the Minister (STATE_BODY). On appeal, the CBb rejected all substantive challenges to the violation and fine calculation (affirming the district court judgment 'voor het overige'), but annulled the judgment and reduced the fine by 10% to € 4,500 solely due to exceeding the reasonable time limit ('overschrijding van de redelijke termijn'), making the outcome PARTIAL with effects_maintained_awb = false.",
+    "respondent_type": "STATE_BODY",
+    "water_relevance": "NOT_WATER_RELATED"
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "item_id": "NL_E0EDDF4812",
+  "run": 2,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "92f1c56cead0a152e1c3997c059315a190dffa1e076ef3283f93aa8405b53806",
+  "prompt_sha256": "14712f2eda6eb75ca802d514cf0bacf5f848844851321087cf9ede3ad9fa0b6b",
+  "started_at": "2026-12-01T17:29:33.346602+00:00",
+  "completed_at": "2026-12-01T17:30:13.163285+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "COMPANY",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "De voorzieningenrechter is van oordeel dat de voorschriften in de paragrafen 5.1 en 5.2 over Zeer Zorgwekkende Stoffen (ZZS) in afvalwater niet in stand kunnen blijven.",
+        "section": "Beoordeling door de voorzieningenrechter - Samenvatting (para. 3)"
+      },
+      {
+        "quote": "Op 25 april 2006 heeft verweerder aan Sita op grond van de Wet verontreiniging oppervlaktewateren (Wvo) vergunning verleend voor het direct lozen van afvalwater op de Berflobeek.",
+        "section": "Relevante feiten en omstandigheden (para. 4.1)"
+      },
+      {
+        "quote": "vernietigt het bestreden besluit voor zover het de voorschriften in de paragrafen 5.1 en 5.2 betreft;",
+        "section": "Beslissing"
+      }
+    ],
+    "governance_cat": "regulatory_permit",
+    "procedural_outcome": "WIN",
+    "rationale": "The appellant waste-processing company (PreZero Recycling Services Noord B.V.) challenged specific permit conditions attached by the provincial executive (college van gedeputeerde staten van Overijssel) to an updated environmental permit (omgevingsvergunning, incorporating earlier Wvo surface-water wastewater discharge rules), primarily targeting conditions 5.1 and 5.2 on investigating, minimizing, and monitoring Substances of Very High Concern (ZZS) in industrial wastewater discharges, plus odor-storage condition 8.1.2. Because the central dispute concerns industrial wastewater discharge regulation and environmental permitting rather than household/municipal water or sewage service access, water_relevance is WATER_RESOURCE_OR_ENV and governance_cat is regulatory_permit. Deciding the main appeal immediately under art. 8:86 Awb, the court declared the appeal well-founded (beroep gegrond) and annulled permit paragraphs 5.1 and 5.2 without maintaining legal effects (explicitly declining rechtsgevolgen in stand in para. 8, while dismissing the provisional relief request only because the company had already achieved its aim through the merits annulment), yielding procedural_outcome = WIN.",
+    "respondent_type": "PROVINCE",
+    "water_relevance": "WATER_RESOURCE_OR_ENV"
+  }
+}

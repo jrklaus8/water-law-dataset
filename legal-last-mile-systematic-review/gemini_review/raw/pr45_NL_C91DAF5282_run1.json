@@ -1,0 +1,178 @@
+{
+  "item_id": "NL_C91DAF5282",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "6be814468ff0bb5b7b0249c36a49dcd1594be783010d38fea42563daa118b881",
+  "prompt_sha256": "bdd824c4a4765400a81d36452911bdaea4a5b6e024443fbdaf9f38bd1a2c3687",
+  "started_at": "2026-12-01T16:58:25.816407+00:00",
+  "completed_at": "2026-12-01T16:59:25.930882+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "PRIVATE_ANONYMISED",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "Hij verzet zich nadrukkelijk niet tegen het daar eerder geplande fiets-/voetpad, maar tegen de toegang van gemotoriseerd verkeer op de strook.",
+        "section": "FULL DECISION BODY"
+      },
+      {
+        "quote": "De Afdeling komt daarom tot het oordeel dat de raad ten onrechte geen onderzoek heeft gedaan naar de mogelijke lichthinder als gevolg van inschijnende koplampen.",
+        "section": "FULL DECISION BODY"
+      },
+      {
+        "quote": "De Afdeling bestuursrechtspraak van de Raad van State: I. verklaart het beroep gegrond; II. vernietigt het besluit van de raad van de gemeente Hengelo van 24 november 2021, voor zover dat betrekking heeft op het plandeel met de bestemming \"Verkeer - Verblijfsgebied\" toegekend aan de strook tussen de Duizendpoot en de Bijenkorf ter hoogte van de Waterjuffer;",
+        "section": "BESLISSING (OPERATIVE PART)"
+      }
+    ],
+    "governance_cat": "not_water_related",
+    "procedural_outcome": "WIN",
+    "rationale": "General municipal zoning plan (bestemmingsplan 'Broek, Noordrand') dispute in Hengelo concerning motorized vehicle access, traffic safety, noise, headlight glare, and alternative routing for an access road ('Verkeer - Verblijfsgebied'). 'Waterjuffer' is an insect-themed street name alongside Duizendpoot, Bijenkorf, and Sprinkhaan, and a passing mention of 'waterberging' in a list of spatial considerations in para. 7.1 is purely incidental. Anonymised individual resident [appellant] won on the merits ('verklaart het beroep gegrond') against the municipal council of Hengelo, with partial plan annulment matching the exact strip challenged and no maintenance of legal effects.",
+    "respondent_type": "MUNICIPALITY",
+    "water_relevance": "NOT_WATER_RELATED"
+  }
+}

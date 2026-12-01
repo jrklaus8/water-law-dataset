@@ -1,0 +1,178 @@
+{
+  "item_id": "NL_39CDA89122",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "77879e4992ea416a9e9c96fcfd6f8ff00e335b53b9d8848a0bb9335e776aff4d",
+  "prompt_sha256": "3cf6778c82ed1e0c644b623a66f0ed8d9774ca44a83a32561e9393be8e06b3c1",
+  "started_at": "2026-12-01T17:06:19.208218+00:00",
+  "completed_at": "2026-12-01T17:07:01.409111+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "STATE_BODY",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "Uitspraak van de meervoudige kamer van 4 oktober 2016 op de hoger beroepen van: Stichting Autoriteit Financiële Markten, te Amsterdam (AFM)",
+        "section": "OPENING / CAPTION"
+      },
+      {
+        "quote": "Optieclub biedt via haar website aan klanten de mogelijkheid om online zogenoemde binaire opties af te sluiten.",
+        "section": "FULL DECISION BODY"
+      },
+      {
+        "quote": "Het College: bevestigt de aangevallen uitspraak; verklaart het beroep tegen het besluit van 1 april 2015, zoals gewijzigd bij besluit van 23 december 2015, ongegrond.",
+        "section": "BESLISSING (OPERATIVE PART)"
+      }
+    ],
+    "governance_cat": "not_water_related",
+    "procedural_outcome": "LOSS",
+    "rationale": "This College van Beroep voor het bedrijfsleven (CBb) decision concerns financial markets regulation and gambling law: whether the Autoriteit Financiële Markten (AFM, a statutory financial regulator / STATE_BODY) could refuse a license under Article 2:96 of the Wet op het financieel toezicht (Wft) to Optieclub.nl B.V. (COMPANY) for offering online binary options on grounds related to the Wet op de kansspelen (Wok) and MiFID. There is no water or sanitation issue whatsoever (NOT_WATER_RELATED / not_water_related). AFM brought the principal hoger beroep (15/120) and Optieclub brought an incidenteel hoger beroep (15/395) as well as an ex lege Article 6:19 Awb appeal against the replacement licensing decision of 1 April 2015 (as amended 23 December 2015); the CBb affirmed the Rechtbank Rotterdam judgment and declared the appeal against the new decision unfounded (LOSS).",
+    "respondent_type": "COMPANY",
+    "water_relevance": "NOT_WATER_RELATED"
+  }
+}

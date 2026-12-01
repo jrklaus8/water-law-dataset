@@ -1,0 +1,178 @@
+{
+  "item_id": "BR_C8CCDA3064",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "f85b0f9ec9616dc06775161965cb50aac4b0fe35acb2acc037138094adb40d57",
+  "prompt_sha256": "1394e611748f56fe2a5b91921e77721891034bfbc3ec37516b653444c8856f9f",
+  "started_at": "2026-12-01T17:23:12.877732+00:00",
+  "completed_at": "2026-12-01T17:24:37.320116+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "PRIVATE_ANONYMISED",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "medium",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "Loteamento irregular em area de protecao ambiental (manacial) - Falha da fiscalizacao municipal",
+        "section": "EMENTA / SUMMARY"
+      },
+      {
+        "quote": "Mantem a determinação da demolição das construções e expressamente assegura a devolução de todas as quantias desembolsadas pelos adquirentes.",
+        "section": "EMENTA / SUMMARY"
+      },
+      {
+        "quote": "O objetivo da ação é fazer com que cidadãos que realizaram loteamento clandestino façam a demolição de imóveis construídos em área de proteção de mananciais, bem como devolvam aos adquirentes dos lotes os valores pagos.",
+        "section": "EMENTA / SUMMARY"
+      }
+    ],
+    "governance_cat": "environmental_protection",
+    "procedural_outcome": "LOSS",
+    "rationale": "This Brazilian TJSP appeal concerns a municipal civil/urbanistic-environmental enforcement action seeking demolition of buildings erected in a clandestine land subdivision inside a watershed environmental protection zone (área de proteção de mananciais) without municipal and state environmental permits, plus restitution to lot buyers. Because the dispute involves ambient watershed/environmental land-use protection rather than household drinking-water or sewage service access, water_relevance is WATER_RESOURCE_OR_ENV, governance_cat is environmental_protection, and br_win_loss_user_vs_utility is not_applicable. The summary rejects the defenses raised by the private subdivider (Cleusa) against the Municipality's claim and maintains the demolition order while expressly assuring full restitution to buyers, indicating a LOSS for the appealing private party (confidence set to medium because the doctrinal summary omits formal apelante/provimento labels).",
+    "respondent_type": "MUNICIPALITY",
+    "water_relevance": "WATER_RESOURCE_OR_ENV"
+  }
+}

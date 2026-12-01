@@ -1,0 +1,178 @@
+{
+  "item_id": "NL_DAB8FD8C6D",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "6bf0ccef2c03bbe40bf8c5c79d76f442d397397b08f899c097bd19f1c9da5aaa",
+  "prompt_sha256": "4e580ff555ae095b1f37875d76baaf430255a845bf23a3a78d54fc138b97731c",
+  "started_at": "2026-12-01T17:06:19.226091+00:00",
+  "completed_at": "2026-12-01T17:07:12.996776+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "MIXED",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "high",
+    "effects_maintained_awb": true,
+    "evidence_quotes": [
+      {
+        "quote": "Bij besluit van 18 juli 2017 heeft het college aan de maatschap een omgevingsvergunning verleend voor de uitbreiding en wijziging van een varkensbedrijf aan de [locatie] te Aalten (hierna: het perceel).",
+        "section": "FULL DECISION BODY"
+      },
+      {
+        "quote": "De maatschap exploiteert op het perceel een varkenshouderij. Het college heeft een omgevingsvergunning voor de activiteiten bouwen en milieu verleend ten behoeve van een uitbreiding en wijziging van de varkenshouderij.",
+        "section": "FULL DECISION BODY"
+      },
+      {
+        "quote": "vernietigt de uitspraak van de rechtbank Gelderland van 23 juli 2019 in zaak nr. 17/4662, voor zover daarbij de rechtsgevolgen van het bij besluit van 21 december 2017 gewijzigde besluit van 18 juli 2017 niet in stand zijn gelaten;",
+        "section": "BESLISSING (OPERATIVE PART)"
+      }
+    ],
+    "governance_cat": "not_water_related",
+    "procedural_outcome": "PARTIAL",
+    "rationale": "This Dutch Council of State (ABRvS) environmental/planning appeal concerns an omgevingsvergunning (building and environmental permit) for expanding and modifying a pig farm (varkenshouderij), focusing on nitrogen deposition (PAS / Natura 2000 / Wet natuurbescherming), ammonia emissions, air scrubbers (luchtwassystemen) for odour reduction, and fan noise, with no water service or water resource issue (NOT_WATER_RELATED / not_water_related). Both the pig-farming partnership (de maatschap, COMPANY) and the municipal executive of Aalten (het college van B&W, MUNICIPALITY) appealed (appellant_type = MIXED) against the lower court victory of neighbouring residents ([partij] en anderen, PRIVATE_ANONYMISED). While the ABRvS rejected appellants' primary argument against annulment of the permit under the PAS ruling (leaving the annulment intact and ordering the municipality to pay the partnership's costs), it upheld their subsidiary argument, annulling the lower judgment insofar as it had not maintained the legal effects of the permit, attaching an air-outlet area condition, and maintaining the remaining legal effects (effects_maintained_awb = true, procedural_outcome = PARTIAL).",
+    "respondent_type": "PRIVATE_ANONYMISED",
+    "water_relevance": "NOT_WATER_RELATED"
+  }
+}

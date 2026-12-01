@@ -1,0 +1,178 @@
+{
+  "item_id": "BR_C5312878E1",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "4dd11162643dc4add4fa29aefe790164ddc7efdb6fcf26b35580189d0d766e55",
+  "prompt_sha256": "e2aa6429de374fac7fdaba5034aff8cb2d92ab36af40dd83b726aa48e4dd6a5a",
+  "started_at": "2026-12-01T17:23:12.908488+00:00",
+  "completed_at": "2026-12-01T17:23:47.272148+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "UNKNOWN",
+    "br_win_loss_user_vs_utility": "unclear",
+    "confidence": "medium",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "EMBARGOS DE DECLARAÇÃO. ART. 1.022 DO CPC. HIPÓTESES TAXATIVAS. ERRO, OMISSÃO, OBSCURIDADE E CONTRADIÇÃO. INEXISTÊNCIA.",
+        "section": "EMENTA / SUMMARY"
+      },
+      {
+        "quote": "1. Os embargos de declaração têm aplicação estrita e taxativa e não se prestam à rediscussão do mérito da causa (CPC, art. 1.022).",
+        "section": "EMENTA / SUMMARY"
+      },
+      {
+        "quote": "6. Recurso conhecido e não provido.",
+        "section": "EMENTA / SUMMARY"
+      }
+    ],
+    "governance_cat": "not_water_related",
+    "procedural_outcome": "LOSS",
+    "rationale": "The supplied text contains only a purely procedural summary (ementa) on a motion for clarification (embargos de declaração under Art. 1.022 CPC) and a dilatory-appeal fine (Art. 1.026, § 2º CPC), without identifying the parties or the underlying substantive dispute. Accordingly, water_relevance is UNCERTAIN (with governance_cat set to not_water_related in the absence of any water reference), both party types are UNKNOWN, br_win_loss_user_vs_utility is unclear because neither the appealing party nor the underlying merits holding is disclosed, and procedural_outcome is LOSS ('Recurso conhecido e não provido').",
+    "respondent_type": "UNKNOWN",
+    "water_relevance": "UNCERTAIN"
+  }
+}

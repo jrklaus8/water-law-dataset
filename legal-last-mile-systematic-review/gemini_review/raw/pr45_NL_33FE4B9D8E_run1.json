@@ -1,0 +1,178 @@
+{
+  "item_id": "NL_33FE4B9D8E",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "6af43e3a1333a92783b33c9843aa0a53eb63ca10519d964729a4164f345a2fc5",
+  "prompt_sha256": "f4e06e2a2159ad83bd0b776abe38c39b0c7586d02907d4b859412f9701caa27c",
+  "started_at": "2026-12-01T17:04:48.464912+00:00",
+  "completed_at": "2026-12-01T17:05:20.952757+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "COMPANY",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "Het projectbesluit voorziet in de uitvoering van drie maatregelen die voortkomen uit de Europese Kaderrichtlijn Water (KRW) langs de Benedenmaas: het deel van de Maas tussen Lith en Heusden.",
+        "section": "FULL DECISION BODY"
+      },
+      {
+        "quote": "De VOF is gevestigd aan de [locatie] in Hedel en exploiteert een melkveehouderij.",
+        "section": "FULL DECISION BODY"
+      },
+      {
+        "quote": "De Afdeling bestuursrechtspraak van de Raad van State: verklaart het beroep ongegrond.",
+        "section": "BESLISSING (OPERATIVE PART)"
+      }
+    ],
+    "governance_cat": "environmental_protection",
+    "procedural_outcome": "LOSS",
+    "rationale": "A commercial dairy farming partnership (de VOF, coded COMPANY) challenged a Ministerial Omgevingswet project decision (respondent: Minister van Infrastructuur en Waterstaat, coded STATE_BODY) establishing nature-friendly riverbanks and a flowing side channel (Geul Bokhoven) along the Benedenmaas to achieve EU Water Framework Directive (Kaderrichtlijn Water) ecological surface-water quality goals, raising groundwater, agricultural land-loss, alternatives, and compensation objections. This concerns ambient surface-water ecological protection and river restoration (WATER_RESOURCE_OR_ENV / environmental_protection), not household water or sewage service access (br_win_loss_user_vs_utility = not_applicable). The Raad van State declared the appeal unfounded (verklaart het beroep ongegrond -> LOSS).",
+    "respondent_type": "STATE_BODY",
+    "water_relevance": "WATER_RESOURCE_OR_ENV"
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "item_id": "NL_2320D47A28",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "b7a8d4fae6a7178ea92744cd78a4a679bc575591e50dd6527f7615e10630aa87",
+  "prompt_sha256": "f34b72cee1556ed9bc73401d4d39a63c95912e57eed34add5b1753e7bd3f4372",
+  "started_at": "2026-12-01T17:04:48.462161+00:00",
+  "completed_at": "2026-12-01T17:06:18.331352+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "PRIVATE_ANONYMISED",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "medium",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "Bij eerdere besluiten is een 380 kV hoogspanningsverbinding van Borssele naar Rilland mogelijk gemaakt.",
+        "section": "Inleiding (1)"
+      },
+      {
+        "quote": "Tegen de watervergunning en de ontheffing van het waterschap heeft [appellant sub 3] geen inhoudelijke beroepsgronden gericht.",
+        "section": "Overwegingen (7.5)"
+      },
+      {
+        "quote": "De Afdeling bestuursrechtspraak van de Raad van State: I. verklaart de beroepen niet-ontvankelijk voor zover die zijn gericht tegen de besluiten tot vaststelling van het Rijksinpassingsplan \"Zuid-West, 380 kV-west\" van 4 november 2016 en 17 oktober 2018; II. verklaart de beroepen voor het overige ongegrond.",
+        "section": "BESLISSING"
+      }
+    ],
+    "governance_cat": "not_water_related",
+    "procedural_outcome": "LOSS",
+    "rationale": "This Dutch Council of State (ABRvS) decision concerns coordinated implementation permits (uitvoeringsbesluiten) for the 380 kV high-voltage electricity transmission line 'Zuid-West, 380 kV-west' (Borssele-Rilland) operated by Tennet TSO B.V. Although Waterschap Scheldestromen is listed among the five co-respondents (alongside the Minister of LNV and three municipalities, hence respondent_type = MIXED) and appellant sub 3 formally included the water board's watervergunning and exemption in the appeal, paragraph 7.5 explicitly notes that zero substantive grounds were directed against the water permit ('geen inhoudelijke beroepsgronden gericht'). All substantive arguments concerned power-line routing, land/damage compensation by Tennet, terrestrial birds/nitrogen under the Wet natuurbescherming, and municipal permits for temporary construction roads. Water is therefore purely incidental (NOT_WATER_RELATED / not_water_related; medium confidence only because a formalistic coder could flag the pro forma inclusion of a watervergunning as WATER_RESOURCE_OR_ENV / regulatory_permit). Appellants are anonymised natural persons (PRIVATE_ANONYMISED). The appeals were declared inadmissible insofar as aimed at the already-final 2016/2018 rijksinpassingsplan and unfounded (ongegrond) on the merits as to all contested implementation decisions, yielding a final merits LOSS.",
+    "respondent_type": "MIXED",
+    "water_relevance": "NOT_WATER_RELATED"
+  }
+}

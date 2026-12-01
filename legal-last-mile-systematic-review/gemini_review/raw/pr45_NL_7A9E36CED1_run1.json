@@ -1,0 +1,178 @@
+{
+  "item_id": "NL_7A9E36CED1",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "26239deb1dded66e853302409c94f5e109bcfb761bf8d5c176157168fa99f7cc",
+  "prompt_sha256": "e461283e7267ac94f238b8737c62888feb8f1472374e8acae54a09cdecda8758",
+  "started_at": "2026-12-01T17:12:08.828902+00:00",
+  "completed_at": "2026-12-01T17:14:03.953832+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "MIXED",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "De voormalige gasput Nijensleek-01, ook wel aangeduid als NSL-01, in het Drentse dorp Nijensleek is omgebouwd tot waterinjectieput. Via deze put wordt productiewater in het lege gasveld gepompt.",
+        "section": "FULL DECISION BODY (para. 1)"
+      },
+      {
+        "quote": "In deze zaak gaat het met name om het element 'bodem'. De vraag is dus specifiek of het werkprogramma informatie bevat over maatregelen of activiteiten:",
+        "section": "FULL DECISION BODY (para. 8.1)"
+      },
+      {
+        "quote": "De Afdeling bestuursrechtspraak van de Raad van State: I. bevestigt de aangevallen uitspraak; II. verklaart het beroep van Vermilion Energy Netherlands B.V. tegen het besluit van de inspecteur-generaal der Mijnen van 3 december 2019, kenmerk 19285432, ongegrond;",
+        "section": "BESLISSING (OPERATIVE PART)"
+      }
+    ],
+    "governance_cat": "not_water_related",
+    "procedural_outcome": "LOSS",
+    "rationale": "Freedom of Information (Wet openbaarheid van bestuur) dispute under mining supervision concerning public disclosure of a well-tubing repair work programme submitted by gas producer Vermilion Energy Netherlands B.V. to the Inspector-General of Mines for a former gas well converted to inject gas-extraction produced brine into a depleted gas field. Although 'waterinjectieput' and 'productiewater' appear factually, the Council of State explicitly frames the environmental medium at issue solely as soil ('bodem') rather than groundwater, surface water, or water services, making water incidental to mining/FOIA regulation (NOT_WATER_RELATED). Both the Inspector-General of Mines (STATE_BODY) and Vermilion Energy Netherlands B.V. (COMPANY) appealed (appellant_type = MIXED; administrative respondent = STATE_BODY), and both higher appeals as well as Vermilion's appeal by operation of law against the replacement decision were dismissed on the merits ('bevestigt de aangevallen uitspraak' / 'ongegrond', procedural_outcome = LOSS).",
+    "respondent_type": "STATE_BODY",
+    "water_relevance": "NOT_WATER_RELATED"
+  }
+}

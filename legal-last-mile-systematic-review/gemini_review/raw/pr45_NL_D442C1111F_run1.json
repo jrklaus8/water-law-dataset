@@ -1,0 +1,178 @@
+{
+  "item_id": "NL_D442C1111F",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "8c8c65af348a4562dd9055c20fabc75b87b99a926d8bd111e415852cb181ba0a",
+  "prompt_sha256": "03f9d1e11798f087cbb77d48f480a1d319992ddf45bf9c88cc11340d94a34e04",
+  "started_at": "2026-12-01T17:10:49.100854+00:00",
+  "completed_at": "2026-12-01T17:11:20.631338+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "MIXED",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "Bij besluit van 13 oktober 2020 heeft het college het handhavingsverzoek van [appellant sub 1] tegen hondensportactiviteiten en bouwwerken op het perceel aan de Dalemsedijk ongenummerd in Duizel (hierna: het perceel) afgewezen.",
+        "section": "FULL DECISION BODY"
+      },
+      {
+        "quote": "Het perceel is in eigendom van de gemeente Eersel en wordt door PHV De Verdediger gebruikt voor hondensportactiviteiten. Op grond van het geldende bestemmingsplan \"Buitengebied 2017\" heeft het perceel de bestemming \"Bos\".",
+        "section": "FULL DECISION BODY"
+      },
+      {
+        "quote": "De Afdeling bestuursrechtspraak van de Raad van State: I. bevestigt de aangevallen uitspraak; II. verklaart de beroepen tegen het besluit van het college van burgemeester en wethouders van Eersel van 21 december 2023 gegrond;",
+        "section": "BESLISSING (OPERATIVE PART)"
+      }
+    ],
+    "governance_cat": "not_water_related",
+    "procedural_outcome": "PARTIAL",
+    "rationale": "Purely land-use/zoning enforcement dispute (bestemmingsplan 'Buitengebied 2017', bestemming 'Bos') concerning police-dog training activities (hondensportactiviteiten, barking noise) and unpermitted structures (bouwwerken) in the municipality of Eersel, with no water or sewage issue. Appellants are mixed: anonymised neighbouring residents/business operator ([appellant sub 1]) and an association (Politiehondenvereniging De Verdediger), challenging the Municipal Executive of Eersel (MUNICIPALITY). On disposition, the Council of State dismissed the higher appeals against the District Court's judgment (bevestigt de aangevallen uitspraak), upheld the art. 6:19/6:24 Awb appeals against the replacement enforcement decision of 21 December 2023, annulled that decision, maintained its legal effects only in part (leaving the building-removal order intact while modifying the scope and training days of the use restriction under point 2), and substituted its own order, yielding a PARTIAL outcome with effects_maintained_awb = false (since legal effects were not maintained in full).",
+    "respondent_type": "MUNICIPALITY",
+    "water_relevance": "NOT_WATER_RELATED"
+  }
+}

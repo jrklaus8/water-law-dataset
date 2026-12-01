@@ -1,0 +1,178 @@
+{
+  "item_id": "BR_81E36218B1",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "a0611d4aae4428b9e1537043f7c96303fa370bc3325340176ed79a2efc696e21",
+  "prompt_sha256": "364d543fc9d9353473b15f8725e2aa40e3846f5b9a2620aac0bcb8a092055a02",
+  "started_at": "2026-12-01T17:23:12.889555+00:00",
+  "completed_at": "2026-12-01T17:25:27.086618+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "PRIVATE_ANONYMISED",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "medium",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "AGRAVANTE: PRISCILA DAYANY DE OLIVEIRA LIMA AGRAVADO: CONDOMINIO RESIDENCIAL GUARA PARK",
+        "section": "EMENTA / SUMMARY"
+      },
+      {
+        "quote": "O caso envolve litígio sobre posse e realização de atos particulares (demolição de muro edificado) no Lote nº 29 da Chácara nº 30, Colônia Agrícola Águas Claras, Guará/DF",
+        "section": "EMENTA / SUMMARY"
+      },
+      {
+        "quote": "Sustenta a impossibilidade de promoção de qualquer medida para restringir o uso e gozo de",
+        "section": "EMENTA / SUMMARY"
+      }
+    ],
+    "governance_cat": "not_water_related",
+    "procedural_outcome": "UNCLEAR",
+    "rationale": "This Brazilian interlocutory appeal (Agravo de Instrumento) in a Civil Chamber concerns a private real-estate possession and condominium-membership dispute (demolition of a wall, alleged bad-faith resale after a lot swap, and recognition as a condominium member) between an individual buyer (Priscila Dayany de Oliveira Lima) and a residential condominium (Condomínio Residencial Guará Park, coded as PRIVATE_ANONYMISED since NGO_ASSOCIATION is not in the respondent_type enum). Although the locality is named Águas Claras and the historical lot swap is attributed to a 2002 IBAMA embargo of a permanent preservation area near a spring (nascente) with the appellant contesting the condominium's lack of environmental police power, there is no water/sewage utility service issue and water governance is merely incidental background to a private civil possessory dispute. Furthermore, the supplied decision text is truncated mid-sentence during the summary of the appellant's arguments before any judicial reasoning or disposition appears, requiring procedural_outcome = UNCLEAR.",
+    "respondent_type": "PRIVATE_ANONYMISED",
+    "water_relevance": "NOT_WATER_RELATED"
+  }
+}

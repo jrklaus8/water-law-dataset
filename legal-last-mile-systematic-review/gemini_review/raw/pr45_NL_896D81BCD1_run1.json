@@ -1,0 +1,178 @@
+{
+  "item_id": "NL_896D81BCD1",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "77ce04727d892a20e8abd2e9d58c23aa4bf6a06e971027d56d1bc842f8371e9b",
+  "prompt_sha256": "ab2d3df557d65bd299faa29cf5b25ad7b10908d2a06bec4b18ba22dd082a3293",
+  "started_at": "2026-12-01T17:10:49.088260+00:00",
+  "completed_at": "2026-12-01T17:11:51.904105+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "PRIVATE_ANONYMISED",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "In het besluit van 6 juli 2018 (primair besluit) heeft verweerder vergunninghoudster een omgevingsvergunning verleend voor het bouwen van een kas, een waterbassin en het veranderen van drie in- en uitritten",
+        "section": "Procesverloop"
+      },
+      {
+        "quote": "Voor zover hier relevant is de strijdigheid met het bestemmingsplan alleen gelegen in de afstand van het waterbassin tot de perceelsgrens van eiser.",
+        "section": "Overwegingen"
+      },
+      {
+        "quote": "De rechtbank: - verklaart het beroep ongegrond; - veroordeelt verweerder tot vergoeding van immateriële schade tot een bedrag van € 2.211,54;",
+        "section": "BESLISSING (OPERATIVE PART)"
+      }
+    ],
+    "governance_cat": "not_water_related",
+    "procedural_outcome": "LOSS",
+    "rationale": "This is a general municipal zoning and building-permit (omgevingsvergunning Wabo) neighbour dispute in an ornamental-horticulture zone (bestemmingsplan Sierteeltgebied Hazerswoude-Dorp) concerning the construction of a greenhouse (kas), an ancillary water storage basin (waterbassin) positioned 2.3 m rather than 3.0 m from the side parcel boundary, and three driveways. Water resource or water-service governance is absent/purely incidental to the spatial setback and building-code dispute (NOT_WATER_RELATED / not_water_related). The challenger (eiser) is an anonymised private individual owning the adjacent parcel and residing in Germany (PRIVATE_ANONYMISED), and the primary respondent is the municipal executive of Alphen aan den Rijn (MUNICIPALITY). On the merits, the District Court declared the appeal unfounded (verklaart het beroep ongegrond -> LOSS), awarding compensation solely for exceeding the reasonable time of proceedings (overschrijding van de redelijke termijn under Art. 6 ECHR).",
+    "respondent_type": "MUNICIPALITY",
+    "water_relevance": "NOT_WATER_RELATED"
+  }
+}

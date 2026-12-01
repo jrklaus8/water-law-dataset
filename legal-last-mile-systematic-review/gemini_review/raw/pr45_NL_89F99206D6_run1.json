@@ -1,0 +1,178 @@
+{
+  "item_id": "NL_89F99206D6",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "57861bba4afaf010cf28c07921f59cfa82eba2f2a7ae4a5a905af5cda4d1d6ab",
+  "prompt_sha256": "439db309720648444922f537a9057d9a524ba48153ce53468453a1d1458bc511",
+  "started_at": "2026-12-01T17:02:50.338964+00:00",
+  "completed_at": "2026-12-01T17:03:28.575498+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "NGO_ASSOCIATION",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "Bij besluit van 3 juni 2019 heeft het college een melding van ontgrondingsactiviteiten op grond van de Verordening Ontgrondingen provincie Noord-Brabant 2008 (hierna: Verordening Ontgrondingen) van het Waterschap Aa en Maas geaccepteerd.",
+        "section": "Procesverloop"
+      },
+      {
+        "quote": "De door het waterschap gedane melding heeft betrekking op ontgrondingsactiviteiten ter uitvoering van het projectplan \"Molenhoek, Middelrode en Seldensate, Dynamisch Beekdal, fase 3 en 4\" (hierna: het projectplan).",
+        "section": "Overwegingen"
+      },
+      {
+        "quote": "Het hoger beroep is ongegrond. De aangevallen uitspraak dient te worden bevestigd.",
+        "section": "Conclusie"
+      }
+    ],
+    "governance_cat": "environmental_protection",
+    "procedural_outcome": "LOSS",
+    "rationale": "Environmental/nature association Vereniging Het Groene Hart Brabant appealed against the provincial executive (college van gedeputeerde staten van Noord-Brabant) regarding its acceptance of an excavation notification (melding van ontgrondingsactiviteiten) submitted by Waterschap Aa en Maas for stream restoration (beekherstel) and water storage (waterberging) along the stream Aa under a Waterwet project plan, arguing that the permit exemption failed to protect the stream valley's abiotic and ecological values. This concerns water resource/environmental management rather than household water or sanitation service access. The Council of State (Afdeling bestuursrechtspraak) held the higher appeal unfounded and affirmed the District Court's dismissal.",
+    "respondent_type": "PROVINCE",
+    "water_relevance": "WATER_RESOURCE_OR_ENV"
+  }
+}

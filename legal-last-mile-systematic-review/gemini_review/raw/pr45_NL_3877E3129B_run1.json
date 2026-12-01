@@ -1,0 +1,178 @@
+{
+  "item_id": "NL_3877E3129B",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "28664643503af2c755f71a07caa44164bc147eb316ffaf5d3bd3bd0dddcf1989",
+  "prompt_sha256": "51684f4ecaa154d739d3468000d871146088e89b7c0020b5a6c10d5a5ccf5fe8",
+  "started_at": "2026-12-01T17:14:54.665727+00:00",
+  "completed_at": "2026-12-01T17:15:48.564818+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "PRIVATE_ANONYMISED",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "Bij besluit van 29 juni 2020 hebben provinciale staten de Luchthavenregeling [helihaven] Heythuysen (hierna: de luchthavenregeling) vastgesteld.",
+        "section": "FULL DECISION BODY"
+      },
+      {
+        "quote": "De luchthavenregeling is van toepassing op de helikopterluchthaven aan de [locatie] te Heythuysen, die wordt geëxploiteerd door [partij] (hierna: de helihaven).",
+        "section": "FULL DECISION BODY"
+      },
+      {
+        "quote": "bepaalt dat de rechtsgevolgen van dat besluit in stand blijven, voor zover deze niet artikel 6 van de luchthavenregeling betreffen;",
+        "section": "BESLISSING (OPERATIVE PART)"
+      }
+    ],
+    "governance_cat": "not_water_related",
+    "procedural_outcome": "PARTIAL",
+    "rationale": "This Dutch Council of State (ABRvS) decision concerns a provincial aviation/heliport regulation (Luchthavenregeling under the Wet luchtvaart) for a heliport in Heythuysen (noise and external safety contours, flight sectors, hovering, and landing zone). Water is completely absent (the word 'Waterstaat' appears solely in the historical title 'minister van Verkeer en Waterstaat' regarding a 2009 aviation permit), so water_relevance is NOT_WATER_RELATED and governance_cat is not_water_related. Two anonymised neighbouring residents ([appellant A] and [appellant B], PRIVATE_ANONYMISED) challenged the Provincial Council of Limburg (provinciale staten van Limburg, PROVINCE). Although the Afdeling declared the appeal well-founded (gegrond) and annulled the decision (due to lack of competence of provinciale staten vis-a-vis gedeputeerde staten and due to Art. 6 allowing landings within a 50m radius), it maintained the legal effects of the decision in part—for everything except Article 6—leaving the heliport regulation in force without Article 6. Because legal effects were maintained only partially rather than in full, procedural_outcome is PARTIAL and effects_maintained_awb is false.",
+    "respondent_type": "PROVINCE",
+    "water_relevance": "NOT_WATER_RELATED"
+  }
+}

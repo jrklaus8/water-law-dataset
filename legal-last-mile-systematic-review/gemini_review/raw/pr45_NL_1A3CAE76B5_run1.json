@@ -1,0 +1,178 @@
+{
+  "item_id": "NL_1A3CAE76B5",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "5f147250aece135e56fbe4b1c714510fd9c5a4db21ee2f40626c797b13bc1e37",
+  "prompt_sha256": "45381e5f1f2ced81ecf5730a89f90894795c6f85a2cd109376559b250e4fc134",
+  "started_at": "2026-12-01T17:08:29.900821+00:00",
+  "completed_at": "2026-12-01T17:09:09.317528+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "PRIVATE_ANONYMISED",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "Het project Zimmerman, tussen de dorpen Waarde en Rilland, bestaat uit de aanleg van drie strekdammen in de nabijheid van de Geul Zimmerman.",
+        "section": "FULL DECISION BODY"
+      },
+      {
+        "quote": "III. verklaart de rechtbank onbevoegd om kennis te nemen van het beroep;",
+        "section": "BESLISSING (OPERATIVE PART)"
+      },
+      {
+        "quote": "Tegen de brief staat daarom geen beroep open bij de bestuursrechter. De rechtbank heeft dat niet onderkend en heeft zich ten onrechte bevoegd geacht kennis te nemen van het beroep.",
+        "section": "FULL DECISION BODY"
+      }
+    ],
+    "governance_cat": "environmental_protection",
+    "procedural_outcome": "INADMISSIBLE",
+    "rationale": "The dispute concerns a notification by the Minister of Infrastructure and Water Management under Art. 2.6 (and Art. 2.10 for state-managed surface water bodies under the Waterwet) of the Wet natuurbescherming regarding the construction of groynes (strekdammen) on the private appellant's outer-dike land to achieve estuarine habitat conservation goals in the Westerschelde Natura 2000 area (WATER_RESOURCE_OR_ENV / environmental_protection). Ex officio, the Administrative Jurisdiction Division of the Council of State holds that the notification is neither an Awb decision nor an exceptionally appealable bestuurlijk rechtsoordeel, annuls the District Court's ruling, and declares the District Court lacking jurisdiction (onbevoegd -> INADMISSIBLE).",
+    "respondent_type": "STATE_BODY",
+    "water_relevance": "WATER_RESOURCE_OR_ENV"
+  }
+}

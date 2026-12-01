@@ -1,0 +1,178 @@
+{
+  "item_id": "NL_356797AE1E",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "bfe40f441ee7b025cf14b1b52b9a7797445a6f8bb7276a94b89b0f3769c2f071",
+  "prompt_sha256": "7ec854cf025018b7985000c494c0baaa380bfc699368e5b46cf7181ba1ebbe4b",
+  "started_at": "2026-12-01T17:14:54.662980+00:00",
+  "completed_at": "2026-12-01T17:15:45.314305+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "MIXED",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "Bij onderscheiden besluiten van 16 januari 2015 heeft de Kamer goedkeuring verleend aan de door Staatsbosbeheer aan [appellante sub 2] e.a. verleende schriftelijke toestemming voor de zegenvisserij op schubvis in bepaalde wateren van de Biesbosch.",
+        "section": "FULL DECISION BODY"
+      },
+      {
+        "quote": "Het hoger beroep van de vereniging is ongegrond. Het incidenteel hoger beroep van [appellante sub 2] e.a. is ongegrond. De aangevallen uitspraak dient te worden bevestigd.",
+        "section": "FULL DECISION BODY"
+      },
+      {
+        "quote": "De Afdeling bestuursrechtspraak van de Raad van State: bevestigt de aangevallen uitspraak.",
+        "section": "BESLISSING (OPERATIVE PART)"
+      }
+    ],
+    "governance_cat": "fisheries_water",
+    "procedural_outcome": "LOSS",
+    "rationale": "Inland fisheries dispute under Articles 21 and 22 of the Visserijwet 1963 concerning approvals granted by the Kamer voor de Binnenvisserij (a central state administrative body, STATE_BODY) for written permissions issued by Staatsbosbeheer allowing commercial seine fishing (zegenvisserij op schubvis) in waters of the Biesbosch, and whether fish stocks/doelmatige bevissing would be unacceptably harmed (WATER_RESOURCE_OR_ENV / fisheries_water). At this appellate instance, the main appeal was brought by Vereniging Sportvisserij Zuidwest-Nederland (NGO_ASSOCIATION) and an incidental cross-appeal was brought by commercial fishery operators [appellante sub 2], gevestigd te Hardinxveld-Giessendam, e.a. (COMPANY/commercial operators), yielding MIXED appellants in the caption. Both appeals were declared ongegrond and the Raad van State affirmed the lower court judgment (bevestigt de aangevallen uitspraak -> LOSS). Not a user-vs-utility water service dispute (not_applicable).",
+    "respondent_type": "STATE_BODY",
+    "water_relevance": "WATER_RESOURCE_OR_ENV"
+  }
+}

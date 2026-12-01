@@ -1,0 +1,178 @@
+{
+  "item_id": "NL_B6BD78CDCD",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "6dc47783861de1175bd6a9147a2bdcc6be0bb1bac6566697b37060a2543d030b",
+  "prompt_sha256": "1cc85f57098647ab5d6c5e9a69a5cef0d71fad52abfebf2daf7ec40792cb7215",
+  "started_at": "2026-12-01T17:09:55.337338+00:00",
+  "completed_at": "2026-12-01T17:10:44.064008+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "PRIVATE_ANONYMISED",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "medium",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "[appellant] pacht sinds 1981 oppervlaktewater in het Nieuwe Diep in Amsterdam. Hij exploiteert daar een jachthaven aan het [locatie], waar hij tot medio 2010 onder meer twintig ligplaatsen voor woonboten verhuurde.",
+        "section": "FULL DECISION BODY"
+      },
+      {
+        "quote": "Bij besluit van 7 maart 2012 heeft het college een aanvraag van [appellant] om een tegemoetkoming in planschade afgewezen.",
+        "section": "FULL DECISION BODY"
+      },
+      {
+        "quote": "De Afdeling bestuursrechtspraak van de Raad van State: bevestigt de aangevallen uitspraak.",
+        "section": "BESLISSING (OPERATIVE PART)"
+      }
+    ],
+    "governance_cat": "spatial_planning_water",
+    "procedural_outcome": "LOSS",
+    "rationale": "An individual ([appellant], wonend te Amsterdam -> PRIVATE_ANONYMISED) who leases surface water (oppervlaktewater) in het Nieuwe Diep and operates a marina challenged the refusal by the municipal executive of Amsterdam (MUNICIPALITY) to grant planning blight compensation (planschade) after a new zoning plan changed the rules under the 'Water' zoning designation to prohibit houseboat berths, turning on mooring permit rules under the municipal inland waterways ordinance (Verordening op het binnenwater 2010). This concerns spatial planning and regulation of surface water/inland waterway berths rather than household drinking water or sewage services (WATER_RESOURCE_OR_ENV / spatial_planning_water; medium confidence as the claim is financial planschade over houseboat berths). The Raad van State declared the higher appeal unfounded and affirmed the District Court's dismissal (LOSS, effects_maintained_awb = false). Not a user-vs-utility water service dispute (br_win_loss_user_vs_utility = not_applicable).",
+    "respondent_type": "MUNICIPALITY",
+    "water_relevance": "WATER_RESOURCE_OR_ENV"
+  }
+}

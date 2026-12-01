@@ -1,0 +1,178 @@
+{
+  "item_id": "NL_0522DB14A9",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "5a1981b0f928743f0acb2fc9198bfb2b4874c92e598de89048d806eb8a4ccf72",
+  "prompt_sha256": "8041d5f5430f92843a2bdb3d9a2ff95168165276e061a9636dcf638609e034cf",
+  "started_at": "2026-12-01T16:59:42.713793+00:00",
+  "completed_at": "2026-12-01T17:00:26.236040+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "PRIVATE_ANONYMISED",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "De rechtbank: verklaart het beroep gegrond; vernietigt het besluit van 23 maart 2023;",
+        "section": "BESLISSING (OPERATIVE PART)"
+      },
+      {
+        "quote": "Het beroep is gegrond omdat de omgevingsvergunning op het punt van de milieueffectrapport-beoordeling en de lozingsnormen voor het afvalwater onvoldoende is gemotiveerd.",
+        "section": "Samenvatting"
+      },
+      {
+        "quote": "Zoals de rechtbank hiervoor heeft overwogen kent de omgevingsvergunning meerdere gebreken met betrekking tot de MER-beoordeling en de lozingsnormen voor het afvalwater.",
+        "section": "Conclusie en gevolgen"
+      }
+    ],
+    "governance_cat": "regulatory_permit",
+    "procedural_outcome": "WIN",
+    "rationale": "This Dutch administrative-law judgment concerns an appeal against an environmental permit (omgevingsvergunning) granted by the Provincial Executive of Gelderland (respondent_type = PROVINCE) for expanding an industrial manure processing plant, including infiltration of ~100,000 m³/year of treated process wastewater into the soil and permit discharge standards (lozingsnormen voor het afvalwater, BBT, EIA screening/MER-beoordeling). Because it regulates industrial wastewater discharge/infiltration and ambient water/environmental impacts rather than household/municipal water or sewage service access, water_relevance = WATER_RESOURCE_OR_ENV and governance_cat = regulatory_permit (with br_win_loss_user_vs_utility = not_applicable). The challenger (eiseres) is completely anonymised in the text without any legal-form designation (Stichting, Vereniging, B.V.), so appellant_type = PRIVATE_ANONYMISED per the coding rules. The District Court declared the appeal well-founded (gegrond), annulled the permit decision in full without maintaining legal effects, and ordered the province to issue a new decision and pay fees/costs (procedural_outcome = WIN, effects_maintained_awb = false).",
+    "respondent_type": "PROVINCE",
+    "water_relevance": "WATER_RESOURCE_OR_ENV"
+  }
+}

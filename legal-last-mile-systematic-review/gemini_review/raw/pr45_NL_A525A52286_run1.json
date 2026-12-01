@@ -1,0 +1,178 @@
+{
+  "item_id": "NL_A525A52286",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "33424646ee817481c19288b38da2aecf58936376c41e3fd82b555340fbfbd893",
+  "prompt_sha256": "2d9e83dd078d3c6e262893afb23798114cbd497beb030c109a82d6b83fa26ea9",
+  "started_at": "2026-12-01T16:59:42.724253+00:00",
+  "completed_at": "2026-12-01T17:00:19.612317+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "COMPANY",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "Deze uitspraak gaat over het beroep van eiseres tegen de door het college opgelegde last onder dwangsom wegens het herhaaldelijk lozen van afvalwater dat niet voldoet aan de in een omgevingsvergunning voorgeschreven concentratie-eis voor sulfaat.",
+        "section": "OPENING / CAPTION"
+      },
+      {
+        "quote": "De rechtbank: - verklaart het beroep gegrond; - vernietigt het besluit van 10 augustus 2023;",
+        "section": "BESLISSING (OPERATIVE PART)"
+      },
+      {
+        "quote": "In het licht van het voorgaande is de rechtbank van oordeel dat het college niet aannemelijk heeft gemaakt dat sprake is van een overtreding waartegen het college handhavend mocht opgetreden.",
+        "section": "FULL DECISION BODY"
+      }
+    ],
+    "governance_cat": "regulatory_permit",
+    "procedural_outcome": "WIN",
+    "rationale": "Environmental/regulatory permit enforcement dispute in which a waste-processing enterprise operating an IPPC Type C facility (paying the € 365 legal-entity court fee) challenged a penalty order (last onder dwangsom) imposed by the Provincial Executive of South Holland (gedeputeerde staten van Zuid-Holland) for allegedly exceeding the 300 mg/l sulfate concentration limit in discharged industrial wastewater under revision permit condition 12.3. Because the case concerns regulatory/environmental permitting and effluent discharge standards rather than household/community water or sewage service access, water_relevance is WATER_RESOURCE_OR_ENV and governance_cat is regulatory_permit (with br_win_loss_user_vs_utility = not_applicable). The District Court upheld the appeal (beroep gegrond), annulled the contested decision on objection without maintaining legal effects, and ordered the Province to issue a new decision on objection and reimburse costs (procedural_outcome = WIN).",
+    "respondent_type": "PROVINCE",
+    "water_relevance": "WATER_RESOURCE_OR_ENV"
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "item_id": "NL_454E748189",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "8776101b730b13f6147cc22469e36de77dfb7a0614acd90aec4d3f4ae46d0cfc",
+  "prompt_sha256": "78315bf0583ddaa00e61e609e9fba2af922a649cea636bcf2af20bdf8f251e04",
+  "started_at": "2026-12-01T17:04:48.490206+00:00",
+  "completed_at": "2026-12-01T17:05:48.345017+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "MIXED",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "In deze uitspraak beoordeelt de voorzieningenrechter het verzoek om voorlopige voorziening over het besluit van gedeputeerde staten van 8 juli 2025 om geen nieuwe effectenafstand voor drainage voor de Engbertsdijksvenen vast te stellen in het Natura 2000 -beheerplan Engbertsdijksvenen.",
+        "section": "Inleiding"
+      },
+      {
+        "quote": "De reden daarvoor is dat voor het bepalen van een nieuwe effectenafstand voor drainage de meest actuele wetenschappelijke kennis moet worden gehanteerd en informatie over perceelontwatering en agrarische grondwateronttrekking ontbreekt.",
+        "section": "Inleiding (1.2)"
+      },
+      {
+        "quote": "De voorzieningenrechter wijst het verzoek om voorlopige voorziening af.",
+        "section": "Beslissing"
+      }
+    ],
+    "governance_cat": "environmental_protection",
+    "procedural_outcome": "LOSS",
+    "rationale": "The case concerns a request for provisional relief (voorlopige voorziening) challenging a decision by the Provincial Executive of Overijssel (PROVINCE) refusing to set a new hydrological effect distance for agricultural drainage and groundwater abstraction in the Natura 2000 management plan for Engbertsdijksvenen. Because it concerns hydrological/groundwater protection of a Natura 2000 wetland rather than household water or sewage services, water_relevance is WATER_RESOURCE_OR_ENV and governance_cat is environmental_protection. Joint petitioners comprise private estate owners ([verzoeker 1] van [erflater]) and a commercial agricultural partnership ([verzoeker 2] v.o.f.), coded as MIXED. The provisional-relief judge declined to decide the main appeal (no kortsluiten) and rejected the request for provisional relief in full for lack of urgent interest and absence of evident unlawfulness (LOSS).",
+    "respondent_type": "PROVINCE",
+    "water_relevance": "WATER_RESOURCE_OR_ENV"
+  }
+}

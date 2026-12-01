@@ -1,0 +1,178 @@
+{
+  "item_id": "NL_74CEC2D944",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "3cbe78e90b9b0d548af771efbad130226d5b8a322cb4068937a1719f5bdf00f6",
+  "prompt_sha256": "547f36397354ab13bf969ad285bfc7647fd6d421461ec9dc90bad95fbffe8a5e",
+  "started_at": "2026-12-01T17:16:13.042225+00:00",
+  "completed_at": "2026-12-01T17:18:02.562316+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "PROVINCE",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "Uitspraak op het hoger beroep van: het college van gedeputeerde staten van Noord-Brabant, appellant",
+        "section": "OPENING / CAPTION"
+      },
+      {
+        "quote": "Bij besluit van 23 december 2015 heeft het bestuur van het Faunafonds (hierna: het Faunafonds) aan [wederpartij] een tegemoetkoming van € 1.337,00 toegekend voor schade die mezen en vlaamse gaaien hebben toegebracht aan peren.",
+        "section": "FULL DECISION BODY"
+      },
+      {
+        "quote": "De Afdeling bestuursrechtspraak van de Raad van State: I. verklaart het hoger beroep gegrond; II. vernietigt de uitspraak van de rechtbank Oost-Brabant van 12 oktober 2017 in zaak nr. 16/2269; III. verklaart het bij de rechtbank ingestelde beroep ongegrond.",
+        "section": "BESLISSING (OPERATIVE PART)"
+      }
+    ],
+    "governance_cat": "not_water_related",
+    "procedural_outcome": "WIN",
+    "rationale": "This Dutch Council of State (ABRvS) decision concerns wildlife-damage compensation (tegemoetkoming faunaschade) under Art. 84 of the Flora- en faunawet (and transitional provisions of the Wet natuurbescherming) for bird damage caused by tits and jays/hawfinches to cultivated pears. There is no water service, water resource, or water governance issue, so water_relevance is NOT_WATER_RELATED and governance_cat is not_water_related. The appellant in hoger beroep is the provincial executive of Noord-Brabant (het college van gedeputeerde staten van Noord-Brabant, statutory successor to the Faunafonds), coded as PROVINCE, and the respondent is an anonymised pear grower ([wederpartij], with no corporate legal form stated), coded as PRIVATE_ANONYMISED. On appeal, the Provincial Executive prevailed completely: its hoger beroep was declared gegrond, the District Court judgment that had favoured [wederpartij] was annulled, and [wederpartij]'s underlying beroep was declared ongegrond, making procedural_outcome WIN for the appellant Province (and a merits loss for the respondent challenger).",
+    "respondent_type": "PRIVATE_ANONYMISED",
+    "water_relevance": "NOT_WATER_RELATED"
+  }
+}

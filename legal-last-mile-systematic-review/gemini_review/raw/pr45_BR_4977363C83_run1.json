@@ -1,0 +1,174 @@
+{
+  "item_id": "BR_4977363C83",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "776e56cbb421a447acaf8b5ee2895ce6025e2fac67b7a11859fe09343c717213",
+  "prompt_sha256": "c32b5506fdf1c5d6207317e3800e0ca03580b56d6dde7a59f789ccaa48e59bd3",
+  "started_at": "2026-12-01T17:19:21.492446+00:00",
+  "completed_at": "2026-12-01T17:19:59.876772+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "WATER_UTILITY",
+    "br_win_loss_user_vs_utility": "unclear",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "Classe/Assunto: Apelação Cível / Fornecimento de Água",
+        "section": "EMENTA / SUMMARY"
+      },
+      {
+        "quote": "Ementa: Prestação de Serviços - Fornecimento de água – Ação declaratória de inexistência de débito e obrigação de fazer c.c. repetição de indébito – Sentença de procedência – Apelo da ré –",
+        "section": "EMENTA / SUMMARY"
+      }
+    ],
+    "governance_cat": "tariff_dispute",
+    "procedural_outcome": "UNCLEAR",
+    "rationale": "This TJSP civil appeal expressly concerns water supply service billing (\"Fornecimento de água – Ação declaratória de inexistência de débito e obrigação de fazer c.c. repetição de indébito\"), making it WATER_SERVICE_ACCESS and tariff_dispute. The plaintiff prevailed at first instance (\"Sentença de procedência\") and the defendant water utility appealed (\"Apelo da ré\"), while the plaintiff/respondent type (individual user vs. condominium/company) is not specified in the snippet (UNKNOWN). Because the ementa text is truncated immediately after \"Apelo da ré – \", the appellate disposition is absent, requiring UNCLEAR for procedural_outcome and unclear for br_win_loss_user_vs_utility.",
+    "respondent_type": "UNKNOWN",
+    "water_relevance": "WATER_SERVICE_ACCESS"
+  }
+}
