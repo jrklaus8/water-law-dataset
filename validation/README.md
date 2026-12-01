@@ -5,8 +5,8 @@ infrastructure for the Global Water Law Judicial Decisions Dataset.
 
 ## The Problem
 
-The jurimetric engine classified 83,596 decisions but left 57,695 (69%) in a
-residual bucket labelled `other_water`. A peer reviewer at JELS, Law and Society
+The jurimetric engine classified 83,596 decisions across 21 substantive categories
+and left 57,695 (69.0%) in a residual bucket labelled `other_water` (plus 15,589 in the narrow v0.2.x immigration filter). A peer reviewer at JELS, Law and Society
 Review, or Jurimetrics will ask: what is inside that residual? Could it be
 hiding the very connection-refusal or informal-settlement cases the Administrative
 Ghost thesis claims are absent?
@@ -15,8 +15,8 @@ Ghost thesis claims are absent?
 
 Mostly no — but the picture is more nuanced than v0.2.x documentation implied.
 The `other_water` residual was dominated by false positives from the broad keyword scrape.
-The v0.3.0 filter reclassifies 67,703 decisions to `not_water_related`, reducing the genuine
-residual from 89.2% → 8.3%. However:
+The v0.3.0 filter holds 67,703 decisions in `not_water_related` (15,589 from v0.2.x plus 52,114 newly moved), reducing the genuine
+residual from 69.0% → 8.3% (57,695 → 6,904). However:
 
 1. **Reconciliation gap:** The full reconciliation (§2 of the audit) accounts for the ~17,120
    NL decisions that appear in `not_water_related` beyond the vocabulary-audit count — they
@@ -105,6 +105,8 @@ in Dutch decisions. The revised filter applies a **water core vocabulary check**
 to every decision: any case with no substantive water vocabulary in its title or
 summary is classified as `not_water_related` rather than `other_water`.
 
-This reclassifies 56,488 decisions and reduces the genuine residual from 57,695
-to approximately 1,207. Three rescue patterns were also added for Brazil tariff,
-connection, and pipe-damage cases that the main regex had missed.
+This moves 52,114 decisions to `not_water_related` (50,547 from the old residual and 1,567 from old
+substantive categories), on top of the 15,589 the narrow v0.2.x filter had already set aside, so v0.3.0
+holds 67,703 in that category. The genuine residual falls from 57,695 to 6,904 (8.3%). Three rescue
+patterns were also added for Brazil tariff, connection, and pipe-damage cases that the main regex had
+missed (244 decisions rescued from the old residual). See §2 of `RESIDUAL_AUDIT.md`.
