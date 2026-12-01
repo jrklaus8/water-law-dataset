@@ -1,10 +1,10 @@
 # Auditing and Reproducing the Systematic Review
 
-> The aim of this project is to be as open as possible about what was done, how far it can be checked, and where it is weak, so that other researchers can find the weak points and do better research. This page is the map. Files named here are in the review folder `legal-last-mile-systematic-review/`, on the branch [`claude/legal-last-mile-review-spec-8ri0zs`](https://github.com/jrklaus8/water-law-dataset/tree/claude/legal-last-mile-review-spec-8ri0zs/legal-last-mile-systematic-review) until it is merged into `main`.
+> The aim of this project is to be as open as possible about what was done, how far it can be checked, and where it is weak, so that other researchers can find the weak points and do better research. This page is the map. Files named here are in the review folder [`legal-last-mile-systematic-review/`](https://github.com/jrklaus8/water-law-dataset/tree/main/legal-last-mile-systematic-review) on `main`.
 
 ## Start here
 
-[`START_HERE.md`](https://github.com/jrklaus8/water-law-dataset/blob/claude/legal-last-mile-review-spec-8ri0zs/legal-last-mile-systematic-review/START_HERE.md) is the whole project on one page (what it is, what was done and by whom, what to trust, three reading paths). [`GLOSSARY.md`](https://github.com/jrklaus8/water-law-dataset/blob/claude/legal-last-mile-review-spec-8ri0zs/legal-last-mile-systematic-review/GLOSSARY.md) explains every label (`A28`, `CK`, "AI-checked"). Every numbered folder has its own `README.md`.
+[`START_HERE.md`](https://github.com/jrklaus8/water-law-dataset/blob/main/legal-last-mile-systematic-review/START_HERE.md) is the whole project on one page (what it is, what was done and by whom, what to trust, three reading paths). [`GLOSSARY.md`](https://github.com/jrklaus8/water-law-dataset/blob/main/legal-last-mile-systematic-review/GLOSSARY.md) explains every label (`A28`, `CK`, "AI-checked"). Every numbered folder has its own `README.md`.
 
 ## The transparency files
 
@@ -12,12 +12,12 @@ Each has a CSV for filtering and joining. The first four are generated from the 
 
 | Question | File |
 |---|---|
-| What are the weak points, and how do I test or break each? | [`00_admin/WEAKNESSES.md`](https://github.com/jrklaus8/water-law-dataset/blob/claude/legal-last-mile-review-spec-8ri0zs/legal-last-mile-systematic-review/00_admin/WEAKNESSES.md) (data: `WEAKNESS_REGISTER.csv`) |
-| For one study, what has a human actually checked? | [`00_admin/STUDY_AUDIT_TRAIL.csv`](https://github.com/jrklaus8/water-law-dataset/blob/claude/legal-last-mile-review-spec-8ri0zs/legal-last-mile-systematic-review/00_admin/STUDY_AUDIT_TRAIL.md), one row per included study |
-| Which AI did what at each stage, and what is not archived? | [`00_admin/AI_USE_LEDGER.md`](https://github.com/jrklaus8/water-law-dataset/blob/claude/legal-last-mile-review-spec-8ri0zs/legal-last-mile-systematic-review/00_admin/AI_USE_LEDGER.md) |
-| Where did the project depart from its plan, and which errors did it find in itself? | [`00_admin/DEVIATIONS_AND_ERRORS.md`](https://github.com/jrklaus8/water-law-dataset/blob/claude/legal-last-mile-review-spec-8ri0zs/legal-last-mile-systematic-review/00_admin/DEVIATIONS_AND_ERRORS.md) (hand-maintained data) |
-| How far can it be reproduced, and how? | [`10_reproducibility/REPRODUCE.md`](https://github.com/jrklaus8/water-law-dataset/blob/claude/legal-last-mile-review-spec-8ri0zs/legal-last-mile-systematic-review/10_reproducibility/REPRODUCE.md) |
-| Are the files I hold the files that were analysed? | [`10_reproducibility/DATA_MANIFEST.csv`](https://github.com/jrklaus8/water-law-dataset/blob/claude/legal-last-mile-review-spec-8ri0zs/legal-last-mile-systematic-review/10_reproducibility/DATA_MANIFEST.csv) (SHA-256 of every data file) |
+| What are the weak points, and how do I test or break each? | [`00_admin/WEAKNESSES.md`](https://github.com/jrklaus8/water-law-dataset/blob/main/legal-last-mile-systematic-review/00_admin/WEAKNESSES.md) (data: `WEAKNESS_REGISTER.csv`) |
+| For one study, what has a human actually checked? | [`00_admin/STUDY_AUDIT_TRAIL.csv`](https://github.com/jrklaus8/water-law-dataset/blob/main/legal-last-mile-systematic-review/00_admin/STUDY_AUDIT_TRAIL.md), one row per included study |
+| Which AI did what at each stage, and what is not archived? | [`00_admin/AI_USE_LEDGER.md`](https://github.com/jrklaus8/water-law-dataset/blob/main/legal-last-mile-systematic-review/00_admin/AI_USE_LEDGER.md) |
+| Where did the project depart from its plan, and which errors did it find in itself? | [`00_admin/DEVIATIONS_AND_ERRORS.md`](https://github.com/jrklaus8/water-law-dataset/blob/main/legal-last-mile-systematic-review/00_admin/DEVIATIONS_AND_ERRORS.md) (hand-maintained data) |
+| How far can it be reproduced, and how? | [`10_reproducibility/REPRODUCE.md`](https://github.com/jrklaus8/water-law-dataset/blob/main/legal-last-mile-systematic-review/10_reproducibility/REPRODUCE.md) |
+| Are the files I hold the files that were analysed? | [`10_reproducibility/DATA_MANIFEST.csv`](https://github.com/jrklaus8/water-law-dataset/blob/main/legal-last-mile-systematic-review/10_reproducibility/DATA_MANIFEST.csv) (SHA-256 of every data file) |
 
 ## How far it can be reproduced
 
@@ -43,7 +43,7 @@ These are the AI's own ratings (not an independent reviewer's); the register has
 - **W06** Every title/abstract exclusion was made by the AI; none was checked by a human beyond a 120-record spot-check.
 - **W08, W09** Most full-text exclusions and inclusions are AI-only. The one measured false-exclusion rate (3 of 62, 4.8%) is not small.
 - **W11** The same AI family made the screening, extraction, appraisal and classification decisions, so its errors can be correlated.
-- **W12** Every extraction was made by one AI; no second extractor has checked any; the error rate is unmeasured.
+- **W12** Every primary extraction was made by one AI; a blind second-AI audit (Gemini, 277 study-passes / 2,493 field comparisons in `03_extraction/second_extractor/`) measured 78.7% field-level concordance (Wilson 95% CI 19.5%–23.3% disagreement), while human second-extractor verification remains pending.
 - **W16** Most risk-of-bias ratings are rule-based batch ratings, not readings of each paper.
 - **W19, W20** The syntheses are vote counts on very few studies, and the author has confirmed none of the direction codings.
 - **W21** Scope rulings on synthesis studies were made after the effect rows and direction counts were visible.

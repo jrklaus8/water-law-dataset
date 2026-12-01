@@ -8,23 +8,23 @@ version = "0.3.1"
 description = "Scrapers and jurimetric coding engine for 83,596 comparative water law judicial decisions across Brazil, Canada, and the Netherlands (2016-2026). v0.3.1 adds multi-coder validation, NL/BR outcome coding, TJSP metadata repair, and A2AJ Canadian full-text enrichment."
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.8"
+requires-python = ">=3.10"
 keywords = ["water-law", "judicial-decisions", "brazil", "netherlands", "canada", "scraping", "legal-research", "jurisprudencia", "jurimetrics", "comparative-law", "administrative-law", "open-data"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Science/Research",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.8",
-    "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Scientific/Engineering :: Information Analysis",
     "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
 ]
 
 [project.optional-dependencies]
 utils = ["pandas>=2.0", "openpyxl>=3.1", "matplotlib>=3.7"]
+dev = ["pytest>=7.0", "ruff>=0.6"]
 
 [tool.setuptools.package-data]
 "*" = ["*.py"]
@@ -33,6 +33,20 @@ utils = ["pandas>=2.0", "openpyxl>=3.1", "matplotlib>=3.7"]
 where = ["."]
 include = ["scrapers*", "utils*"]
 namespaces = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+# Legacy long lines in the pre-existing header block
+"scrapers/brazil/tjsc_scraper.py" = ["E501"]
 
 [tool.pylint.messages_control]
 disable = ["C0114", "C0115", "C0116", "W0611", "R0914", "R0915"]

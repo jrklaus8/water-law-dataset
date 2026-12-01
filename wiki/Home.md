@@ -21,17 +21,17 @@ Welcome to the documentation wiki for the **Legal Last Mile** research project. 
 
 ---
 
-## 1. The dataset (version 0.3.0)
+## 1. The dataset (version 0.3.1)
 
 A comparative jurimetric corpus of **83,596 judicial decisions** addressing water law, sanitation access and water governance across three jurisdictions:
 
-| Country | Cases | Period |
-|---------|-------|--------|
-| 🇧🇷 Brazil | 11,724 | 2016–2026 (includes 200 historical TJSP decisions 1997–2015) |
-| 🇨🇦 Canada | 3,218 | 2016–2026 |
-| 🇳🇱 Netherlands | 68,654 | 2016–2026 |
+| Country | Scraped | Genuine Water Cases (`v0.3.1`) | Period |
+|---------|---------|-------------------------------|--------|
+| 🇧🇷 Brazil | 11,724 | 8,152 | 2016–2026 (includes 200 historical TJSP decisions 1997–2015) |
+| 🇨🇦 Canada | 3,218 | 261 (549 A2AJ full texts) | 2016–2026 |
+| 🇳🇱 Netherlands | 68,654 | 990 (100% XML outcomes coded) | 2016–2026 |
 
-Since version 0.3.0 the coding engine separates genuine water-law decisions from broad-search false positives: **67,703 decisions are coded `not_water_related`** (98.56% of the Netherlands), and the genuine residual `other_water` category falls to 6,904 (8.3%). See [[Validation]] for the audit behind this and [[Key Findings]] for the results.
+In version 0.3.1 the coding engine isolates **9,403 genuine water-governance decisions** across the 83,596 scraped records: **74,193 decisions are coded `not_water_related`** (88.75% overall; 98.56% of the Netherlands), and the genuine residual `other_water` category falls from 69.0% (v0.2.x) to **1,264 (1.51%)**. See [[Validation]] for the multi-coder audit behind this and [[Key Findings]] for the results.
 
 ## 2. The systematic review (interim release 0.2.0-interim)
 
@@ -46,10 +46,10 @@ Since version 0.3.0 the coding engine separates genuine water-law decisions from
 | [[Systematic Review]] | The AI-assisted systematic review: status, flow, results, verification, limits |
 | [[Auditing and Reproducing]] | The weak points and how to test them, what a human has checked, how far it can be reproduced |
 | [[Dataset Overview]] | Scope, sources and data collection for the court-decisions dataset |
-| [[Jurimetric Coding]] | The coded variables and the v0.3.0 engine |
-| [[Validation]] | Residual audit, precision/recall and the LLM-assisted reproducibility audit |
+| [[Jurimetric Coding]] | The coded variables and the v0.3.1 engine |
+| [[Validation]] | Residual audit, 3-coder precision/recall, NL 990-case XML outcomes and A2AJ benchmark |
 | [[Scrapers]] | How the scrapers work per jurisdiction |
-| [[Key Findings]] | Jurimetric results by country (v0.3.0) |
+| [[Key Findings]] | Jurimetric results by country (v0.3.1) |
 | [[Repositories]] | Where to download the data |
 | [[AI Disclosure]] | How Claude (Anthropic) and Antigravity were used in this project |
 | [[Contributing]] | How to contribute, audit or challenge a result |

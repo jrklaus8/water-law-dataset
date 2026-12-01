@@ -37,8 +37,8 @@ Claude wrote deposit scripts and ran API calls for:
 ### 5. Quality Control
 Claude identified data quality issues during collection and filed them as upstream contributions to the worldwidelaw/legal-sources community repository.
 
-### 6. Validation (v0.3.0)
-Claude built the residual-audit and kappa tooling in `validation/`, and an **LLM coder** (not a human) independently relabelled 91 decisions for the reproducibility audit reported on [[Validation]]. The 207-decision gold-standard sample used for the filter's precision estimate was hand-coded by the researcher.
+### 6. Validation (`v0.3.0`–`v0.3.1`)
+Claude built the residual-audit, kappa, and Dutch XML outcome/party coding tooling in `validation/` and `utils/`, and Gemini (via Antigravity) executed independent blind second-model replication across the 207-decision gold-standard sample (`κ = 0.836`, binary `κ = 0.873`), Dutch outcome/party coding (`κ = 0.702`–`0.741`), and 150-decision Canadian A2AJ full-text benchmark. The 207-decision gold-standard sample used for the filter's precision estimate (`99.77%–99.79%`) was hand-coded by the human researcher.
 
 ### 7. Dataset consistency audit (Antigravity)
 Antigravity audited the repository for contradictions and stale data and corrected documentation discrepancies.
@@ -66,7 +66,7 @@ The AI-assisted systematic review ([[Systematic Review]]) used AI far more exten
 | Searching and de-duplication | Wrote and ran scripts | Designed and ran the database searches and exports |
 | Title/abstract screening | First-pass decision and rationale for 26,222 records | Second reviewer on the 3,665 include-or-unsure records only, **not** on the AI's exclusions |
 | Full-text screening | Read each supplied full text and decided include/exclude with a coded reason | Supplied the full texts; confirmed includes (197 remain after the principal investigator's scope rulings), and the principal investigator ruled on 262 further decisions (459 of 2,277, or 20.2%, human-verified or adjudicated) |
-| Data extraction (92 fields) | Extracted every study, largely from full text | **No second extractor** |
+| Data extraction (92 fields) | Extracted every study, largely from full text; blind second-AI audit (Gemini) scored across 237 unique studies / 277 study-passes (78.7% agreement) | **No human second extractor yet** |
 | Risk-of-bias appraisal | Rule-based batch ratings from extracted fields | **No human check**; one instrument is the project's own and is not validated |
 | Syntheses, sensitivity analysis, reports | Drafted, with disclosed judgment calls | Approves and decides |
 

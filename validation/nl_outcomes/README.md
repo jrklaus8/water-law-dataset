@@ -87,3 +87,21 @@ What this does and does not support:
 - Coding accuracy is unmeasured; `manual_check_appellant_BLIND.csv` (120 random rows, caption text, label hidden) is for you to fill in.
 
 Rebuild: `python validation/nl_outcomes/build_appellant_table.py FEATURES_JSONL[,MORE] NEG_IDS CTL_IDS` (the features are retrieved with `utils/nl_text_features.py`).
+
+
+---
+
+## Addendum 2026-12-01: Complete `v0.3.1` Coverage Across All `990` Water-Relevant Dutch Decisions
+
+In `v0.3.1`, the repaired `utils/nl_outcome_coding.py` (with ancillary `schadevergoeding` / `proceskosten` clause isolation and multi-step `hoger beroep` resolution) and `utils/nl_appellant_coding.py` (with `WATER_UTILITY` vs. `ENERGY_UTILITY` disambiguation and `verweerder` respondent coding) were executed across **`100%` (`990 / 990`)** of the genuine Dutch water-governance decisions in `water_law_global_coded_v0.3.1.csv` (`0` fetch failures; `1` metadata-only record without body text).
+
+### Summary Files Added in `validation/nl_outcomes/`
+- `nl_v031_990_outcome_by_category.csv` — Outcomes (`WIN`, `PARTIAL`, `LOSS`, `INADMISSIBLE`, `INTERIM`, `REMAND`, `UNCLASSIFIED`, `NO_TEXT`) and Wilson 95% CIs across all 15 water categories present in the Netherlands.
+- `nl_v031_990_appellant_summary.csv` — Appellant party classes and merits success rates (`WIN + PARTIAL` over `WIN + PARTIAL + LOSS`).
+- `nl_v031_990_respondent_summary.csv` — Respondent authority distribution across all `990` decisions.
+
+### Headline `v0.3.1` Results (`n = 990` Genuine Water Decisions; `845` Decided on Merits)
+- **Overall merits success (`WIN + PARTIAL`):** `205 / 845` = **`24.3%`** (Wilson 95% CI `21.5%–27.3%`; strict `WIN` = `184 / 845` = `21.8%`, `LOSS` = `640 / 845` = `75.7%`; `INADMISSIBLE` = `45`, `INTERIM` = `27`, `REMAND` = `1`, `UNCLASSIFIED` = `71`, `NO_TEXT` = `1`; `73` multi-step appellate rulings).
+- **By appellant class:** Institutional and corporate challengers achieve higher merits success (`COMPANY`: `33.7%`, `34 / 101`, 95% CI `25.2%–43.3%`; `WATER_BOARD`: `33.3%`, `5 / 15`; `MUNICIPALITY`: `29.2%`, `7 / 24`; `NGO_ASSOCIATION`: `28.8%`, `23 / 80`) than anonymised `[naam]` appellants (`PRIVATE_ANONYMISED`: `19.1%`, `86 / 451`, 95% CI `15.7%–22.9%`). Note: Rechtspraak.nl anonymisation placeholders include natural persons and some unnamed private entities, so `PRIVATE_ANONYMISED` must not be equated with low-income households.
+- **Connection refusal (`n = 8`):** All `8` cases were decided on the merits (`1 WIN`, `1 PARTIAL`, `6 LOSS` = `25.0%` upheld/partial, 95% CI `7.1%–59.1%`).
+- **Status:** Machine-coded with blind second-model audit concordance (`κ = 0.702` on outcomes, `n = 166`; `κ = 0.741` on party types, `n = 140`); human check of `manual_check_sample_BLIND.csv` and `manual_check_appellant_BLIND.csv` remains recommended prior to causal inference.

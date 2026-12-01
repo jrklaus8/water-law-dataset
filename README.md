@@ -77,7 +77,8 @@ export OUTPUT_DIR=./data        # Linux/Mac
 set OUTPUT_DIR=.\data           # Windows
 
 # Run any scraper
-python scrapers/brazil/tjsc_scraper.py
+python scrapers/brazil/tjsc_scraper.py --dry-run --start-year 2024 --end-year 2024   # preview, writes nothing
+python scrapers/brazil/tjsc_scraper.py                                                          # full run
 python scrapers/brazil/tjdft_scraper.py
 python scrapers/netherlands/rechtspraak_scraper.py
 ```
@@ -214,7 +215,7 @@ Selected publications:
 
 If you use it in your own work, please cite:
 
-> Klaus, C. (2026). *Global Water Law Judicial Decisions Dataset* (v0.3.0). Zenodo. https://doi.org/10.5281/zenodo.19836413
+> Klaus, C. (2026). *Global Water Law Judicial Decisions Dataset* (v0.3.1). Zenodo. https://doi.org/10.5281/zenodo.19836413
 
 Also archived at:
 - Harvard Dataverse: https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/C9PEFS
@@ -240,15 +241,9 @@ All research design decisions, methodological choices, variable definitions, and
 
 ## Known Limitations
 
-### Outcome Coding Gap — Netherlands (68,654 cases)
+### Outcome Coding — Netherlands (`990` Water-Relevant of `68,654` Decisions)
 
-The Netherlands sub-dataset classifies dispute *type* across 21 jurimetric categories but does not carry outcome coding. We know what was litigated; we do not know who won.
-
-This means that claims about whether administrative litigation in the Netherlands *expands* water and sanitation access, *delays* it, or merely *reshuffles* permits among institutional and corporate actors remain inferential. The near-zero connection-refusal litigation finding (8 cases of 68,654) tells us the Dutch Awb absorbs disputes pre-litigation — but it does not tell us whether the small number of cases that do reach the Raad van State are decided in favour of access-seekers or incumbents.
-
-**A ready-to-run path to closing this gap now exists:** `utils/nl_outcome_coding.py` retrieves each decision's full text from the rechtspraak.nl Open Data API, extracts the *Beslissing* (operative conclusion), and classifies it as `WIN`/`LOSS`/`PARTIAL`/`INADMISSIBLE`/`REMAND`/`UNCLEAR` via a validated regex pass (~87% accuracy) with an LLM fallback for the residue (~96% combined). See [`FUTURE_WORK.md`](./FUTURE_WORK.md) Priority 1 for the full methodology and runtime/checkpointing notes (~2 hours for all 68,654 cases).
-
-**Future researchers:** see [`FUTURE_WORK.md`](./FUTURE_WORK.md) for a full methodological roadmap for adding outcome coding to this dataset, including decision-text retrieval via the Dutch rechtspraak.nl API and a validated regex + LLM classification protocol.
+In `v0.3.1`, the water-core filter isolates **`990` genuine water-governance decisions** from `67,664` non-water scraping false positives (`98.56%`), and `utils/nl_outcome_coding.py` + `utils/nl_appellant_coding.py` code full XML *Beslissing* outcomes (`nl_outcome`), appellant types (`nl_appellant_type`), and respondent authorities (`nl_respondent_type`) across **all `990` water decisions** (`0` fetch failures; `24.3%` upheld or partially upheld across `845` merits-decided challenges; `33.7%` for corporate appellants vs. `19.1%` for anonymised `[naam]` appellants). Because Rechtspraak.nl anonymises natural persons (and some private entities) as `[naam]` and coding is rule-based (`κ = 0.702`–`0.741` on blind second-model checks), human completion of the blind validation sheets in `validation/nl_outcomes/` remains recommended before causal inference; see [`FUTURE_WORK.md`](./FUTURE_WORK.md) Priority 1 and [`validation/nl_outcomes/README.md`](./validation/nl_outcomes/README.md).
 
 ### Brazil Outcome Coding Audit
 
@@ -275,9 +270,9 @@ retrieval are now closed by researcher decision — see below):
 | Title/abstract screening | Complete, double-reviewed: 3,659 include / 6 exclude, zero conflicts |
 | Full-text retrieval/screening | **Closed 2026-09-28** (institutional access to further providers exhausted): 2,277 of 3,659 records actually screened (62.2%) — **1,072 include / 1,205 exclude** (after two duplicate records were merged and S356 excluded on full text, 2026-09-28); 1,382 permanently unretrieved (1,383 at the closure; the PI added two records and returned one on 2026-10-14) |
 | Extraction (92-field codebook) | Fully caught up with the closed screening population: 1,072 studies extracted |
-| Risk-of-bias appraisal | **Complete corpus-wide.** All 1,080 studies carry a correctly design-matched tool; all 1,072 to which one applies carry a completed rating (no study is now tagged NONE) — a disclosed, rule-based batch appraisal, not a signalling-question-level read of every source document |
+| Risk-of-bias appraisal | **Complete corpus-wide.** All 1,072 included studies carry a correctly design-matched tool, and all 1,072 to which one applies carry a completed rating (no study is tagged NONE) — a disclosed, rule-based batch appraisal, not a signalling-question-level read of every source document |
 | Evidence classification | Caught up with extraction: 225 studies quantitative-synthesis-eligible, 984 qualitative-synthesis-eligible |
-| Quantitative synthesis | 59 effect-size rows extracted (62 at 2026-09-28; the PI's scope rulings of 2026-10-13 and 14 removed five and added two (S1166 and S1169)); **zero currently pooled** — a disclosed, expected result of a review that refuses to manufacture statistical comparability, not stalled work. Corpus-level feasibility judgment and all three structured (SWiM) syntheses are complete: no family clears the bar for meta-analysis |
+| Quantitative synthesis | 52 effect-size rows extracted (21 reasoned non-fits outside the three SWiM families; 31 studies across Families A, B, and C); **zero pooled** — a disclosed, expected result of a review that refuses to manufacture statistical comparability, not stalled work. Corpus-level feasibility judgment and all three structured (SWiM) syntheses are complete: no family clears the bar for meta-analysis |
 
 This is an unusually large and comprehensive AI-assisted systematic review for its
 fields (administrative law, comparative law, sociolegal studies), closed

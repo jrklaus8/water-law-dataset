@@ -1,5 +1,7 @@
 # Preliminary Results
 
+> **HISTORICAL SNAPSHOT — SUPERSEDED (`OA-03` / `OA-04`).** Do not cite counts from this chronological working log. Later PI scope rulings (`2026-10-13` to `2026-10-14`, `A16`/`A22`/`A23`) and closeout audits updated the corpus (`1,072` included studies, `52` effect-size rows, `31` SWiM core studies across Families A=`13`, B=`3`, C=`15`). For authoritative live figures, read `00_admin/CURRENT_FIGURES.md`, `07_manuscript/draft/executive_summary_report_2026-09-29.md`, and `README.md`.
+>
 > **Notice (added 2026-09-28 by the repository audit).** This is a chronological working log written
 > phase by phase; figures inside it are dated snapshots. Its opening statement that "there are still no
 > review findings" predates Phases 9-13: there is still **no pooled finding** (Phase 11's verdict is that

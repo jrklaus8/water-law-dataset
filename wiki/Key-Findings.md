@@ -1,193 +1,87 @@
-# Key Findings
+# Key Findings (`v0.3.1`)
 
-Summary of jurimetric analysis across **83,596 decisions (2016–2026)** — Brazil (11,724), Netherlands (68,654), Canada (3,218).  
-Coding engine: `jurimetric_coding.py` v2.0 — 21 governance categories, 4 languages (PT/EN/NL/FR).  
-Dataset DOI: [10.5281/zenodo.19836413](https://doi.org/10.5281/zenodo.19836413) · **Version: v0.3.0 (May 2026)**
-
+Summary of jurimetric analysis across **83,596 scraped judicial decisions (2016–2026)** isolating **9,403 genuine water-governance decisions** — Brazil (`8,152` of `11,724`), Netherlands (`990` of `68,654`), and Canada (`261` of `3,218`).  
+Dataset DOI: [10.5281/zenodo.19836413](https://doi.org/10.5281/zenodo.19836413) · **Version: `v0.3.1` (December 2026)**
 
 > **Looking for the systematic review?** These are results from the court-decisions dataset. The AI-assisted systematic review and its interactive Atlas are on the [[Systematic Review]] page.
 
 ---
 
-## Brazil — Administrative Gatekeeping in Action
+## Brazil — Administrative Gatekeeping in Action (`8,152` Water Cases of `11,724` Scraped)
 
-Brazil's **11,724 cases** reveal a striking governance distribution:
+| Category | Count | % of Water Cases (`8,152`) | % of Raw (`11,724`) |
+|---|---:|---:|---:|
+| Tariff disputes (`tariff_dispute`) | 5,425 | 66.5% | 46.3% |
+| Connection refusal (`connection_refusal`) | 1,158 | 14.2% | 9.9% |
+| Other water (`other_water` residual) | 853 | 10.5% | 7.3% |
+| Sanitation / sewage (`sanitation_sewage`) | 247 | 3.0% | 2.1% |
+| Pipe leak / damage (`pipe_leak_damage`) | 189 | 2.3% | 1.6% |
+| Infrastructure / PPP contract | 73 | 0.9% | 0.6% |
+| Water quality (`water_quality`) | 44 | 0.5% | 0.4% |
+| **Informal settlement / REURB (`informal_settlement`)** | **27** | **0.33%** | **0.23%** |
+| Remaining 9 water categories combined | 136 | 1.7% | 1.2% |
+| *Filtered non-water (`not_water_related`)* | *3,572* | — | *30.5%* |
 
-**Governance category breakdown (v0.3.0):**
-
-| Category | Count | % |
-|---|---|---|
-| Tariff disputes | 5,689 | 48.52% |
-| Other water (genuine residual) | 3,769 | 32.15% |
-| Connection refusal | 1,275 | 10.88% |
-| Sanitation / sewage | 216 | 1.84% |
-| Water infrastructure contract | 202 | 1.72% |
-| Pipe leak / damage | 190 | 1.62% |
-| Environmental protection | 86 | 0.73% |
-| **Informal settlement** | **88** | **0.75%** |
-| Flooding / drainage | 65 | 0.55% |
-| Water quality | 47 | 0.40% |
-| Regulatory permit | 26 | 0.22% |
-| Riparian / waterway | 24 | 0.20% |
-| Hydroelectric / dam | 19 | 0.16% |
-| Water theft / fraud | 14 | 0.12% |
-| Groundwater | 12 | 0.10% |
-| Irrigation / agricultural | 3 | <0.1% |
-| Fisheries | 1 | <0.1% |
-| Not water-related | 38 | 0.32% |
-
-**Theoretical significance (Legal Last Mile thesis):**
-
-The near-absence of informal settlement cases (**0.75%**) is not evidence that excluded populations have fewer legal problems — it is evidence that they cannot access the legal system as plaintiffs in the first place. This confirms the **"Administrative Ghost" thesis**: residents of irregular settlements are excluded *before* they can litigate, lacking the formal address, utility contract, or property title required to establish standing as a water user.
-
-By contrast, **48.52%** of Brazilian cases are tariff disputes — a category that *presupposes* an existing formal water contract. The distribution reveals a legal system that adjudicates the terms of service for the connected while remaining structurally invisible to the unconnected.
-
-**Win/loss outcomes (4,481 coded decisions):**
-
-| Outcome | Count | % of coded |
-|---|---|---|
-| User / plaintiff wins | 1,400 | 31.2% |
-| Utility wins | 1,165 | 26.0% |
-| Mixed outcome | 1,916 | 42.8% |
-| Unclear / no outcome language | ~7,243 | — |
-
-> Users prevail in **31.2%** of coded decisions — modestly more than utilities (26.0%). The dominance of "mixed" outcomes (42.8%) reflects Brazilian courts' frequent practice of partially granting relief (e.g., ordering reconnection while upholding arrears). Win/loss coding is unavailable for decisions with non-standard outcome language, particularly TJDFT (Brasília), which uses administrative docket framing.
-
-**Win/loss by thesis-critical category:**
-
-| Category | n | User wins | Win rate |
-|---|---|---|---|
-| Tariff dispute | 5,689 | 1,048 | 18.4% |
-| Connection refusal | 1,275 | 220 | 17.3% |
-| **Informal settlement** | **88** | **0** | **0.0%** |
-| Pipe leak / damage | 190 | 45 | 23.7% |
-
-**Zero user wins in informal settlement (n = 88)** is the starkest quantitative expression of the Administrative Ghost thesis.
-
-**Human rights language:** **1.93%** of Brazilian decisions (226/11,724) invoke human rights or right-to-water framing — despite Brazil's constitutional guarantee of sanitation access (Art. 6, CF/1988). HR language is **0.0%** in informal settlement decisions specifically.
-
-**Public interest / Ministério Público:**
-- MP involvement: 427 cases (3.6%)
-- Public interest / collective framing: 1,616 cases (13.8%)
+- **Administrative Ghost confirmed:** Even after adding post-2017 land-regularization terms (`Lei 13.465/2017`: `REURB`, *núcleo urbano informal*) and filtering out pure electricity disputes, informal settlement water litigation represents just **27 of 8,152 water decisions (0.33%)**, whereas tariff disputes (**66.5%**) and connection/cutoff disputes among metered users (**14.2%**) dominate.
+- **Outcomes & framing:** Among 3,907 summary-coded outcomes, users prevail in **34.0%** (`1,329`), utilities in **28.7%** (`1,122`), and **37.3%** (`1,456`) are mixed. Right-to-water framing (`hr_language`) appears in **201 water decisions (2.5%)**, Ministério Público participation in **240 (2.9%)**, and **5,066** dated cases fall after the 15 July 2020 *Marco Legal do Saneamento* (`Lei 14.026/2020`) vs. **3,555** before.
 
 ---
 
-## Netherlands — Pre-Litigation Absorption
+## Netherlands — Pre-Litigation Absorption & Administrative Outcomes (`990` Water Cases of `68,654` Scraped)
 
-The Netherlands' **68,654 cases** show a governance distribution now fully clarified by the v0.3.0 residual audit:
+| Category | Count | % of Water Cases (`990`) | % of Raw (`68,654`) |
+|---|---:|---:|---:|
+| Other water (`other_water` residual) | 338 | 34.1% | 0.49% |
+| Flood protection (`flood_protection`) | 212 | 21.4% | 0.31% |
+| Spatial planning / *watertoets* (`spatial_planning_water`) | 98 | 9.9% | 0.14% |
+| Waterboard governance (`waterboard_governance`) | 79 | 8.0% | 0.12% |
+| Riparian / waterway (`riparian_waterway`) | 76 | 7.7% | 0.11% |
+| Flooding / *waterschade* (`flooding`) | 73 | 7.4% | 0.11% |
+| Environmental / Natura 2000 | 32 | 3.2% | 0.05% |
+| Groundwater (`groundwater`) | 29 | 2.9% | 0.04% |
+| Sanitation / *riolering* (`sanitation_sewage`) | 23 | 2.3% | 0.03% |
+| **Connection refusal (`connection_refusal`)** | **8** | **0.8%** | **0.012%** |
+| Remaining 5 water categories combined | 22 | 2.2% | 0.03% |
+| *Filtered non-water (`not_water_related`)* | *67,664* | — | *98.56%* |
 
-| Category | Count | % |
-|---|---|---|
-| **Not water-related** | **67,665** | **98.56%** |
-| Other water (genuine residual — has water vocab) | 338 | 0.49% |
-| Flood protection | 212 | 0.31% |
-| Spatial planning / water assessment | 98 | 0.14% |
-| Waterboard governance (waterschap) | 79 | 0.12% |
-| Regulatory permit | 65 | 0.09% |
-| Environmental protection | 60 | 0.09% |
-| Sanitation / sewage | 26 | 0.04% |
-| Riparian / waterway | 19 | 0.03% |
-| Groundwater | 14 | 0.02% |
-| Water quality | 12 | 0.02% |
-| Hydroelectric / dam | 11 | 0.02% |
-| Fisheries | 9 | 0.01% |
-| Flooding / drainage | 8 | 0.01% |
-| **Connection refusal** | **8** | **0.012%** |
-| Other classified | 30 | 0.04% |
-
-**Note on the not_water_related category (v0.3.0):** 67,665 NL decisions (98.56%) were classified as not water-related by the v0.3.0 vocabulary filter. This includes: 15,589 from a pre-existing immigration/asylum pre-filter (v0.2.x), 50,545 moved from the old other_water residual (no substantive water vocabulary in title/summary), and 1,531 reclassified from old substantive categories that failed the vocabulary check. A gold-standard precision/recall evaluation (207 NWR decisions, hand-coded) found the filter operates at **99.79% population-weighted precision** — approximately 141 false positives estimated in the full 67,703 NWR bucket, all confirmed as systemic governance cases with zero connection-refusal or informal-settlement content.
-
-**The *aansluitplicht* confound:** A search for *aansluitplicht* (connection obligation) in NWR returns 14 decisions — all electricity (Elektriciteitswet Art. 23, CBB) or heat network (Warmtewet) cases, zero water/sanitation. This is an affirmative finding: Dutch water-sanitation connection disputes are resolved by the Geschillencommissie Energie & Water and National Ombudsman, not by courts indexed in Rechtspraak.nl.
-
-**Theoretical significance:**
-
-The near-total absence of household connection refusal cases (**8 decisions, 0.012% of 68,654**) reflects the **pre-litigation absorption model**: the Netherlands' universal service obligation, administrative objections procedure (bezwaar/beroep under the Awb), Geschillencommissie consumer tribunal, and Ombudsman system resolve household disputes before they reach courts. Formal judicial proceedings address water governance at the systemic level — flood protection, environmental licensing, spatial planning, waterboard governance — not at the household service level.
+- **Complete XML outcome & party coding (`n = 990`, 0 fetch failures):** Across **845 merits-decided challenges**, **24.3%** (`205 / 845`: `184 WIN` + `21 PARTIAL`, 95% Wilson CI `21.5%–27.3%`) are upheld in full or in part, while **75.7%** (`640`) are dismissed (`45 INADMISSIBLE`, `27 INTERIM`, `1 REMAND`, `71 UNCLASSIFIED`, `1 NO_TEXT`).
+- **Who wins in Dutch water litigation:** Corporate appellants (`COMPANY`, `33.7%`, `n = 101`), water boards (`33.3%`, `n = 15`), municipalities (`29.2%`, `n = 24`), and NGOs/foundations (`28.8%`, `n = 80`) succeed more often than anonymised `[naam]` appellants (`19.1%`, `n = 451`, 95% CI `15.7%–22.9%`), while household tariff disputes (0) and informal settlement disputes (0) are completely absent.
 
 ---
 
-## Canada — Fragmented Opacity
+## Canada — Fragmented Opacity & Indigenous Water Recovery (`261` Water Cases of `3,218` Scraped)
 
-Canada's **3,218 cases** show an intermediate and substantively different pattern, dominated by resource and environmental governance rather than urban service access:
+| Category | Count | % of Water Cases (`261`) | % of Raw (`3,218`) |
+|---|---:|---:|---:|
+| Other water (`other_water` residual) | 73 | 28.0% | 2.27% |
+| Sanitation / wastewater (`sanitation_sewage`) | 42 | 16.1% | 1.31% |
+| Riparian / waterway (`riparian_waterway`) | 42 | 16.1% | 1.31% |
+| Irrigation / agricultural (`irrigation_agricultural`) | 38 | 14.6% | 1.18% |
+| Flooding (`flooding`) | 12 | 4.6% | 0.37% |
+| Tariff / utility rate (`tariff_dispute`) | 11 | 4.2% | 0.34% |
+| Environmental protection | 11 | 4.2% | 0.34% |
+| Regulatory / Water Act permit | 10 | 3.8% | 0.31% |
+| Connection refusal (`connection_refusal`) | 4 | 1.5% | 0.12% |
+| Remaining 7 water categories combined | 18 | 6.9% | 0.56% |
+| *Filtered non-water (`not_water_related`)* | *2,957* | — | *91.89%* |
 
-| Category | Count | % |
-|---|---|---|
-| Other water (unclassified) | 2,797 | 86.9% |
-| Fisheries | 160 | 5.0% |
-| Riparian / waterway | 108 | 3.4% |
-| Hydroelectric / dam | 44 | 1.4% |
-| Irrigation / agricultural | 38 | 1.2% |
-| Sanitation / sewage | 34 | 1.1% |
-| Regulatory permit | 15 | 0.5% |
-| Flooding / drainage | 11 | 0.3% |
-| Tariff dispute | 6 | 0.2% |
-| Groundwater | 3 | 0.1% |
-| Flood protection | 2 | 0.1% |
-
-**Theoretical significance:**
-
-Canada's water law disputes are predominantly about **resource governance** (fisheries, riparian rights, hydroelectric licensing, agricultural water allocation) rather than household water service access — the inverse of Brazil's pattern. The near-absence of connection refusal and tariff disputes reflects both the provincial-level service delivery model (no federal universal service obligation) and the opacity of administrative processes: disputes are resolved at the municipal or utility level before reaching courts.
-
-The fisheries category (160 cases, 5.0%) reflects the jurisdictional reach of the federal *Fisheries Act*, which generates litigation across provinces on water quality and habitat protection — a distinctly Canadian pattern absent in Brazil and the Netherlands.
-
-**Indigenous water rights:** 0 cases coded as `indigenous_water` in the current dataset — almost certainly an undercount reflecting the limitations of keyword-based coding on title-only CanLII records rather than the absence of such disputes. First Nations water insecurity generates significant administrative and political contestation that is largely invisible in the formal judicial record.
+- **Indigenous water recovery via A2AJ full texts (`v0.3.1`):** Enriching **549** Canadian federal, appellate, and superior court citations via `api.a2aj.ca` increased confirmed `indigenous_water` cases from **1** (title-only) to **34 (13.0% of Canadian water decisions)**, demonstrating that First Nations water governance litigation frequently appears under constitutional or party captions that omit the word "water" from the title.
 
 ---
 
-## Comparative Summary
+## Comparative Summary (`v0.3.1`)
 
 | Dimension | Brazil | Canada | Netherlands |
 |---|---|---|---|
-| Total cases | 11,724 | 3,218 | 68,654 |
-| Dominant dispute type | Tariff (48.52%) | Fisheries/riparian (8.4%) | Not water-related (98.56%) |
-| Connection refusal | 10.88% | ~0% | 0.012% (8 cases) |
-| Informal settlement | 0.75% | 0% | 0% |
-| User wins — informal settlement | **0.0%** | N/A | N/A |
-| HR language | 1.93% | 0% | 0% |
-| User win rate (coded) | 31.2% | N/A | N/A |
-| Pre-litigation absorption | Low | Medium | High |
+| Scraped / Genuine water cases | 11,724 / **8,152** | 3,218 / **261** | 68,654 / **990** |
+| Dominant water dispute | Tariff (66.5%) | Sanitation & riparian (32.2%) | Flood & spatial planning (31.3%) |
+| Connection refusal | 1,158 (14.2%) | 4 (1.5%) | 8 (0.8%) |
+| Informal settlement (incl. REURB) | 27 (0.33%) | 1 (0.4%) | 0 (0%) |
+| Right-to-water framing | 201 (2.5%) | 4 (1.5%) | 0 (0%) |
+| Indigenous water rights | 1 (<0.1%) | **34 (13.0%)** | 0 (0%) |
+| Challenger / user success | 34.0% user wins (of 3,907) | Not coded | 24.3% upheld/partial (of 845) |
 | Legal Last Mile model | Rights-declared, administration-deficient | Fragmented opacity | Pre-litigation absorption |
 
-**Key cross-national observation:** The governance distribution across all three jurisdictions is consistent with the **Legal Last Mile thesis**. Where administrative systems are robust and universal (Netherlands), courts address systemic governance, not household access. Where administrative filtering is weak (Brazil), courts are flooded with household service disputes — but only for the *formally connected*. The pattern of who *doesn't* appear in court (the informally settled, the unconnected) is as theoretically important as who does.
-
 ---
 
-## Validation — v0.3.0 Results
-
-Full detail and the files behind it are on the [[Validation]] page. In short:
-
-**Gold-standard precision of the `not_water_related` filter** (207 decisions hand-coded by the author, May 2026): population-weighted precision **99.79%**; about 141 false positives are estimated among the 67,703 `not_water_related` decisions (0.21%), none involving connection refusal or informal settlement.
-
-| Stratum | Stratum precision | Population weight |
-|---|---|---|
-| NL broad water vocabulary (193 cases) | 0.358 | 0.29% |
-| NL *aansluitplicht* (12 cases) | 1.000 | 0.02% |
-| NL plain / no water vocab (67,460 cases) | 1.000 | 99.64% |
-| Brazil NWR (38 cases) | 0.538 | 0.06% |
-| **Population-weighted precision** | **99.79%** | |
-
-**LLM-assisted reproducibility audit** (91 decisions, May 2026; an independent LLM coder under explicit decision rules, not a human second coder):
-
-| Specification | N | Cohen's κ | 95% CI |
-|---|---|---|---|
-| Documented *mananciais* rule applied (headline) | 91 | 0.832 | 0.721–0.926 |
-| Binary WATER / NOT_WATER, excluding UNCERTAIN | 59 | 0.932 | 0.830–1.000 |
-| Three labels, no rule (pre-calibration baseline) | 91 | 0.568 | 0.440–0.694 |
-
-NOT_WATER precision is 97%. This validates the upstream water / not-water filter; the downstream 21-category governance scheme is not yet independently validated, and a human bilingual second-coder pass is still recommended. (An earlier figure, κ = 0.734, is superseded.)
-
----
-
-## Coding Methodology Note (v0.3.0)
-
-The v0.2.x dataset left 57,695 decisions (69%) in `other_water`. The v0.3.0 engine applied a global water-core vocabulary check and three Brazil rescue patterns (tariff +55, connection refusal +115, pipe damage +151). Result: 67,703 decisions reclassified to `not_water_related`; genuine residual reduced from 57,695 to 6,904.
-
-The `other_water` genuine residual (6,904 decisions, 8.3% of corpus) reflects three structural mechanisms:
-1. **Netherlands** — Rechtspraak.nl returns all published decisions; water is often mentioned incidentally in planning/environmental cases whose short XML summaries don't carry the core vocabulary
-2. **Canada** — CanLII records for many courts provide only case titles; water law cases identified by title matching, leaving the substantive issue unclassifiable
-3. **Brazil** — 32.15% of Brazil corpus remains in genuine residual; TJDFT uses administrative docket language that pattern-matching cannot fully parse
-
-Full explanation in [`validation/RESIDUAL_AUDIT.md`](https://github.com/jrklaus8/water-law-dataset/blob/main/validation/RESIDUAL_AUDIT.md).
-
----
-
-*Dataset v0.3.0 · jurimetric_coding.py v2.0 · May 2026*
+*Dataset `v0.3.1` · December 2026*

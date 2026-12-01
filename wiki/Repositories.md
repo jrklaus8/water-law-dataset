@@ -10,8 +10,8 @@ The complete dataset (CSV + Excel, base + jurimetric-coded) is available at four
 |------|-------------|------|
 | `water_law_global.csv` | All 83,596 cases, unified schema | ~64 MB |
 | `water_law_global.xlsx` | Same, Excel with per-country sheets + summary | ~39 MB |
-| `water_law_global_coded.csv` | All cases with 7 jurimetric variables | ~66 MB |
-| `water_law_global_coded.xlsx` | Same, Excel format | ~23 MB |
+| `water_law_global_coded_v0.3.1.csv` | All 83,596 cases with 11 jurimetric variables (24 columns; SHA-256 `c03fa2d3a2179cfb...`) | ~70.3 MB |
+| `water_law_global_coded.xlsx` | Coded dataset in Excel format | ~23 MB |
 
 ---
 
@@ -20,7 +20,7 @@ The complete dataset (CSV + Excel, base + jurimetric-coded) is available at four
 ### Zenodo *(primary archive)*
 **DOI:** `10.5281/zenodo.19836413`  
 **URL:** https://doi.org/10.5281/zenodo.19836413  
-Version-controlled, citable. Best for academic citation. Current release: **v0.3.0**.
+Version-controlled, citable. Best for academic citation. Current release: **v0.3.1**.
 
 ### Harvard Dataverse
 **DOI:** `10.7910/DVN/C9PEFS`  
@@ -40,7 +40,7 @@ Open, no login required.
 
 ## Cite As
 
-> Klaus, C. (2026). *Global Water Law Judicial Decisions Dataset* (v0.3.0). Zenodo. https://doi.org/10.5281/zenodo.19836413
+> Klaus, C. (2026). *Global Water Law Judicial Decisions Dataset* (v0.3.1). Zenodo. https://doi.org/10.5281/zenodo.19836413
 
 ---
 

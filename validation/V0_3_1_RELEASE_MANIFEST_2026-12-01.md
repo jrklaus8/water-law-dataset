@@ -6,9 +6,9 @@
 |---|---|
 | **Local Deposit Path** | `data/water_law_global_coded_v0.3.1.csv` (git-ignored; ready for Harvard Dataverse `10.7910/DVN/C9PEFS` & Zenodo `10.5281/zenodo.19836413` upload) |
 | **Total Decisions** | **83,596** (`Brazil`: 11,724; `Canada`: 3,218; `Netherlands`: 68,654) |
-| **File Size (bytes)** | `69,964,200` |
-| **SHA-256** | `2ae49b8ace98005ae0701783efb2ecdcc77a615614b813a17c5979b142a59715` |
-| **Columns (21)** | `country, tribunal, court_name, case_id, title, date, year, case_type, chamber, judge, legal_area, summary, url, hr_language, sust_language, governance_cat, win_loss, mp_involvement, indigenous_water, public_interest, post_marco_legal` |
+| **File Size (bytes)** | `70,327,057` |
+| **SHA-256** | `c03fa2d3a2179cfb20ab5aab57d7967f1430a1f54c65ca79b08c4d6083cc5adb` |
+| **Columns (24)** | `country, tribunal, court_name, case_id, title, date, year, case_type, chamber, judge, legal_area, summary, url, hr_language, sust_language, governance_cat, win_loss, mp_involvement, indigenous_water, public_interest, post_marco_legal, nl_outcome, nl_appellant_type, nl_respondent_type` |
 
 ## 2. Improvements Over `v0.2.x` (Currently on Harvard Dataverse File `13765568`) and `v0.3.0`
 
@@ -16,7 +16,8 @@
 2. **Brazil `TJSP` Metadata Repair (`PR #44`):** Restores `tribunal = 'TJSP'` and `court_name = 'Tribunal de Justiça de São Paulo'` on all **`1,884`** São Paulo rows that previously carried blank `tribunal` and `'Tribunal de Justiça do '` (`TJSP` total: `2,084`).
 3. **Brazil Pure-Electricity Guard (`PR #42`):** Excludes synthetic macro `legal_area` (`'Direito à Água / Saneamento'`) from `_text` and routes pure electricity disputes (`energia elétrica` / `CPFL` / `Enel` / `Light` with zero water/sewage terms) to `not_water_related` instead of `connection_refusal`.
 4. **Post-REURB (`Lei 13.465/2017`) & `post_marco_legal` (`Lei 14.026/2020`) Coding (`PR #2`):** Adds post-2017 `núcleo urbano informal` / `REURB` patterns to `informal_settlement` and adds the `post_marco_legal` binary indicator (`1` on/after 15 July 2020; `0` before).
-5. **Canadian `A2AJ` Full-Text Enrichment (`PR #43`):** Applies direct full-text screening via the free public `api.a2aj.ca` corpus across **`549`** Canadian decisions (`ONCA, BCSC, BCCA, NSSC, FC, FCA, NSCA, SCC, TCC, CHRT, SST`), resolving title-only keyword ambiguity (`other_water` in Canada drops from `58` title-only to `73`).
+5. **Canadian `A2AJ` Full-Text Enrichment (`PR #43`):** Applies direct full-text screening via the free public `api.a2aj.ca` corpus across **`549`** Canadian decisions (`ONCA, BCSC, BCCA, NSSC, FC, FCA, NSCA, SCC, TCC, CHRT, SST`), increasing confirmed Canadian water cases to `261` and `indigenous_water` cases from `1` to **`34`**.
+6. **Complete Netherlands Water Outcome & Party Coding (`FUTURE_WORK.md` Priority 1):** Retrieves full XML from `data.rechtspraak.nl` and codes operative `Beslissing` outcomes (`nl_outcome`), appellant types (`nl_appellant_type`), and respondent types (`nl_respondent_type`) across **`100%` (`990 / 990`)** of genuine Dutch water-governance decisions (`0` fetch failures).
 
 ## 3. Global & Per-Country Governance Distribution (`v0.3.1`)
 
@@ -53,3 +54,9 @@
 | Ministério Público (`mp_involvement`) | 240 | 0 | 0 | 240 |
 | Indigenous water rights (`indigenous_water`) | 1 | 34 | 0 | 35 |
 | Collective / public interest (`public_interest`) | 1,612 | 53 | 0 | 1,665 |
+
+## 5. Netherlands Outcome & Party Coding (`n = 990` Water-Relevant Decisions)
+
+- **Outcomes (`nl_outcome`):** `LOSS = 640` (`64.6%`), `WIN = 184` (`18.6%`), `PARTIAL = 21` (`2.1%`), `INADMISSIBLE = 45` (`4.5%`), `INTERIM = 27` (`2.7%`), `REMAND = 1` (`0.1%`), `UNCLASSIFIED = 71` (`7.2%`), `NO_TEXT = 1` (`0.1%`). Among **`845` merits-decided challenges** (`WIN + PARTIAL + LOSS`), challenges are upheld in full or in part in **`24.3%`** (`205 / 845`; Wilson 95% CI `21.5%–27.3%`; strict `WIN` `21.8%`, `184 / 845`).
+- **Appellants (`nl_appellant_type`):** `PRIVATE_ANONYMISED = 524` (`52.9%`, upheld/partial `19.1%`), `COMPANY = 115` (`11.6%`, `33.7%`), `NGO_ASSOCIATION = 91` (`9.2%`, `28.8%`), `MUNICIPALITY = 27` (`2.7%`, `29.2%`), `MIXED = 24` (`2.4%`, `42.9%`), `STATE_BODY = 23` (`2.3%`, `25.0%`), `WATER_BOARD = 18` (`1.8%`, `33.3%`), `WATER_UTILITY = 2` (`0.2%`), `ENERGY_UTILITY = 2` (`0.2%`), `PROVINCE = 2` (`0.2%`), `UNKNOWN = 162` (`16.4%`, `26.6%`).
+- **Respondents (`nl_respondent_type`):** Among the `422` captions naming the respondent authority, public bodies account for `99.5%` (`MUNICIPALITY = 179`, `STATE_BODY = 123`, `PROVINCE = 44`, `MIXED = 38`, `WATER_BOARD = 36`, `PRIVATE_ANONYMISED = 2`; `568` `UNKNOWN`).

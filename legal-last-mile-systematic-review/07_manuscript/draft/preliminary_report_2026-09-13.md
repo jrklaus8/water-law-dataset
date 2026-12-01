@@ -1,5 +1,7 @@
 # The Legal Last Mile: Legal and Administrative Barriers to Water and Sanitation Access
 
+> **HISTORICAL SNAPSHOT — SUPERSEDED (`OA-03`, frozen at `2026-09-13` when only `175 / 3,659` full texts had been screened).** Retained solely for provenance transparency. For the completed interim report (`2,277` full texts assessed, `1,072` included studies, `52` effect-size rows, `31` SWiM core studies), read `07_manuscript/draft/executive_summary_report_2026-09-29.md` and `00_admin/CURRENT_FIGURES.md`.
+
 ### Systematic Review Protocol and Interim Descriptive Report
 
 Claudio Klaus

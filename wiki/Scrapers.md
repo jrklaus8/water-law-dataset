@@ -1,6 +1,6 @@
 # Scrapers
 
-All scrapers are in the `scrapers/` directory. They use Python 3.8+ with no external dependencies.
+All scrapers are in the `scrapers/` directory. They use Python 3.10+ with no external dependencies (`scrapers/base.py` provides shared retry/backoff, schema validation, deduplication, and `--dry-run` support).
 
 ---
 
@@ -104,9 +104,9 @@ After scraping, run:
 
 ```bash
 pip install pandas openpyxl          # only needed for merge + charts
-python utils/merge_national.py       # merge all JSON → CSV + XLSX
-python utils/jurimetric_coding.py    # apply 7 jurimetric variables
-python validation/residual_audit.py  # reproduce the v0.3.0 residual audit
+python utils/merge_national.py       # merge all JSON → CSV + XLSX (with v0.3.1 TJSP reconciliation)
+python utils/jurimetric_coding.py    # pure stdlib; applies water-core filter + jurimetric variables
+python validation/residual_audit.py  # reproduce the residual audit
 ```
 
 See [[Jurimetric Coding]] for variable definitions and [[Validation]] for the audit.

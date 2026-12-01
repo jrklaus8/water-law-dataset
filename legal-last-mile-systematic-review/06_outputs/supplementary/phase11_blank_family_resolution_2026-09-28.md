@@ -1,5 +1,7 @@
 # Resolution of the 9 never-evaluated blank-`synthesis_family` rows — 2026-09-28
 
+> **HISTORICAL SNAPSHOT — SUPERSEDED (`OA-04`).** Preserved as the `2026-09-28` Phase 11 provenance record (`62` effect-size rows at that date). Subsequent PI scope rulings (`2026-10-13` to `2026-10-14`) reduced `effect_sizes.csv` to **`52` rows** (`13` Family A, `3` Family B, `15` Family C, `21` reasoned non-fits; e.g., `S435` excluded as `E12` and `S471` reclassified to qualitative-only). See `00_admin/CURRENT_FIGURES.md` and `05_synthesis/quantitative/effect_sizes.csv` for current counts.
+
 Closes the item Phase 11 §6 and §8 explicitly left open: "9 rows carry no family-fit
 discussion at all... this document does not resolve [them]." Phase 11
 (`06_outputs/supplementary/phase11_quantitative_feasibility_judgment.md`) found that 9 of the

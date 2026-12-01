@@ -1,87 +1,42 @@
-# Validation — Residual Audit and Reproducibility Audit (v0.3.0)
+# Validation — Multi-Coder Residual, Precision & Outcome Audits (`v0.3.1`)
 
-This page summarises the validation infrastructure in the [`validation/`](https://github.com/jrklaus8/water-law-dataset/tree/main/validation) folder. Full detail is in [`RESIDUAL_AUDIT.md`](https://github.com/jrklaus8/water-law-dataset/blob/main/validation/RESIDUAL_AUDIT.md).
-
----
-
-## The problem
-
-Under the earlier engine (v0.2.x) most decisions sat in a residual bucket called `other_water`. A reviewer at a socio-legal journal will ask what is inside it, and whether it hides the very connection-refusal or informal-settlement cases that the *Administrative Ghost* thesis says are absent. If it did, the comparative argument would fail.
-
-## The answer in short
-
-Mostly no. The residual was dominated by false positives from a deliberately broad keyword scrape, not by hidden substantive cases.
-
-| Jurisdiction | v0.2.x not water-related | v0.2.x other water | v0.2.x classified | v0.3.0 not water-related | v0.3.0 other water | v0.3.0 classified |
-|---|---|---|---|---|---|---|
-| Brazil | 0 | 4,015 | 7,709 | 38 | 3,769 | 7,917 |
-| Netherlands | 15,589 | 50,883 | 2,182 | 67,665 | 338 | 651 |
-| Canada | 0 | 2,797 | 421 | 0 | 2,797 | 421 |
-| **Total** | **15,589** | **57,695** | **10,312** | **67,703** | **6,904** | **8,989** |
-
-What the v0.3.0 engine does (`utils/jurimetric_coding.py`):
-- **Water-core vocabulary check on every decision.** A decision with no substantive water vocabulary in its title or summary is coded `not_water_related`, not `other_water`. This moved 50,547 decisions out of the old residual and 1,567 out of old substantive categories (for example, "dijk" appearing as a street name).
-- **Three Brazil rescue patterns** recover cases the old regexes missed: tariff disputes (+55), connection refusal (+115) and pipe leak or damage (+151); net 244 decisions rescued from the old residual.
-
-## Is `not_water_related` a clean dustbin?
-
-No, and the audit says so. Some Dutch decisions in that bucket contain real water vocabulary (mainly water-permit and spatial-planning cases); the filter deliberately favours **precision over recall**.
-
-**Gold-standard precision (207 decisions hand-coded by the author, May 2026):**
-
-| Stratum | Stratum precision | Population weight |
-|---|---|---|
-| NL broad water vocabulary | 0.358 | 0.29% |
-| NL *aansluitplicht* | 1.000 | 0.02% |
-| NL plain / no water vocabulary | 1.000 | 99.64% |
-| Brazil | 0.538 | 0.06% |
-| **Population-weighted precision** | **99.79%** | |
-
-About 141 false positives are estimated among the 67,703 `not_water_related` decisions (0.21%); none involve connection refusal or informal settlement.
-
-**The *aansluitplicht* confound.** A search for the Dutch connection-obligation term in the `not_water_related` bucket returns 14 decisions, all electricity or heat-network cases and none about water or sanitation. Dutch water-connection disputes are handled by the Geschillencommissie Energie & Water and the National Ombudsman, outside the courts indexed in Rechtspraak.nl — an affirmative finding consistent with pre-litigation absorption (see `validation/METHODS_NOTE_aansluitplicht.md`).
+This page summarises the validation suite in [`validation/`](https://github.com/jrklaus8/water-law-dataset/tree/main/validation), including [`RESIDUAL_AUDIT.md`](https://github.com/jrklaus8/water-law-dataset/blob/main/validation/RESIDUAL_AUDIT.md), [`V0_3_1_RELEASE_MANIFEST_2026-12-01.md`](https://github.com/jrklaus8/water-law-dataset/blob/main/validation/V0_3_1_RELEASE_MANIFEST_2026-12-01.md), and [`second_coder_protocol.md`](https://github.com/jrklaus8/water-law-dataset/blob/main/validation/second_coder_protocol.md).
 
 ---
 
-## LLM-assisted reproducibility audit (May 2026)
+## 1. Evolution from `v0.2.x` and `v0.3.0` to `v0.3.1`
 
-An independent large-language-model coder applied explicit, documented decision rules to the same 91 decisions, using a three-label scheme (WATER / NOT_WATER / UNCERTAIN). This measures agreement between the keyword engine and an LLM coder; it is a **reproducibility audit, not traditional inter-coder reliability**, and not a human second coder.
+Under `v0.2.x`, 57,695 of 83,596 scraped decisions (69.0%) sat in `other_water`. `v0.3.0` added a global water-core vocabulary filter, and `v0.3.1` removed synthetic `legal_area` leakage (`"Direito à Água / Saneamento"` / `"Water Law"`), excluded pure electricity utility disputes (*energia elétrica*), repaired 1,884 `TJSP` metadata rows, and enriched 549 Canadian citations with full decision texts from `api.a2aj.ca`:
 
-| Specification | N | Cohen's κ | 95% CI | Agreement |
-|---|---|---|---|---|
-| **Documented *mananciais* rule applied** (headline) | 91 | **0.832** | 0.721–0.926 | 90.1% |
-| Binary WATER / NOT_WATER, excluding UNCERTAIN | 59 | **0.932** | 0.830–1.000 | 96.6% |
-| Cases where coder 1 gave a non-UNCERTAIN label | 63 | 0.821 | 0.685–0.938 | 90.5% |
-| Three labels, no rule (pre-calibration baseline) | 91 | 0.568 | 0.440–0.694 | 71.4% |
-
-- **Why the baseline is lower.** 17 of the 26 disagreements concern São Paulo *mananciais* (watershed-protection) cases the author had coded UNCERTAIN because they adjudicate demolition and land-use law, while the LLM coder labelled them WATER because they protect drinking-water sources. The documented rule — *mananciais* protection cases count as water law for Legal Last Mile purposes — resolves a protocol ambiguity rather than masking unreliability.
-- **NOT_WATER precision is 97%** (30 of 31) under every specification, which supports the claim that the filter removes non-water cases correctly.
-- Agreement by stratum (before the rule): Netherlands plain 95.5%, broad water 86.7%, *aansluitplicht* 100%; Brazil 5.0% before the rule and 90.0% after.
-
-**What this does not validate.** It validates the upstream water / not-water filter. It does **not** validate the downstream 21-category governance scheme (tariff dispute, connection refusal, informal settlement and so on); that is future work. A human bilingual (Portuguese and Dutch) second-coder pass over the 207-decision sample is still recommended before submission to a socio-legal journal. Brazilian win/loss outcome coding is AI-assisted, and the Netherlands sub-dataset carries no outcome coding at all.
-
-> **Note on earlier figures.** Earlier documents quote κ = 0.734 for a previous label file. That figure is superseded; the table above reflects the current audit.
+| Jurisdiction | `v0.2.x` `other_water` | `v0.3.0` `not_water_related` | `v0.3.0` `other_water` | `v0.3.1` `not_water_related` | `v0.3.1` `other_water` | `v0.3.1` Substantive |
+|---|---:|---:|---:|---:|---:|---:|
+| Brazil (`11,724`) | 4,015 | 38 | 3,769 | 3,572 | 853 | 7,299 |
+| Netherlands (`68,654`) | 50,883 | 67,665 | 338 | 67,664 | 338 | 652 |
+| Canada (`3,218`) | 2,797 | 0 | 2,797 | 2,957 | 73 | 188 |
+| **Total (`83,596`)** | **57,695 (69.0%)** | **67,703 (81.0%)** | **6,904 (8.3%)** | **74,193 (88.8%)** | **1,264 (1.5%)** | **8,139 (9.7%)** |
 
 ---
 
-## Files in `validation/`
+## 2. Three-Coder `not_water_related` Precision & Reliability (`n = 207`)
 
-| File | Purpose |
-|---|---|
-| `RESIDUAL_AUDIT.md` | Full audit: reconciliation, purity of the not-water bucket, the *aansluitplicht* confound, precision and recall, reproducibility audit |
-| `residual_audit.py` | Reproduces the audit from any coded CSV |
-| `kappa_calculator.py` | Cohen's kappa with bootstrap confidence interval and per-category agreement |
-| `kappa_sensitivity.py` | Reproduces the four specifications in the table above (5,000 bootstrap resamples, seed 42) into `kappa_results.json` |
-| `second_coder_protocol.md` | Second-coder protocol and the gold-standard evaluation |
-| `generate_all_outputs.py` | Regenerates kappa files, the Excel workbook and report data |
-| `kappa_results.json`, `kappa_agreement_detail.csv`, `precision_recall_results.json` | Machine-readable results |
-| `validation_results.xlsx` | Workbook: summary, kappa, agreement detail, precision/recall, governance breakdown |
-| `transformer_classifier.py` | Route A: XLM-RoBERTa fine-tuning to classify the residual |
+Across a 207-decision stratified sample coded independently by the human author, a first LLM coder (Claude), and a blind second LLM coder (Gemini 4 Carbon):
 
-```bash
-export CODED_CSV=data/water_law_global_coded.csv
-python validation/residual_audit.py
-python validation/kappa_calculator.py --coder1 validation/coder1_labels.csv --coder2 validation/coder2_labels.csv
-```
+- **Population-weighted `not_water_related` filter precision:** **99.79%** against the human gold standard (**99.77%** against the blind second-model replication), with zero household connection-refusal or informal-settlement cases lost to the filter.
+- **91-case reproducibility subsample (documented São Paulo *mananciais* rule applied):** Author–Claude agreement **90.1%**, **Cohen's κ = 0.832** (95% CI `0.721–0.926`); binary `WATER`/`NOT_WATER` **κ = 0.932** (`n = 59`, excluding `UNCERTAIN`).
+- **Full 207-case blind second-model replication:** 3-label **κ = 0.836**; binary `WATER`/`NOT_WATER` **κ = 0.873**.
 
-The **systematic review** has its own, separate verification machinery (`verify_repository.py`, a source-verification dossier and human-verification accounting); see [[Systematic Review]].
+---
+
+## 3. Netherlands XML Outcome & Party Validation (`n = 990` Water Cases)
+
+`utils/nl_outcome_coding.py` (with ancillary *schadevergoeding*/*proceskosten* isolation and multi-step *hoger beroep* ordering) and `utils/nl_appellant_coding.py` (separating `WATER_UTILITY` vs. `ENERGY_UTILITY` and coding respondent `verweerder` authorities) were validated against blind LLM review and run across all **990** genuine Dutch water decisions (`validation/nl_outcomes/`):
+
+- **Blind concordance:** **κ = 0.702** (`n = 166`) on 9-class administrative outcomes; **κ = 0.741** (`n = 140`) on appellant party classes.
+- **Complete `v0.3.1` coverage:** `990 / 990` XML records retrieved (`0` fetch failures; `845` merits-decided challenges: `184 WIN`, `21 PARTIAL`, `640 LOSS` = **24.3%** upheld/partial, 95% Wilson CI `21.5%–27.3%`). Blind human check sheets (`manual_check_sample_BLIND.csv`, `manual_check_appellant_BLIND.csv`) remain open for human verification.
+
+---
+
+## 4. Brazilian Appellate Disposition & Canadian A2AJ Benchmarks
+
+- **Brazil (`validation/brazil_outcomes/disposition_audit.py`):** After repairing negated *não provido* and cross-appeal patterns across `unclear` Brazilian summaries, appellate affirmances (`DESPROVIDO`, **2,477**, 71.9% of recognized dispositions) outnumber reversals (`PROVIDO`, **663**, 19.2%) nearly 4-to-1.
+- **Canada (`api.a2aj.ca`):** Blind full-text coding of 150 Canadian citations demonstrated substantial undercounting under title-only metadata; applying A2AJ full texts across all **549** resolvable federal/appellate rows in `v0.3.1` expanded confirmed Canadian water cases from 163 to **261** and `indigenous_water` cases from 1 to **34**.

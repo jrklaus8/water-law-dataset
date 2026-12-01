@@ -8,10 +8,8 @@ see the issue tracker or open a pull request.
 
 ## Priority 1 — Outcome Coding for the Netherlands Sub-Dataset
 
-> **Status update (2026-11-26): first pass done on 3,682 decisions, not yet human-validated.** See `validation/nl_outcomes/README.md`.
-> The recipe below contains two defects (the `<section role>` lookup does not match the XML, and the regex mislabels
-> "hoger beroep gegrond ... beroep ongegrond" as WIN). `utils/nl_outcome_coding.py` supersedes it. The 48,000 remaining
-> `other_water` rows, appellant identity coding and the human check are still open.
+> **Status update (2026-12-01, v0.3.1): COMPLETED across 100% (`990 / 990`) of genuine Dutch water-governance decisions (machine-coded; human check sheet ready).** See [`validation/nl_outcomes/README.md`](validation/nl_outcomes/README.md) and [`validation/V0_3_1_RELEASE_MANIFEST_2026-12-01.md`](validation/V0_3_1_RELEASE_MANIFEST_2026-12-01.md).
+> In `v0.3.1`, full XML was retrieved from `data.rechtspraak.nl` for all `990` water-relevant Dutch decisions (`0` fetch failures; `67,664` non-water false positives excluded by the validated water-core filter), and `nl_outcome`, `nl_appellant_type`, and `nl_respondent_type` were coded into `water_law_global_coded_v0.3.1.csv` via `utils/nl_outcome_coding.py` and `utils/nl_appellant_coding.py` (`24.3%` upheld/partial across `845` merits-decided challenges). Note: the original illustrative recipe below had two defects (`<section role>` XML lookup and multi-step `hoger beroep` ordering) that `utils/nl_outcome_coding.py` fixes; only human completion of the blind check sheets in `validation/nl_outcomes/` remains open.
 
 ### The Gap
 
