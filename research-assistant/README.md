@@ -18,13 +18,13 @@ Ask plain-language research questions and get evidence-grounded answers about:
 
 ## The Dataset
 
-**Global Water Law Dataset** — 83,596 court decisions, 1997–2026
+**Global Water Law Dataset (`v0.3.1`)** — 83,596 scraped court decisions (**9,403** genuine water-governance decisions), 1997–2026
 
-| Country | Cases | Top Category |
+| Country | Scraped / Water-Relevant | Top Water Category (`v0.3.1`) |
 |---|---|---|
-| Brazil | 11,724 | Tariff disputes (48.52%) |
-| Netherlands | 68,654 | Flood protection & waterboard governance |
-| Canada | 3,218 | Fisheries & riparian disputes |
+| Brazil | 11,724 / 8,152 | Tariff disputes (66.5% of water; 46.3% raw) |
+| Netherlands | 68,654 / 990 | Flood protection (21.4%), spatial planning & waterboard governance |
+| Canada | 3,218 / 261 | Sanitation/sewage, riparian, irrigation & Indigenous water (34 cases) |
 
 Dataset: [github.com/jrklaus8/water-law-dataset](https://github.com/jrklaus8/water-law-dataset)  
 DOI: [10.5281/zenodo.19836413](https://doi.org/10.5281/zenodo.19836413)

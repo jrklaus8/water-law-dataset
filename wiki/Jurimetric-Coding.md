@@ -29,10 +29,10 @@ The dataset includes **11 jurimetric variables** (plus 13 standardized metadata 
 | Residual & filter | `other_water` (**1,264 decisions = 1.51%**, down from 69.0% in v0.2.x), `not_water_related` (**74,193 decisions = 88.75%**) |
 
 ### 4. `win_loss` — Summary-level litigation outcome *(Brazil)*
-- `user_wins`: **1,329** (34.0% of 3,907 coded outcomes)
-- `utility_wins`: **1,122** (28.7%)
-- `mixed`: **1,456** (37.3%)
-- `unclear`: **7,817** (especially administrative docket headers in TJDFT; a tail-disposition appellate parser in `validation/brazil_outcomes/` confirms 71.9% affirmances `DESPROVIDO` vs. 19.2% reversals `PROVIDO`).
+- `user_wins`: **1,512** (37.5% of 4,033 coded outcomes, after repairing F-08/F-09 `indevido` vs. `devido` patterns)
+- `utility_wins`: **1,132** (28.1%)
+- `mixed`: **1,389** (34.4%)
+- `unclear`: **7,691** (especially administrative docket headers in TJDFT; a tail-disposition appellate parser in `validation/brazil_outcomes/` confirms 71.9% affirmances `DESPROVIDO` vs. 19.2% reversals `PROVIDO`).
 
 ### 5. `mp_involvement` — Ministério Público *(Brazil)*
 Public-interest participation by the Ministério Público or *ação civil pública* in water-relevant cases: **240 cases** (2.9% of Brazilian water decisions).

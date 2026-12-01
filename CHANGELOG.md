@@ -4,6 +4,22 @@ All notable changes to the repository root (the court-decision dataset tools and
 
 The format follows [Keep a Changelog](https://keepachangelog.com/); versions follow the numbers in `pyproject.toml` and `CITATION.cff`. History before version 0.3.0 is **not reconstructed here**: it is in Git history and in the version list of the Zenodo record `10.5281/zenodo.19836413`. No entry below was written from memory.
 
+## [0.3.1] — 2026-12-01
+
+### Added
+- **24-column `v0.3.1` coded dataset (`water_law_global_coded_v0.3.1.csv`, SHA-256 `e12bb28c48d8ec2ebcc19ba88ea7654136d41fe4c67df371985175e11366e5d5`):** Adds `post_marco_legal` (Brazil 15 July 2020 *Lei* 14.026/2020 split), `nl_outcome`, `nl_appellant_type`, and `nl_respondent_type` across **100% (`990 / 990`)** of genuine Dutch water-governance decisions (`0` fetch failures; `24.3%` upheld/partial across `845` merits-decided challenges). Summary tables archived in `validation/nl_outcomes/nl_v031_990_*.csv` and `validation/V0_3_1_RELEASE_MANIFEST_2026-12-01.md`.
+- **Pre/post-*Marco Legal do Saneamento* empirical analysis (`utils/post_marco_legal_analysis.py`):** Refactored to pure Python standard library and executed across `5,194` dated water-relevant Brazilian decisions (`2,292` pre-reform vs. `2,902` post-reform; `validation/brazil_outcomes/POST_MARCO_LEGAL_ANALYSIS_2026-12-01.md`).
+- **Canadian `A2AJ` full-text enrichment:** Enriches `549` federal, appellate, and superior court citations via `api.a2aj.ca`, recovering `261` confirmed Canadian water decisions and `34` `indigenous_water` decisions (up from `1` under title-only matching).
+- **Shared scraper infrastructure & Schema.org identity layer:** Adds `scrapers/base.py` (`BaseScraper`, retry/backoff, `RecordSchema`, atomic JSON writes, `--dry-run`), refactors `scrapers/brazil/tjsc_scraper.py`, adds `identity/entity.json` + `utils/entity_identity.py` (Schema.org JSON-LD graph in `docs/index.html`), and expands the stdlib offline test suite to **116 passing tests (`0` expected failures)**.
+
+### Changed & Fixed
+- **Audit findings `F-01`, `F-02`, `F-03`, `F-08`, `F-09`, `F-17` resolved:**
+  - `F-08` & `F-09` (`utils/jurimetric_coding.py`): Fixed truncated `indevid\b` / `ileg[ií]t\b` stems, anchored `\bdevid[oa]s?\b` and `\bleg[ií]tim[oa]s?\b` with negative lookbehinds so `corte indevido` and `suspensão indevida` no longer match utility-win patterns, and fixed `caebs -> caesb` (`536` Brazilian rows corrected: `user_wins = 1,512` [`37.5%`], `utility_wins = 1,132` [`28.1%`], `mixed = 1,389` [`34.4%`]).
+  - `F-01`, `F-02`, `F-03`: Restored verified default TLS contexts across all scrapers, replaced browser-spoofing and placeholder-email `User-Agent` headers with transparent project identification, and replaced hardcoded `C:\Users\...` fallback paths with `./data` (`OUTPUT_DIR` / `DATA_DIR`).
+  - `F-17`: Removed AI tools from `authors:` in `CITATION.cff` per COPE/ICMJE standards (retaining Claudio Klaus with ORCID and Erasmus School of Law affiliation).
+- **Dataset & coding hygiene repairs:** Repaired `1,884` `TJSP` rows with blank `tribunal` in `utils/merge_national.py`, excluded synthetic `legal_area` labels and pure electricity utility disputes (*energia elétrica*) from `utils/jurimetric_coding.py` (reducing genuine `other_water` from `69.0%` in `v0.2.x` to `1.5%`, `1,264` rows), fixed negated *não provido* inversion in `validation/brazil_outcomes/disposition_audit.py`, and fixed ancillary *schadevergoeding* rejections in `utils/nl_outcome_coding.py`.
+- **Documentation, dashboard & preprint sync:** Updated `arxiv/main.tex`, `docs/index.html`, `README.md`, `FUTURE_WORK.md`, and all `wiki/*.md` pages to `v0.3.1`.
+
 ## [Unreleased] — 2026-11-27, appellant identity, relevance test, data-quality checks
 
 ### Added

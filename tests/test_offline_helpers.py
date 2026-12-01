@@ -171,17 +171,14 @@ class TestJurimetricCoding(unittest.TestCase):
         t = 'suspensão do fornecimento de água por débito'
         self.assertEqual([self.ns['code_governance'](t) for _ in range(3)], [self.ns['code_governance'](t)] * 3)
 
-    # ---- known defects awaiting the researcher's ruling (audit findings F-07, F-08) ------------------------------------------------------------
-    # The win/loss patterns contain truncated stems followed by \b, and "devido" matches inside "indevido", so some "improper" phrases are coded
-    # in the wrong direction. These tests state the behaviour the researcher would presumably want; they are expected to FAIL today. When the
-    # patterns are corrected (a change that alters results and needs approval) they will start to pass and the markers must be removed.
-    @unittest.expectedFailure
+    # ---- audit findings F-08 and F-09 fixed in v0.3.1 --------------------------------------------------------------------------------------------
     def test_improper_disconnection_should_favour_the_user(self):
         self.assertEqual(self.ns['code_win_loss']('corte indevido do fornecimento de água', 'Brazil'), 'user_wins')
+        self.assertEqual(self.ns['code_win_loss']('corte ilegítimo do fornecimento de água', 'Brazil'), 'user_wins')
 
-    @unittest.expectedFailure
     def test_improper_suspension_should_favour_the_user(self):
         self.assertEqual(self.ns['code_win_loss']('suspensão indevida do fornecimento de água', 'Brazil'), 'user_wins')
+        self.assertEqual(self.ns['code_win_loss']('caesb condenada a restabelecer água', 'Brazil'), 'user_wins')
 
 
 if __name__ == '__main__':

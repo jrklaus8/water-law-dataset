@@ -95,7 +95,9 @@ LABELS = {
     35:  ("WATER",      "Coordinated permits for Geertjesgolf including explicit Waterwet vergunning"),
 }
 
-with open(r"C:\Users\junio\Documents\water-law-dataset\validation\coder2_labels_template.csv",
+_VAL_DIR = Path(__file__).resolve().parent
+
+with open(_VAL_DIR / "coder2_labels_template.csv",
           encoding="utf-8-sig") as f:
     rows = list(csv.DictReader(f))
 
@@ -117,7 +119,7 @@ print("Label distribution:", dict(dist))
 
 # Write full annotated file (preserves all columns + notes)
 fieldnames = list(rows[0].keys())
-with open(r"C:\Users\junio\Documents\water-law-dataset\validation\coder2_labels_full.csv",
+with open(_VAL_DIR / "coder2_labels_full.csv",
           "w", newline="", encoding="utf-8") as f:
     writer = csv.DictWriter(f, fieldnames=fieldnames)
     writer.writeheader()
@@ -125,7 +127,7 @@ with open(r"C:\Users\junio\Documents\water-law-dataset\validation\coder2_labels_
 print("Written: validation/coder2_labels_full.csv")
 
 # Write slim file for kappa_calculator.py (case_id, label)
-with open(r"C:\Users\junio\Documents\water-law-dataset\validation\coder2_labels.csv",
+with open(_VAL_DIR / "coder2_labels.csv",
           "w", newline="", encoding="utf-8") as f:
     writer = csv.writer(f)
     writer.writerow(["case_id", "label"])

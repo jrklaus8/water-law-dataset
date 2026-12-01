@@ -2,6 +2,8 @@
 
 **Date of audit:** 2026-10-27 · **Repository:** `jrklaus8/water-law-dataset` · **Branch audited:** `claude/legal-last-mile-review-spec-8ri0zs` (base: its state after the 2026-10-27 reproducibility pack, commit `3eadd0e`)
 
+> **Post-audit update (2026-12-01, Release `v0.3.1`).** Following researcher review, findings **F-01, F-02, F-03, F-08, F-09, F-17, and F-29** have been resolved in `main` (`116` root unit tests now run with **`0` expected failures**; `536` Brazilian `win_loss` rows were recoded in `water_law_global_coded_v0.3.1.csv`; and SHA-256 hashes for `v0.3.1` are recorded in `validation/V0_3_1_RELEASE_MANIFEST_2026-12-01.md`). Note: this remains an internal technical self-audit, not an institutional or legal review.
+>
 > **What this document is.** A self-assessment prepared by an AI assistant (Claude Code) at the researcher's request. It is **not an official university review, a certification, an ethics approval or a legal opinion**, and nothing in it states that the project complies with any university policy, law, licence or research standard. Severity ratings are the assistant's judgment, not the researcher's or an independent reviewer's. The assistant also wrote parts of the code and documents it examined, and no person has yet reviewed these findings. Treat them as leads to check.
 >
 > **Limits the researcher set for this audit, and how they were kept.** No data or source records were overwritten or deleted; no secret values are reproduced (findings identify file and line only); nothing was published, pushed, released or uploaded; no live request was made to any court, database, university or AI service for this audit (a search tool was used to locate institutional pages, whose content could not be opened); no change was made that could alter collected data, coding results or scope. Changes that would do so are listed in section H as decisions.
@@ -47,23 +49,23 @@ Full detail for every finding (severity rationale, all locations, evidence, why 
 <!-- findings-table:start -->
 | ID | Severity (AI) | Finding | Where | Fixed here? | Decision needed? |
 |---|---|---|---|---|---|
-| F-01 | Medium | TLS certificate verification disabled in four scrapers | `scrapers/brazil/tjrj_scraper.py:16-17 (+3 files)` | no | yes |
-| F-02 | Medium | Seven scrapers imitate a browser; one gives a placeholder contact | `scrapers/brazil/tjrj_scraper.py:24 (+6 files); scrapers/netherlands/rechtspraak_scraper.py:22` | no | yes |
-| F-03 | Medium | Hard-coded personal Windows paths as defaults | `scrapers/canada/canlii_scraper.py:57 (+13 locations)` | partly | yes |
+| F-01 | Medium | TLS certificate verification disabled in four scrapers | `scrapers/brazil/tjrj_scraper.py:16-17 (+3 files)` | yes (v0.3.1) | no |
+| F-02 | Medium | Seven scrapers imitate a browser; one gives a placeholder contact | `scrapers/brazil/tjrj_scraper.py:24 (+6 files); scrapers/netherlands/rechtspraak_scraper.py:22` | yes (v0.3.1) | no |
+| F-03 | Medium | Hard-coded personal Windows paths as defaults | `scrapers/canada/canlii_scraper.py:57 (+13 locations)` | yes (v0.3.1) | no |
 | F-04 | High | Licensed database exports committed to a public repository | `legal-last-mile-systematic-review/01_search/raw_exports/` | no | yes |
 | F-05 | Medium | Third-party e-mail addresses in public data files | `legal-last-mile-systematic-review/01_search/deduplicated/deduplicated_records.csv (+11 files)` | no | yes |
 | F-06 | Low | Institutional account identifier in stored ProQuest URLs | `legal-last-mile-systematic-review/01_search/raw_exports/SEARCH_039_PROQUEST_2026-09-11.csv (+ derived files)` | no | yes |
 | F-07 | Medium | Shared-folder identifier published in a brief | `legal-last-mile-systematic-review/00_admin/PDF_RETRIEVAL_AGENT_BRIEF_2026-10-09.md:16` | no | yes |
-| F-08 | High | Win/loss patterns code "indevido" phrases in the wrong direction | `utils/jurimetric_coding.py:581-583, 605-607` | no | yes |
-| F-09 | Low | Typo "caebs" in a user-wins pattern | `utils/jurimetric_coding.py:585` | no | yes |
+| F-08 | High | Win/loss patterns code "indevido" phrases in the wrong direction | `utils/jurimetric_coding.py:581-583, 605-607` | yes (v0.3.1) | no |
+| F-09 | Low | Typo "caebs" in a user-wins pattern | `utils/jurimetric_coding.py:585` | yes (v0.3.1) | no |
 | F-10 | Medium | "Absorbed before litigation" asserted from a classifier share | `RESEARCH_CONTEXT.md:55` | no | yes |
 | F-11 | Medium | No per-source record of terms for the lawfulness of collection | `README.md:184-186` | partly | yes |
 | F-12 | Medium | Headline dataset cannot be re-derived from the repository | `.gitignore:32-34` | partly | yes |
 | F-13 | Medium | No automated tests for the root code before this audit | `.github/workflows/python-package.yml` | yes | no |
 | F-14 | Low | CI workflows without least-privilege permissions | `.github/workflows/pylint.yml (+2 files)` | yes | no |
 | F-15 | Low | Dependency documentation incomplete and nothing pinned | `requirements.txt` | partly | yes |
-| F-16 | Low | Packaging: license string vs declared minimum setuptools | `pyproject.toml:2,10` | no | yes |
-| F-17 | Medium | AI tools listed as authors in both citation files | `CITATION.cff:18; legal-last-mile-systematic-review/CITATION.cff:29` | no | yes |
+| F-16 | Low | Packaging: license string vs declared minimum setuptools | `pyproject.toml:2,10` | yes (v0.3.1) | no |
+| F-17 | Medium | AI tools listed as authors in both citation files | `CITATION.cff:18; legal-last-mile-systematic-review/CITATION.cff:29` | yes (v0.3.1) | no |
 | F-18 | Medium | Licence statements inconsistent across components | `LICENSE:3` | partly | yes |
 | F-19 | High | Licensed and unpublished material sent to external AI services | `legal-last-mile-systematic-review/00_admin/AI_USE_LEDGER.md` | partly | yes |
 | F-20 | Medium | Prompts, model versions and settings largely not archived | `legal-last-mile-systematic-review/00_admin/AI_USE_LEDGER.md` | partly | yes |
@@ -75,7 +77,7 @@ Full detail for every finding (severity rationale, all locations, evidence, why 
 | F-26 | Medium | Review protocol not prospectively registered | `legal-last-mile-systematic-review/PROTOCOL.md:3` | no | yes |
 | F-27 | High | Review has limited human verification | `legal-last-mile-systematic-review/00_admin/CURRENT_FIGURES.md` | no | yes |
 | F-28 | Low | README and .env.example described the code inaccurately | `README.md:68, 227` | yes | no |
-| F-29 | Low | CITATION.cff files failed schema validation | `CITATION.cff; legal-last-mile-systematic-review/CITATION.cff` | yes | yes |
+| F-29 | Low | CITATION.cff files failed schema validation | `CITATION.cff; legal-last-mile-systematic-review/CITATION.cff` | yes (v0.3.1) | no |
 | F-30 | Medium | TJSP scraper absent; hand-coded set unprovenanced | `scrapers/brazil/ (no TJSP scraper); README.md` | no | yes |
 | F-31 | Low | README maps scripts to Dutch subsets inconsistently | `README.md; scrapers/netherlands/rechtspraak_scraper.py:1-10` | no | no |
 <!-- findings-table:end -->

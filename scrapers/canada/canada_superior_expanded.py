@@ -29,7 +29,7 @@ DATE_FROM = '2016-01-01'
 DATE_TO   = '2026-12-31'
 PAGE_SIZE = 10_000
 MIN_SLEEP = 0.65
-DL        = Path(os.environ.get('OUTPUT_DIR', r'C:\Users\junio\Downloads'))
+DL        = Path(os.environ.get('OUTPUT_DIR', './data'))
 OUT       = DL / 'canada_superior_expanded_2016_2026.json'
 
 HDRS = {

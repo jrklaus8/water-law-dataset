@@ -12,7 +12,7 @@ BASE = 'https://jurisprudencia.tjrr.jus.br/'
 OUT = os.path.join(os.getenv('OUTPUT_DIR', '.'), 'tjrr_cases_2016_2026.json')
 
 HDRS = {
-    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+    'User-Agent': 'research/water-law-dataset (academic use; github.com/jrklaus8/water-law-dataset)',
     'Accept': 'text/html,application/xhtml+xml',
     'Accept-Language': 'pt-BR,pt;q=0.9',
 }

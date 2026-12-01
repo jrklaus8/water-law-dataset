@@ -12,7 +12,7 @@ from pathlib import Path
 from collections import Counter, defaultdict
 sys.stdout.reconfigure(encoding='utf-8')
 
-DL  = Path(os.environ.get('DATA_DIR', r'C:\Users\junio\Downloads'))
+DL  = Path(os.environ.get('DATA_DIR', './data'))
 OUT_CSV  = DL / 'water_law_global.csv'
 OUT_XLSX = DL / 'water_law_global.xlsx'
 

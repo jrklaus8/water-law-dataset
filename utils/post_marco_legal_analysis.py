@@ -1,152 +1,169 @@
+#!/usr/bin/env python3
 """
 post_marco_legal_analysis.py
 ============================
-Closes the "What's Left" step of Priority 6 in FUTURE_WORK.md: now that
-`utils/jurimetric_coding.py` populates a `post_marco_legal` column (1 = decided
-on/after 15 Jul 2020, the date Lei 14.026/2020 — the Marco Legal do Saneamento
-Básico — was sanctioned; 0 = before; None = non-Brazilian or unparseable date),
-this script runs the cross-tabulation the flag exists to enable.
-
-Lei 14.026/2020 restructured the eligibility landscape: pre-reform decisions
-sit under the old CESB-obligation framework, post-reform decisions sit under
-the new ANA rulemaking authority and the privatization framework. If
-post-reform `connection_refusal` / `informal_settlement` rates are flat or
-higher than pre-reform rates, that is direct empirical evidence for the
-gatekeeper thesis — the reform was explicitly meant to drive *universalização*.
+Pure Python standard-library implementation of the Priority 6 Marco Legal do
+Saneamento (Lei 14.026/2020, sanctioned 15 July 2020) pre/post cross-tabulation.
 
 Usage:
   export DATA_DIR=./data
-  python utils/post_marco_legal_analysis.py
-
-Requires `water_law_global_coded.csv` with `post_marco_legal` and
-`governance_cat` columns populated (i.e. jurimetric_coding.py has been re-run
-since the post_marco_legal flag was added).
+  python utils/post_marco_legal_analysis.py [--input data/water_law_global_coded_v0.3.1.csv] [--out-csv OUT.csv]
 """
-import os, sys
+import argparse
+import csv
+import math
+import os
+import sys
+from collections import Counter, defaultdict
 from pathlib import Path
-sys.stdout.reconfigure(encoding='utf-8')
 
-try:
-    import pandas as pd
-except ImportError:
-    raise SystemExit('pip install pandas')
+csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 
-DL  = Path(os.getenv('DATA_DIR', '.'))
-CSV = DL / 'water_law_global_coded.csv'
-
-# Categories most directly relevant to the gatekeeper / universalização thesis
-FOCUS_CATS = ['connection_refusal', 'informal_settlement', 'tariff_dispute',
-              'sanitation_sewage', 'water_infrastructure_contract']
-
-
-def load_brazil_rows():
-    if not CSV.exists():
-        raise SystemExit(f'Not found: {CSV}\n'
-                         f'Set DATA_DIR, or run merge_national.py + jurimetric_coding.py first.')
-    df = pd.read_csv(CSV, low_memory=False, encoding='utf-8-sig')
-    if 'post_marco_legal' not in df.columns:
-        raise SystemExit(
-            "Column 'post_marco_legal' not found — re-run utils/jurimetric_coding.py "
-            "(it now populates this column; see Priority 6 in FUTURE_WORK.md)."
-        )
-    if 'governance_cat' not in df.columns:
-        raise SystemExit("Column 'governance_cat' not found — run jurimetric_coding.py first.")
-
-    country_col = 'country' if 'country' in df.columns else 'pais'
-    br = df[df[country_col].astype(str).isin(['Brazil', 'BR'])].copy()
-    br = br.dropna(subset=['post_marco_legal'])
-    br['post_marco_legal'] = br['post_marco_legal'].astype(int)
-    return br
+FOCUS_CATS = [
+    'tariff_dispute',
+    'connection_refusal',
+    'other_water',
+    'sanitation_sewage',
+    'pipe_leak_damage',
+    'water_infrastructure_contract',
+    'water_quality',
+    'informal_settlement',
+]
 
 
-def cross_tab(br):
-    """governance_cat distribution, split pre/post Marco Legal, as proportions."""
-    xt = (
-        br.groupby('post_marco_legal')['governance_cat']
-          .value_counts(normalize=True)
-          .unstack(fill_value=0)
-    )
-    xt.index = xt.index.map({0: 'pre_marco_legal (< 2020-07-15)',
-                             1: 'post_marco_legal (>= 2020-07-15)'})
-    return xt
+def wilson_ci(k, n, z=1.959963984540054):
+    if n == 0:
+        return (0.0, 0.0)
+    p = k / n
+    denom = 1.0 + z * z / n
+    center = (p + z * z / (2.0 * n)) / denom
+    half = (z * math.sqrt((p * (1.0 - p) + z * z / (4.0 * n)) / n)) / denom
+    return (max(0.0, center - half), min(1.0, center + half))
 
 
-def category_shift(xt):
-    """Percentage-point shift for each focus category, post minus pre."""
+def default_csv_path():
+    coded_env = os.getenv('CODED_CSV', '').strip()
+    if coded_env:
+        return Path(coded_env)
+    dl = Path(os.getenv('DATA_DIR', './data'))
+    v031 = dl / 'water_law_global_coded_v0.3.1.csv'
+    if v031.exists():
+        return v031
+    return dl / 'water_law_global_coded.csv'
+
+
+def analyze(csv_path):
+    pre_all, post_all = [], []
+    pre_water, post_water = [], []
+    missing_date = 0
+    with Path(csv_path).open('r', encoding='utf-8-sig', errors='replace', newline='') as f:
+        for row in csv.DictReader(f):
+            country = str(row.get('country') or row.get('pais') or '').strip()
+            if country not in ('Brazil', 'BR'):
+                continue
+            pml = str(row.get('post_marco_legal') or '').strip()
+            if pml not in ('0', '1'):
+                missing_date += 1
+                continue
+            is_post = pml == '1'
+            (post_all if is_post else pre_all).append(row)
+            if row.get('governance_cat') != 'not_water_related':
+                (post_water if is_post else pre_water).append(row)
+    return {
+        'pre_all': pre_all,
+        'post_all': post_all,
+        'pre_water': pre_water,
+        'post_water': post_water,
+        'missing_date': missing_date,
+    }
+
+
+def build_summary_rows(res):
+    pre_w = res['pre_water']
+    post_w = res['post_water']
+    n_pre = len(pre_w)
+    n_post = len(post_w)
+    c_pre = Counter(r['governance_cat'] for r in pre_w)
+    c_post = Counter(r['governance_cat'] for r in post_w)
+
     rows = []
     for cat in FOCUS_CATS:
-        if cat not in xt.columns:
-            continue
-        pre  = xt.loc['pre_marco_legal (< 2020-07-15)', cat]
-        post = xt.loc['post_marco_legal (>= 2020-07-15)', cat]
-        rows.append((cat, pre, post, post - pre))
-    return pd.DataFrame(rows, columns=['governance_cat', 'pre_share', 'post_share', 'pp_shift'])
+        k_pre = c_pre[cat]
+        k_post = c_post[cat]
+        p_pre = (100.0 * k_pre / n_pre) if n_pre else 0.0
+        p_post = (100.0 * k_post / n_post) if n_post else 0.0
+        shift = p_post - p_pre
+
+        # User win rate among decided rows in this category
+        pre_dec = [r for r in pre_w if r['governance_cat'] == cat and r.get('win_loss') in ('user_wins', 'utility_wins', 'mixed')]
+        post_dec = [r for r in post_w if r['governance_cat'] == cat and r.get('win_loss') in ('user_wins', 'utility_wins', 'mixed')]
+        pre_uw = sum(1 for r in pre_dec if r.get('win_loss') == 'user_wins')
+        post_uw = sum(1 for r in post_dec if r.get('win_loss') == 'user_wins')
+        uw_pre_pct = (100.0 * pre_uw / len(pre_dec)) if pre_dec else None
+        uw_post_pct = (100.0 * post_uw / len(post_dec)) if post_dec else None
+
+        rows.append({
+            'governance_cat': cat,
+            'pre_n': k_pre,
+            'pre_share_water_pct': round(p_pre, 2),
+            'post_n': k_post,
+            'post_share_water_pct': round(p_post, 2),
+            'pp_shift': round(shift, 2),
+            'pre_coded_outcomes': len(pre_dec),
+            'pre_user_wins': pre_uw,
+            'pre_user_win_pct': '' if uw_pre_pct is None else round(uw_pre_pct, 1),
+            'post_coded_outcomes': len(post_dec),
+            'post_user_wins': post_uw,
+            'post_user_win_pct': '' if uw_post_pct is None else round(uw_post_pct, 1),
+        })
+    return rows
 
 
-def win_loss_shift(br):
-    """If win_loss is coded, compare user_wins rate pre/post for connection_refusal
-    and informal_settlement — the categories Priority 6 flags as 'critical rows'."""
-    if 'win_loss' not in br.columns:
-        return None
-    sub = br[br['governance_cat'].isin(['connection_refusal', 'informal_settlement'])]
-    sub = sub[sub['win_loss'].isin(['user_wins', 'utility_wins', 'mixed'])]
-    if sub.empty:
-        return None
-    rate = (
-        sub.groupby(['governance_cat', 'post_marco_legal'])['win_loss']
-           .apply(lambda s: (s == 'user_wins').mean())
-           .unstack(fill_value=float('nan'))
-    )
-    rate.columns = ['pre_marco_legal_user_win_rate', 'post_marco_legal_user_win_rate'][:len(rate.columns)]
-    return rate
+def main(argv=None):
+    ap = argparse.ArgumentParser(description='Pre/post Marco Legal do Saneamento (Lei 14.026/2020) analysis.')
+    ap.add_argument('--input', type=Path, default=default_csv_path())
+    ap.add_argument('--out-csv', type=Path, default=None)
+    args = ap.parse_args(argv)
 
+    if not args.input.exists():
+        raise SystemExit(f'Not found: {args.input}\nPass --input PATH or set DATA_DIR / CODED_CSV.')
 
-def main():
-    print('Loading dataset...')
-    br = load_brazil_rows()
-    n_pre  = int((br['post_marco_legal'] == 0).sum())
-    n_post = int((br['post_marco_legal'] == 1).sum())
-    print(f'  {len(br):,} Brazilian rows with a parseable decision date')
-    print(f'  pre-Marco Legal  (< 2020-07-15): {n_pre:,}')
-    print(f'  post-Marco Legal (>= 2020-07-15): {n_post:,}')
+    res = analyze(args.input)
+    n_pre_all, n_post_all = len(res['pre_all']), len(res['post_all'])
+    n_pre_w, n_post_w = len(res['pre_water']), len(res['post_water'])
 
-    if n_pre == 0 or n_post == 0:
-        print('\nOnly one side of the Marco Legal split is populated — '
-              'cross-tabulation needs both pre- and post-reform decisions. '
-              'No further analysis possible with the current data.')
-        return
+    print(f'Loaded Brazil decisions from {args.input}:')
+    print(f'  Dated rows: {n_pre_all + n_post_all:,} (pre-2020-07-15: {n_pre_all:,}; post-2020-07-15: {n_post_all:,}; missing date: {res["missing_date"]:,})')
+    print(f'  Water-relevant dated rows: {n_pre_w + n_post_w:,} (pre: {n_pre_w:,}; post: {n_post_w:,})')
 
-    print('\n' + '=' * 78)
-    print('Governance-category distribution: pre vs. post Marco Legal do Saneamento')
-    print('=' * 78)
-    xt = cross_tab(br)
-    with pd.option_context('display.float_format', '{:.3f}'.format,
-                           'display.width', 160, 'display.max_columns', None):
-        print(xt[[c for c in FOCUS_CATS if c in xt.columns]])
+    if n_pre_w == 0 or n_post_w == 0:
+        print('Only one side of the Marco Legal split is populated; skipping shift table.')
+        return 0
 
-    print('\n' + '=' * 78)
-    print('Percentage-point shift (post minus pre) — focus categories')
-    print('=' * 78)
-    shift = category_shift(xt)
-    for _, row in shift.iterrows():
-        direction = 'UP' if row['pp_shift'] > 0 else ('DOWN' if row['pp_shift'] < 0 else 'flat')
-        print(f"  {row['governance_cat']:28s} "
-              f"{row['pre_share']*100:5.1f}% -> {row['post_share']*100:5.1f}%  "
-              f"({row['pp_shift']*100:+.1f} pp, {direction})")
-    print('\n  Reading guide: a flat-or-rising connection_refusal / informal_settlement')
-    print('  share after 2020-07-15 supports the gatekeeper thesis (the reform did not')
-    print('  reduce the litigated-access gap); a sharp drop would cut against it.')
+    summary_rows = build_summary_rows(res)
+    print('\n' + '=' * 86)
+    print('Share of Water-Relevant Brazilian Litigation: Pre vs. Post Lei 14.026/2020 (15 Jul 2020)')
+    print('=' * 86)
+    for r in summary_rows:
+        uw_str = ''
+        if r['pre_user_win_pct'] != '' and r['post_user_win_pct'] != '':
+            uw_str = f" | user_wins: {r['pre_user_win_pct']}% -> {r['post_user_win_pct']}%"
+        print(
+            f"  {r['governance_cat']:30s} "
+            f"{r['pre_n']:4d} ({r['pre_share_water_pct']:5.2f}%) -> "
+            f"{r['post_n']:4d} ({r['post_share_water_pct']:5.2f}%)  "
+            f"[{r['pp_shift']:+5.2f} pp]{uw_str}"
+        )
 
-    wl = win_loss_shift(br)
-    if wl is not None:
-        print('\n' + '=' * 78)
-        print('User win-rate, pre vs. post Marco Legal — critical rows per FUTURE_WORK.md')
-        print('=' * 78)
-        with pd.option_context('display.float_format', '{:.3f}'.format):
-            print(wl)
-    else:
-        print('\n(win_loss column not present/codeable — skipping win-rate comparison)')
+    if args.out_csv:
+        args.out_csv.parent.mkdir(parents=True, exist_ok=True)
+        with args.out_csv.open('w', encoding='utf-8', newline='\n') as fout:
+            w = csv.DictWriter(fout, fieldnames=list(summary_rows[0].keys()))
+            w.writeheader()
+            w.writerows(summary_rows)
+        print(f'\nWrote summary table: {args.out_csv}')
+    return 0
 
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit(main())

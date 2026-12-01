@@ -581,11 +581,11 @@ WIN_USER_T1 = [
     r'\brestabelec\w+.*?fornecimento\b', r'\brestabelec\w+.*?[aáàâã]gua\b',
     r'\bfornecimento.*?restabelecid\w+\b',
     # Illegal / improper disconnection confirmed as such
-    r'\bcorte.*?indevid\b', r'\bcorte.*?ileg[ií]t\b',
-    r'\bsuspens[aã]o.*?indevida\b', r'\bsuspens[aã]o.*?ileg[ií]tima\b',
-    r'\binterrup[çc][aã]o.*?indevida\b', r'\bdesligamento.*?indevido\b',
+    r'\bcorte.*?\bindevid[oa]s?\b', r'\bcorte.*?\bileg[ií]tim[oa]s?\b',
+    r'\bsuspens[aã]o.*?\bindevid[oa]s?\b', r'\bsuspens[aã]o.*?\bileg[ií]tim[oa]s?\b',
+    r'\binterrup[çc][aã]o.*?\bindevid[oa]s?\b', r'\bdesligamento.*?\bindevid[oa]s?\b',
     # Utility explicitly condemned to pay/act
-    r'\bcaebs.*?condenada?\b', r'\bcondenada?.*?caesb\b',
+    r'\bcaesb.*?condenada?\b', r'\bcondenada?.*?caesb\b',
     r'\bconcession[aá]ria.*?condenada?\b', r'\bcondenada?.*?fornec\w+\b',
     r'\bdano moral.*?configurado.*?[aáàâã]gua\b',
     r'\b[aáàâã]gua.*?dano moral.*?configurado\b',
@@ -602,12 +602,12 @@ WIN_UTIL_T1 = [
     # Charge ruled proper → utility wins
     r'\bcobran[çc]a devida\b', r'\bcobran[çc]a leg[ií]tima\b',
     r'\bcobran[çc]a regular\b',
-    # Legal / legitimate disconnection confirmed
-    r'\bcorte.*?leg[ií]tim\b', r'\bsuspens[aã]o.*?leg[ií]tima\b',
-    r'\binterrup[çc][aã]o.*?leg[ií]tima\b',
-    r'\bcorte.*?devido\b', r'\bsuspens[aã]o.*?devida\b',
+    # Legal / legitimate disconnection confirmed (leading \b prevents matching inside indevido/ilegítima)
+    r'\bcorte.*?(?<!n[aã]o\s)\bleg[ií]tim[oa]s?\b', r'\bsuspens[aã]o.*?(?<!n[aã]o\s)\bleg[ií]tim[oa]s?\b',
+    r'\binterrup[çc][aã]o.*?(?<!n[aã]o\s)\bleg[ií]tim[oa]s?\b',
+    r'\bcorte.*?(?<!n[aã]o\s)\bdevid[oa]s?\b', r'\bsuspens[aã]o.*?(?<!n[aã]o\s)\bdevid[oa]s?\b',
     # Debt confirmed (consumer owes, utility may disconnect)
-    r'\bd[eé]bito.*?devido.*?[aáàâã]gua\b', r'\b[aáàâã]gua.*?d[eé]bito.*?devido\b',
+    r'\bd[eé]bito.*?(?<!n[aã]o\s)\bdevid[oa]s?.*?[aáàâã]gua\b', r'\b[aáàâã]gua.*?d[eé]bito.*?(?<!n[aã]o\s)\bdevid[oa]s?\b',
     # English
     r'\bwater.*?disconnect.*?lawful\b', r'\butility.*?prevail\w*\b',
 ]
@@ -629,8 +629,8 @@ WIN_USER_T2 = [
 WIN_UTIL_T2 = [
     r'\bimprovido\b.*\b[aáàâã]gua\b', r'\b[aáàâã]gua\b.*\bimprovido\b',
     r'\bimprocedente\b.*\b[aáàâã]gua\b', r'\b[aáàâã]gua\b.*\bimprocedente\b',
-    r'\bcorte.*?[aáàâã]gua.*?leg[ií]tim\b',
-    r'\bsuspens[aã]o.*?leg[ií]tima.*?[aáàâã]gua\b',
+    r'\bcorte.*?[aáàâã]gua.*?(?<!n[aã]o\s)\bleg[ií]tim[oa]s?\b',
+    r'\bsuspens[aã]o.*?(?<!n[aã]o\s)\bleg[ií]tim[oa]s?.*?[aáàâã]gua\b',
     r'\bd[eé]bito.*?[aáàâã]gua.*?prov\w+\b',
     r'\bwater.*?claim.*?dismiss\w+\b',
 ]
@@ -866,7 +866,7 @@ def code_records(rows, extra_gov_texts=None):
 
 
 def main(argv=None):
-    dl = Path(os.environ.get('DATA_DIR', r'C:\Users\junio\Downloads'))
+    dl = Path(os.environ.get('DATA_DIR', './data'))
     ap = argparse.ArgumentParser(description='Apply v0.3.1 jurimetric coding to water_law_global CSV.')
     ap.add_argument('--input', type=Path, default=dl / 'water_law_global.csv')
     ap.add_argument('--output', type=Path, default=dl / 'water_law_global_coded.csv')

@@ -54,7 +54,7 @@ PAGE_SIZE  = 10_000    # CanLII max resultCount per page
 MIN_SLEEP  = 0.6       # seconds between requests (safe for 2 req/s limit)
 WARN_REQS  = 4_500     # warn when approaching 5,000/day limit
 
-DL  = Path(os.environ.get('OUTPUT_DIR', r'C:\Users\junio\Downloads'))
+DL  = Path(os.environ.get('OUTPUT_DIR', './data'))
 OUT = DL / 'canada_water_law_2016_2026.json'
 TMP = DL / 'canada_water_law_TEMP.json'
 

@@ -23,7 +23,7 @@ BASE = 'https://busca.tjsc.jus.br/jurisprudencia/'
 AJAX = BASE + 'buscaajax.do?categoria=acordaos'
 
 HEADERS = {
-    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+    'User-Agent': 'research/water-law-dataset (academic use; github.com/jrklaus8/water-law-dataset)',
     'Accept-Language': 'pt-BR,pt;q=0.9',
     'Referer': BASE,
     'Accept': 'text/html, */*; q=0.01',

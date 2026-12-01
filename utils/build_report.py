@@ -13,9 +13,10 @@ import numpy as np
 from pathlib import Path
 
 # ── paths ──────────────────────────────────────────────────────────────────
-DATA  = Path(r'C:\Users\junio\Downloads\water_law_global_coded.csv')
-CHARTS = Path(r'C:\Users\junio\Downloads\charts')
-OUT   = Path(r'C:\Users\junio\Downloads\water_law_report.docx')
+_DL   = Path(os.environ.get('DATA_DIR', './data'))
+DATA  = Path(os.environ.get('CODED_CSV', str(_DL / 'water_law_global_coded.csv')))
+CHARTS = _DL / 'charts'
+OUT   = _DL / 'water_law_report.docx'
 CHARTS.mkdir(exist_ok=True)
 
 print("Loading data …")

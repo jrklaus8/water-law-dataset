@@ -14,7 +14,7 @@ AJAX = BASE + 'cjsg/resultadoCompleta.do'
 OUT = os.path.join(os.getenv('OUTPUT_DIR', '.'), 'tjac_cases_2016_2026.json')
 
 HEADERS = {
-    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+    'User-Agent': 'research/water-law-dataset (academic use; github.com/jrklaus8/water-law-dataset)',
     'Accept-Language': 'pt-BR,pt;q=0.9',
     'Referer': 'https://esaj.tjac.jus.br/cjsg/consultaCompleta.do',
     'Accept': 'text/html, */*; q=0.01',

@@ -23,7 +23,7 @@ Dataset DOI: [10.5281/zenodo.19836413](https://doi.org/10.5281/zenodo.19836413) 
 | *Filtered non-water (`not_water_related`)* | *3,572* | — | *30.5%* |
 
 - **Administrative Ghost confirmed:** Even after adding post-2017 land-regularization terms (`Lei 13.465/2017`: `REURB`, *núcleo urbano informal*) and filtering out pure electricity disputes, informal settlement water litigation represents just **27 of 8,152 water decisions (0.33%)**, whereas tariff disputes (**66.5%**) and connection/cutoff disputes among metered users (**14.2%**) dominate.
-- **Outcomes & framing:** Among 3,907 summary-coded outcomes, users prevail in **34.0%** (`1,329`), utilities in **28.7%** (`1,122`), and **37.3%** (`1,456`) are mixed. Right-to-water framing (`hr_language`) appears in **201 water decisions (2.5%)**, Ministério Público participation in **240 (2.9%)**, and **5,066** dated cases fall after the 15 July 2020 *Marco Legal do Saneamento* (`Lei 14.026/2020`) vs. **3,555** before.
+- **Outcomes & framing:** Among 4,033 summary-coded outcomes (after repairing F-08/F-09 `indevido` vs. `devido` patterns), users prevail in **37.5%** (`1,512`), utilities in **28.1%** (`1,132`), and **34.4%** (`1,389`) are mixed (`0%` user wins in `informal_settlement`). Right-to-water framing (`hr_language`) appears in **201 water decisions (2.5%)**, Ministério Público participation in **240 (2.9%)**, and across **5,194** dated water decisions (`2,292` before vs. `2,902` on/after the 15 July 2020 *Marco Legal do Saneamento*, `Lei 14.026/2020`), tariff disputes stay at ~73–74% while `informal_settlement` remains near zero (`0.65%` pre-reform vs. `0.38%` post-reform, `0%` user wins in both).
 
 ---
 
@@ -79,7 +79,7 @@ Dataset DOI: [10.5281/zenodo.19836413](https://doi.org/10.5281/zenodo.19836413) 
 | Informal settlement (incl. REURB) | 27 (0.33%) | 1 (0.4%) | 0 (0%) |
 | Right-to-water framing | 201 (2.5%) | 4 (1.5%) | 0 (0%) |
 | Indigenous water rights | 1 (<0.1%) | **34 (13.0%)** | 0 (0%) |
-| Challenger / user success | 34.0% user wins (of 3,907) | Not coded | 24.3% upheld/partial (of 845) |
+| Challenger / user success | 37.5% user wins (of 4,033) | Not coded | 24.3% upheld/partial (of 845) |
 | Legal Last Mile model | Rights-declared, administration-deficient | Fragmented opacity | Pre-litigation absorption |
 
 ---

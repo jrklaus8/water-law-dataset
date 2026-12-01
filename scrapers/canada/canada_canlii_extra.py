@@ -13,7 +13,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 CANLII_KEY  = os.getenv('CANLII_API_KEY', '')
 CANLII_BASE = 'https://api.canlii.org/v1'
 YEAR_START, YEAR_END = 2016, 2026
-DL  = Path(os.environ.get('OUTPUT_DIR', r'C:\Users\junio\Downloads'))
+DL  = Path(os.environ.get('OUTPUT_DIR', './data'))
 OUT = DL / 'canada_canlii_extra_2016_2026.json'
 
 if not CANLII_KEY:

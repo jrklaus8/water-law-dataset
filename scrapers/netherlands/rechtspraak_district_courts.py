@@ -15,13 +15,11 @@ from collections import Counter
 sys.stdout.reconfigure(encoding='utf-8')
 
 ctx = ssl.create_default_context()
-ctx.check_hostname = False
-ctx.verify_mode = ssl.CERT_NONE
 HDRS = {'User-Agent': 'research/water-law-dataset (academic use; github.com/jrklaus8/water-law-dataset)'}
 
 FEED_URL    = 'https://data.rechtspraak.nl/uitspraken/zoeken'
 CONTENT_URL = 'https://data.rechtspraak.nl/uitspraken/content'
-DL = Path(os.environ.get('OUTPUT_DIR', r'C:\Users\junio\Downloads'))
+DL = Path(os.environ.get('OUTPUT_DIR', './data'))
 OUT = DL / 'netherlands_district_courts_2016_2026.json'
 TMP = OUT.with_suffix('.tmp.json')
 

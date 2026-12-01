@@ -6,8 +6,8 @@
 |---|---|
 | **Local Deposit Path** | `data/water_law_global_coded_v0.3.1.csv` (git-ignored; ready for Harvard Dataverse `10.7910/DVN/C9PEFS` & Zenodo `10.5281/zenodo.19836413` upload) |
 | **Total Decisions** | **83,596** (`Brazil`: 11,724; `Canada`: 3,218; `Netherlands`: 68,654) |
-| **File Size (bytes)** | `70,327,057` |
-| **SHA-256** | `c03fa2d3a2179cfb20ab5aab57d7967f1430a1f54c65ca79b08c4d6083cc5adb` |
+| **File Size (bytes)** | `70,327,607` |
+| **SHA-256** | `e12bb28c48d8ec2ebcc19ba88ea7654136d41fe4c67df371985175e11366e5d5` |
 | **Columns (24)** | `country, tribunal, court_name, case_id, title, date, year, case_type, chamber, judge, legal_area, summary, url, hr_language, sust_language, governance_cat, win_loss, mp_involvement, indigenous_water, public_interest, post_marco_legal, nl_outcome, nl_appellant_type, nl_respondent_type` |
 
 ## 2. Improvements Over `v0.2.x` (Currently on Harvard Dataverse File `13765568`) and `v0.3.0`
@@ -18,6 +18,7 @@
 4. **Post-REURB (`Lei 13.465/2017`) & `post_marco_legal` (`Lei 14.026/2020`) Coding (`PR #2`):** Adds post-2017 `núcleo urbano informal` / `REURB` patterns to `informal_settlement` and adds the `post_marco_legal` binary indicator (`1` on/after 15 July 2020; `0` before).
 5. **Canadian `A2AJ` Full-Text Enrichment (`PR #43`):** Applies direct full-text screening via the free public `api.a2aj.ca` corpus across **`549`** Canadian decisions (`ONCA, BCSC, BCCA, NSSC, FC, FCA, NSCA, SCC, TCC, CHRT, SST`), increasing confirmed Canadian water cases to `261` and `indigenous_water` cases from `1` to **`34`**.
 6. **Complete Netherlands Water Outcome & Party Coding (`FUTURE_WORK.md` Priority 1):** Retrieves full XML from `data.rechtspraak.nl` and codes operative `Beslissing` outcomes (`nl_outcome`), appellant types (`nl_appellant_type`), and respondent types (`nl_respondent_type`) across **`100%` (`990 / 990`)** of genuine Dutch water-governance decisions (`0` fetch failures).
+7. **Brazil `win_loss` Regex Repair (`F-08` & `F-09`) & Pre/Post-*Marco Legal* Analysis (`Priority 6`):** Anchors `\bdevid[oa]s?\b` and `\bleg[ií]tim[oa]s?\b` (so `corte indevido` and `suspensão indevida` no longer match `devido`/`legítima`), completes truncated stems (`indevid[oa]s?`, `ileg[ií]tim[oa]s?`), and fixes `caebs -> caesb`, correcting `536` Brazilian rows (`user_wins = 1,512` [`37.5%`], `utility_wins = 1,132` [`28.1%`], `mixed = 1,389` [`34.4%`] across `4,033` coded outcomes; `informal_settlement` user wins = `0`).
 
 ## 3. Global & Per-Country Governance Distribution (`v0.3.1`)
 

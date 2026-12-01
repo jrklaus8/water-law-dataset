@@ -10,7 +10,7 @@ The complete dataset (CSV + Excel, base + jurimetric-coded) is available at four
 |------|-------------|------|
 | `water_law_global.csv` | All 83,596 cases, unified schema | ~64 MB |
 | `water_law_global.xlsx` | Same, Excel with per-country sheets + summary | ~39 MB |
-| `water_law_global_coded_v0.3.1.csv` | All 83,596 cases with 11 jurimetric variables (24 columns; SHA-256 `c03fa2d3a2179cfb...`) | ~70.3 MB |
+| `water_law_global_coded_v0.3.1.csv` | All 83,596 cases with 11 jurimetric variables (24 columns; SHA-256 `e12bb28c48d8ec2e...`) | ~70.3 MB |
 | `water_law_global_coded.xlsx` | Coded dataset in Excel format | ~23 MB |
 
 ---

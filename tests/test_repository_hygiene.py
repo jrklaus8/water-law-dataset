@@ -242,7 +242,7 @@ class TestFindingsRegister(unittest.TestCase):
 
 # --- known defects, written as the behaviour the repository should have ---------------------------------------------------------------------
 class TestKnownScraperDefects(unittest.TestCase):
-    """Each failing test is an audit finding (docs/audit-report.md). Remove the marker when the finding is fixed AND the researcher has approved the change."""
+    """Audit findings F-01..F-03 from docs/audit-report.md, now resolved and enforced as regressions."""
 
     def offenders(self, rx, only=None):
         out = []
@@ -254,19 +254,15 @@ class TestKnownScraperDefects(unittest.TestCase):
                     out.append(f'{p.relative_to(ROOT)}:{n}')
         return out
 
-    @unittest.expectedFailure
     def test_f_tls_verification_is_not_disabled(self):
         self.assertEqual(self.offenders(re.compile(r'verify_mode\s*=\s*ssl\.CERT_NONE|check_hostname\s*=\s*False|_create_unverified_context')), [])
 
-    @unittest.expectedFailure
     def test_f_no_hardcoded_personal_windows_paths(self):
         self.assertEqual(self.offenders(re.compile(r'[A-Za-z]:\\+Users\\+')), [])
 
-    @unittest.expectedFailure
     def test_f_user_agent_does_not_imitate_a_browser(self):
         self.assertEqual(self.offenders(re.compile(r'''['"]User-Agent['"]\s*:\s*['"]Mozilla/'''), only=('scrapers',)), [])
 
-    @unittest.expectedFailure
     def test_f_user_agent_has_no_placeholder_contact(self):
         self.assertEqual(self.offenders(re.compile(r'your-email@example\.com')), [])
 

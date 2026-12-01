@@ -11,7 +11,7 @@ Inserts:
 Outputs: "April 2026 - THE LEGAL LAST MILE - FINAL.docx"
 """
 
-import sys, copy, re
+import os, sys, copy, re
 from pathlib import Path
 from lxml import etree
 
@@ -31,10 +31,11 @@ except ImportError:
     print("ERROR: pip install python-docx"); sys.exit(1)
 
 # ── paths ──────────────────────────────────────────────────────────────────
-DISS_IN  = Path(r'C:\Users\junio\Downloads\April 2026 - THE LEGAL LAST MILE.docx')
-DISS_OUT = Path(r'C:\Users\junio\Downloads\April 2026 - THE LEGAL LAST MILE - FINAL.docx')
-DATA     = Path(r'C:\Users\junio\Downloads\water_law_global_coded.csv')
-CHARTS   = Path(r'C:\Users\junio\Downloads\charts')
+_DL      = Path(os.environ.get('DATA_DIR', './data'))
+DISS_IN  = _DL / 'April 2026 - THE LEGAL LAST MILE.docx'
+DISS_OUT = _DL / 'April 2026 - THE LEGAL LAST MILE - FINAL.docx'
+DATA     = Path(os.environ.get('CODED_CSV', str(_DL / 'water_law_global_coded.csv')))
+CHARTS   = _DL / 'charts'
 
 # ── load data for live statistics ─────────────────────────────────────────
 print("Loading dataset statistics …")

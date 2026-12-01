@@ -8,7 +8,7 @@ import urllib.request, json, sys, re, time
 sys.stdout.reconfigure(encoding='utf-8')
 
 API = 'https://jurisdf.tjdft.jus.br/api/v1/pesquisa'
-HDRS = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+HDRS = {'User-Agent': 'research/water-law-dataset (academic use; github.com/jrklaus8/water-law-dataset)',
         'Accept': 'application/json', 'Content-Type': 'application/json',
         'Origin': 'https://jurisdf.tjdft.jus.br', 'Referer': 'https://jurisdf.tjdft.jus.br/'}
 

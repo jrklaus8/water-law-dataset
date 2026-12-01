@@ -13,15 +13,13 @@ from collections import Counter
 sys.stdout.reconfigure(encoding='utf-8')
 
 ctx = ssl.create_default_context()
-ctx.check_hostname = False
-ctx.verify_mode = ssl.CERT_NONE
 
 BASE    = 'https://www3.tjrj.jus.br/ejuris/ConsultarJurisprudencia.aspx'
 PROC    = 'https://www3.tjrj.jus.br/EJURIS/ProcessarConsJurisES.aspx'
 WM_URL  = PROC + '/ExecutarConsultarJurisprudencia'
 
 HDRS = {
-    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0.0.0',
+    'User-Agent': 'research/water-law-dataset (academic use; github.com/jrklaus8/water-law-dataset)',
     'Accept-Language': 'pt-BR,pt;q=0.9',
 }
 
