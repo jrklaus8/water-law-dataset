@@ -1,0 +1,178 @@
+{
+  "item_id": "BR_49E8138E85",
+  "run": 2,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "aaa010f033e104c49ae571b8428fb1034a3e3bb331c2388a1501bccebb912d4f",
+  "prompt_sha256": "a3ab6376a3247f14df1bafc63711bd519c1f06723b019cea813ec66b77457d91",
+  "started_at": "2026-12-01T17:29:33.358085+00:00",
+  "completed_at": "2026-12-01T17:30:23.495034+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "WATER_UTILITY",
+    "br_win_loss_user_vs_utility": "user_wins",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "Manteve a decisão de que seja providenciada água para os bairros, apenas diminuiu a multa por não cumprimento para mil reais por dia",
+        "section": "EMENTA / SUMMARY"
+      },
+      {
+        "quote": "O objetivo é que a SABESP fosse obrigada a fornecer água para um bairro.",
+        "section": "EMENTA / SUMMARY"
+      },
+      {
+        "quote": "Considera ser inequívoca a essencialidade do fornecimento de água, devendo tal serviço ser prestado em continuidade.",
+        "section": "EMENTA / SUMMARY"
+      }
+    ],
+    "governance_cat": "other_water",
+    "procedural_outcome": "PARTIAL",
+    "rationale": "This is an interlocutory appeal (Agravo de Instrumento) brought by SABESP (WATER_UTILITY) challenging a first-instance preliminary injunction ordering continuous drinking water supply to neighborhoods in Ribeirão Pires experiencing recurring supply interruptions and deficient network infrastructure. The specific plaintiff/respondent (e.g., Ministério Público or association) is not named in the summary (UNKNOWN). Procedurally, SABESP obtained only a partial modification reducing the daily noncompliance fine from R$ 5,000 to R$ 1,000 while the core injunction compelling water supply was upheld (PARTIAL). Substantively, the users/residents prevailed in substantial part on the essential duty to supply water continuously (user_wins).",
+    "respondent_type": "UNKNOWN",
+    "water_relevance": "WATER_SERVICE_ACCESS"
+  }
+}

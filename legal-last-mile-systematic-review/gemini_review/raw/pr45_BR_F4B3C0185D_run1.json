@@ -1,0 +1,178 @@
+{
+  "item_id": "BR_F4B3C0185D",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "3b001fbafc0c018b4919f3ba958a486a474c00a9a217fa1714b297169da0e452",
+  "prompt_sha256": "60075d20ee6b020a193c1484f04fc0bc9acc649477e41b7013e666889364abbc",
+  "started_at": "2026-12-01T17:23:12.882995+00:00",
+  "completed_at": "2026-12-01T17:23:54.611753+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "PRIVATE_ANONYMISED",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "CIVIL E PROCESSUAL CIVIL. AÇÃO DE COBRANÇA DE TAXAS CONDOMINIAIS. CONDOMÍNIO IRREGULAR.",
+        "section": "EMENTA / SUMMARY"
+      },
+      {
+        "quote": "prestar serviços comuns - iluminação das ruas internas, segurança, coleta de lixo, serviço de controle de acesso etc",
+        "section": "EMENTA / SUMMARY"
+      },
+      {
+        "quote": "APELO DESPROVIDO. HONORÁRIOS RECURSAIS. MAJORAÇÃO DA VERBA ORIGINALMENTE FIXADA.",
+        "section": "EMENTA / SUMMARY"
+      }
+    ],
+    "governance_cat": "not_water_related",
+    "procedural_outcome": "LOSS",
+    "rationale": "This Brazilian civil appeal concerns a collection action for condominium/homeowners' association maintenance fees (ação de cobrança de taxas condominiais) brought by an irregular subdivision organized as a residents' association (condomínio de fato / associação de moradores, equated to a sociedade despersonalizada) against a defaulting unit holder/resident. The common services mentioned (internal street lighting, security, garbage collection, access control, fencing/urbanization) involve no drinking water, sewage, or water resource issues, making the case NOT_WATER_RELATED. The defendant unit holder raised preliminary objections to the association's standing/capacity and appealed the judgment of condemnation, and the appeal was dismissed on the merits (APELO DESPROVIDO; SENTENÇA MANTIDA), resulting in a LOSS. (Respondent is coded as COMPANY as the closest private legal-entity category in respondent_type for an association/sociedade despersonalizada.)",
+    "respondent_type": "COMPANY",
+    "water_relevance": "NOT_WATER_RELATED"
+  }
+}

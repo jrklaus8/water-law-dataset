@@ -1,0 +1,178 @@
+{
+  "item_id": "NL_A10EFDDEBD",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "26fded0fd090b321c5427fc1330f3b72b9a387194ef4b1fdbdff9a735387f248",
+  "prompt_sha256": "c1e50278251e8cc957f40627763e562a06ee59871cb08b19e99c06e4f7e68ff1",
+  "started_at": "2026-12-01T17:02:50.314957+00:00",
+  "completed_at": "2026-12-01T17:03:34.367476+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "MIXED",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "bij het bodemonderzoek geen rekening is gehouden met verontreiniging van het grondwater ten gevolge van de voormalige vuilstort aan de Victoriedijk.",
+        "section": "FULL DECISION BODY"
+      },
+      {
+        "quote": "Weliswaar stelt de raad dat op grond van dit plan geen maatregelen, zoals heiwerkzaamheden of bemaling, plaatsvinden die van invloed zijn op het grondwaterniveau, maar dit blijkt niet uit het vooronderzoek bodem en de raad heeft zijn stelling verder niet nader onderbouwd.",
+        "section": "FULL DECISION BODY"
+      },
+      {
+        "quote": "vernietigt het besluit van de raad van de gemeente Valkenswaard van 29 mei 2019 tot vaststelling van het bestemmingsplan \"Partiële herziening bestemmingsplan Buitengebied t.h.v. Mgr. Smetsstraat 40\";",
+        "section": "BESLISSING (OPERATIVE PART)"
+      }
+    ],
+    "governance_cat": "spatial_planning_water",
+    "procedural_outcome": "WIN",
+    "rationale": "An environmental association (Vereniging Groen en Heem Valkenswaard e.o.) and anonymised local residents ([appellant sub 2] en anderen) challenged a municipal zoning plan (bestemmingsplan) for a highway slip road adopted by the municipal council of Valkenswaard. Alongside nitrogen deposition, a central and successful ground of annulment concerned the failure of the preliminary soil/groundwater investigation to assess groundwater contamination from the former Victoriedijk landfill, potential impacts on groundwater levels/seepage, and contaminant groundwater flow toward the Keersop stream and Natura 2000 area. Because ambient groundwater/surface-water environmental impacts within spatial planning were substantively litigated and formed a ground for annulment (with no household water/sewage service issue), water_relevance is WATER_RESOURCE_OR_ENV and governance_cat is spatial_planning_water. Although the residents' ancillary challenge to the non-adoption of an exploitatieplan was declared inadmissible, both appellants' appeals against the zoning plan were upheld (gegrond) and the zoning plan was annulled in full without maintaining legal effects (WIN).",
+    "respondent_type": "MUNICIPALITY",
+    "water_relevance": "WATER_RESOURCE_OR_ENV"
+  }
+}

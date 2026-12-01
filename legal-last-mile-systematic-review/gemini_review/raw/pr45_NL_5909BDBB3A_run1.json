@@ -1,0 +1,178 @@
+{
+  "item_id": "NL_5909BDBB3A",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "e6bd3d26fc164ec94774472cf965d965a486077b5129a2e7f4ded9436cb231ca",
+  "prompt_sha256": "4e6724dea35324daa9a72b18ebacf17ef556835bad8281582e8e0ec7658f91c3",
+  "started_at": "2026-12-01T17:08:29.873658+00:00",
+  "completed_at": "2026-12-01T17:08:52.598725+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "PRIVATE_ANONYMISED",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "Deze zaak gaat over de kabelbaan die is gebouwd op het terrein van de Floriade in Almere.",
+        "section": "FULL DECISION BODY"
+      },
+      {
+        "quote": "het college van burgemeester en wethouders van de gemeente Almere, verweerder",
+        "section": "FULL DECISION BODY"
+      },
+      {
+        "quote": "De voorzieningenrechter: verklaart het beroep van verzoeker niet-ontvankelijk; verklaart het beroep van verzoekster ongegrond; wijst het verzoek om voorlopige voorziening af.",
+        "section": "BESLISSING (OPERATIVE PART)"
+      }
+    ],
+    "governance_cat": "not_water_related",
+    "procedural_outcome": "LOSS",
+    "rationale": "This is a Dutch administrative zoning and building permit (omgevingsvergunning) dispute concerning a temporary cable car (kabelbaan) built for the Floriade 2022 exhibition in Almere. Water is absent/incidental (crossing Weerwater is mentioned only geographically, and biodiversity/Natura 2000 arguments regarding beavers and nitrogen emissions are barred under the relativity requirement of art. 8:69a Awb). Two anonymised private individuals challenged the permit granted by the municipal executive of Almere. The provisional-relief judge (deciding the main appeal simultaneously under art. 8:86 Awb) declared the first challenger's appeal inadmissible, substantively reviewed and dismissed the second challenger's appeal as unfounded (ongegrond), and rejected the provisional relief request, resulting in a merits LOSS for the challengers.",
+    "respondent_type": "MUNICIPALITY",
+    "water_relevance": "NOT_WATER_RELATED"
+  }
+}

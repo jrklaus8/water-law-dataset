@@ -1,0 +1,178 @@
+{
+  "item_id": "NL_71E4C527F2",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "0adaecff354533a106583f5f40428bdf7679d4735a432ec1ac58f70ae95743f3",
+  "prompt_sha256": "3981d5a385345f61a23709725672274544adb4670b28f31119282fce7b422bec",
+  "started_at": "2026-12-01T17:14:54.673434+00:00",
+  "completed_at": "2026-12-01T17:15:31.422325+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "MIXED",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "Uitspraak in het geding tussen: EG Services (Netherlands) B.V., gevestigd te Breda, Velder B.V., gevestigd te Boxtel, en Vereniging Particuliere Rijkswegvergunningen van Tankstations, gevestigd te Rijswijk, (hierna tezamen en in enkelvoud: VPR) appellanten",
+        "section": "OPENING / CAPTION"
+      },
+      {
+        "quote": "Bij besluit van 28 juli 2015 heeft de minister geweigerd aan Fastned B.V. een vergunning als bedoeld in artikel 2 van de Wet beheer rijkswaterstaatswerken (hierna: de Wbr) te verlenen voor het realiseren van aanvullende voorzieningen bij een energielaadpunt voor motorvoertuigen op de verzorgingsplaats Velder aan de rijksweg A2 te Liempde, gemeente Boxtel.",
+        "section": "FULL DECISION BODY"
+      },
+      {
+        "quote": "De Afdeling bestuursrechtspraak van de Raad van State: verklaart het beroep ongegrond.",
+        "section": "BESLISSING (OPERATIVE PART)"
+      }
+    ],
+    "governance_cat": "not_water_related",
+    "procedural_outcome": "LOSS",
+    "rationale": "This is a non-water highway rest-area permitting and traffic-safety dispute (a lexical false positive triggered by 'Minister van Infrastructuur en Waterstaat', 'Wet beheer rijkswaterstaatswerken', where 'waterstaatswerken' refers to national highways under Art. 1 Wbr, and an incidental mention of a toilet/water tap among Fastned's planned EV charging station amenities). Two private limited companies (EG Services B.V. and Velder B.V.) and an industry association (Vereniging Particuliere Rijkswegvergunningen van Tankstations) jointly appealed (MIXED: COMPANY + NGO_ASSOCIATION) against the Minister van Infrastructuur en Waterstaat (STATE_BODY) challenging a Wbr permit granted to Fastned B.V. for supplementary amenities at an EV fast-charging station on highway A2 rest area Velder. The Council of State declared the appeal unfounded ('verklaart het beroep ongegrond' -> LOSS).",
+    "respondent_type": "STATE_BODY",
+    "water_relevance": "NOT_WATER_RELATED"
+  }
+}

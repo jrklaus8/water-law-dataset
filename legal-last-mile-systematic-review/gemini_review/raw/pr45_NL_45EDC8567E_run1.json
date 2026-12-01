@@ -1,0 +1,178 @@
+{
+  "item_id": "NL_45EDC8567E",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "26ab8c1af5de022816b6025b1d05bfcac64245120ac00bd59a0b55c29f6a62cb",
+  "prompt_sha256": "6ac4515245e2ae0f5a089ed80eb3e675d24aea1563802b4a3ac24b32de2c6011",
+  "started_at": "2026-12-01T17:04:48.482249+00:00",
+  "completed_at": "2026-12-01T17:05:11.331931+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "PRIVATE_ANONYMISED",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "1. Deze uitspraak gaat over compensatie voor afgeloste private schulden in het kader van de hersteloperatie toeslagen.",
+        "section": "FULL DECISION BODY"
+      },
+      {
+        "quote": "[appellante] heeft daarom onder meer sieraden verpand bij het Pandhuis van de Gemeentelijke Kredietbank Den Haag.",
+        "section": "FULL DECISION BODY"
+      },
+      {
+        "quote": "De Afdeling bestuursrechtspraak van de Raad van State: I. verklaart het hoger beroep van [appellante] tegen de uitspraak van de rechtbank Den Haag van 22 januari 2024 in zaak nr. 22/7083 niet-ontvankelijk; II. verklaart het hoger beroep van [appellante] tegen de uitspraak van de rechtbank Den Haag van 22 januari 2024 in zaak nr. 23/6612 ongegrond;",
+        "section": "BESLISSING (OPERATIVE PART)"
+      }
+    ],
+    "governance_cat": "not_water_related",
+    "procedural_outcome": "LOSS",
+    "rationale": "This Raad van State administrative appeal concerns compensation and debt assumption for pawnshop loans (verpande sieraden bij het Pandhuis) under the Dutch childcare benefits redress scheme (Wet hersteloperatie toeslagen, Wht) between an anonymised individual appellant ([appellante]) and the Minister of Finance / Belastingdienst/Toeslagen. There is no water or sewage issue whatsoever. On the disposition, the appeal regarding debt assumption (case 22/7083) was declared inadmissible for lack of remaining procedural interest after a municipality paid off the open loans, while the remaining live appeal regarding compensation for repaid pawn loans (case 23/6612) was dismissed on the merits (ongegrond) and the lower court judgment was affirmed, constituting a substantive LOSS for the appellant.",
+    "respondent_type": "STATE_BODY",
+    "water_relevance": "NOT_WATER_RELATED"
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "item_id": "BR_254C298277",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "15f21cddba7338f6e1b54d07b3b94507e79e7ff1dd62323c5874a8fba3140b9d",
+  "prompt_sha256": "2c47a3860e95bd6391a42a248709085e383bc4cf3fa29a5741cb8493594c2af8",
+  "started_at": "2026-12-01T17:22:01.329455+00:00",
+  "completed_at": "2026-12-01T17:22:27.367567+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "MIXED",
+    "br_win_loss_user_vs_utility": "user_wins",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "FORNECIMENTO DE SERVIÇOS DE ÁGUA/ESGOTO E ENERGIA ELÉTRICA. CONCESSIONÁRIAS.",
+        "section": "EMENTA / SUMMARY"
+      },
+      {
+        "quote": "Ilegítima a exigência de apresentação de escritura pública de imóveis em áreas de ocupação irregular como condicionante para o fornecimento de serviços públicos de água/esgoto ou energia elétrica em tais imóveis.",
+        "section": "EMENTA / SUMMARY"
+      },
+      {
+        "quote": "5. Recursos de apelação das rés não providos.",
+        "section": "EMENTA / SUMMARY"
+      }
+    ],
+    "governance_cat": "informal_settlement",
+    "procedural_outcome": "LOSS",
+    "rationale": "The case concerns the provision of public water/sewage and electricity services to properties located in an irregular settlement (área de ocupação irregular / parcelamento irregular do solo) in the Federal District under District Decree No. 40.179/2019. Accordingly, water_relevance is WATER_SERVICE_ACCESS and governance_cat is informal_settlement. Both defendant utilities (the water/sewage concessionaire and the electricity concessionaire, coded as MIXED) appealed the lower court's ruling requiring service connection without proof of property deed; the appellate chamber dismissed the defendants' appeals (Recursos de apelação das rés não providos -> procedural_outcome = LOSS), confirming the resident/user's victory against the utilities (br_win_loss_user_vs_utility = user_wins).",
+    "respondent_type": "PRIVATE_ANONYMISED",
+    "water_relevance": "WATER_SERVICE_ACCESS"
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "item_id": "BR_BE81A27FDB",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "d7b2ace320fdf80a4846ec7858f0701842f79d26c6473647269ed2b849b18c84",
+  "prompt_sha256": "429129a2e000e167ce8c76a9c7acce3dd27a85a0ab0456ea0f3a6327b7f8f1e8",
+  "started_at": "2026-12-01T17:23:12.906260+00:00",
+  "completed_at": "2026-12-01T17:23:35.798520+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "COMPANY",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "COMPRA E VENDA DE IMÓVEL. LOTEAMENTO. MELHORIAS NA INFRAESTRUTURA. OBRIGAÇÃO CONTRATUAL DA ALIENANTE.",
+        "section": "EMENTA / SUMMARY"
+      },
+      {
+        "quote": "Com a rescisão contratual por culpa da vendedora, deve haver a devolução integral dos valores já pagos, na esteira do entendimento consignado na Súmula 543 do Superior Tribunal de Justiça.",
+        "section": "EMENTA / SUMMARY"
+      },
+      {
+        "quote": "8. Recurso conhecido e não provido. Honorários majorados.",
+        "section": "EMENTA / SUMMARY"
+      }
+    ],
+    "governance_cat": "not_water_related",
+    "procedural_outcome": "LOSS",
+    "rationale": "This is a Brazilian consumer real estate dispute concerning rescission of a subdivision lot purchase-and-sale contract (compra e venda de imóvel em loteamento) due to the seller/real estate developer's failure to stipulate a completion deadline for infrastructure improvements and failure to prove contractual compliance. Water and sewage services are absent from the text, making the case NOT_WATER_RELATED. The seller/real estate company (imobiliária/alienante) appealed the judgment ordering contract rescission and full restitution to the buyer, and the appeal was dismissed on the merits ('Recurso conhecido e não provido').",
+    "respondent_type": "PRIVATE_ANONYMISED",
+    "water_relevance": "NOT_WATER_RELATED"
+  }
+}

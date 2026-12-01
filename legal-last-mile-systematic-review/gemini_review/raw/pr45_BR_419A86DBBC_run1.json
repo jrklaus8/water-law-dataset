@@ -1,0 +1,178 @@
+{
+  "item_id": "BR_419A86DBBC",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "6a5bec35c7db19b9fe455e6b4e8fa98c615b98e1aaa33f4336a957958cbaf547",
+  "prompt_sha256": "45004125628aa2ada8b075b3c18c86c0e2bf0e06bd861de2a791e21690e5e895",
+  "started_at": "2026-12-01T17:18:02.582762+00:00",
+  "completed_at": "2026-12-01T17:18:41.338563+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "MUNICIPALITY",
+    "br_win_loss_user_vs_utility": "user_wins",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "Ação civil pública proposta, objetivando a apresentação de projeto, com respectivo cronograma, de implantação da rede de saneamento básico na região de Engenheiro Marsilac, que viabilize à população local o acesso à água potável.",
+        "section": "EMENTA / SUMMARY"
+      },
+      {
+        "quote": "Manteve a tutela antecipada, determinando que em 90 dias deve ser apresentado o projeto com cronograma.",
+        "section": "EMENTA / SUMMARY"
+      },
+      {
+        "quote": "O TJ considera que a tutela antecipada deve ser mantida, porque há doenças se proliferando entre a população e é obrigação do poder público o fornecimento de água e coleta de esgoto.",
+        "section": "EMENTA / SUMMARY"
+      }
+    ],
+    "governance_cat": "sanitation_sewage",
+    "procedural_outcome": "LOSS",
+    "rationale": "Public civil action (ação civil pública) seeking implementation of a basic sanitation network (potable water supply and sewage collection) for residents of the Engenheiro Marsilac region. Accordingly, water_relevance is WATER_SERVICE_ACCESS and governance_cat is sanitation_sewage. The appellant in this Agravo de Instrumento is the municipality (MUNICIPALITY); the plaintiff/respondent who filed the public civil action is not explicitly named in the summary (UNKNOWN). The Court of Justice dismissed the municipality's appeal and upheld the preliminary injunction requiring submission of the project and schedule within 90 days, making procedural_outcome LOSS for the appellant municipality and br_win_loss_user_vs_utility user_wins for the local population.",
+    "respondent_type": "UNKNOWN",
+    "water_relevance": "WATER_SERVICE_ACCESS"
+  }
+}

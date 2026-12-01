@@ -1,0 +1,178 @@
+{
+  "item_id": "NL_0CFEC2E7D0",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "e754cc114408b4ebf662887d6e2fe823f857346759480bbedcac3027a4e9c1f9",
+  "prompt_sha256": "b53eae08004c401aa576febffe8ea7c54479bb48056c6841d62f82cf74398efd",
+  "started_at": "2026-12-01T17:03:59.466347+00:00",
+  "completed_at": "2026-12-01T17:04:25.417337+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "NGO_ASSOCIATION",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "Bij besluit van 13 december 2016 heeft het college aan Sachem Europe B.V. een watervergunning verleend voor een grondwateronttrekking ter plaatse van het Van Voordenpark 15 te Zaltbommel.",
+        "section": "Procesverloop"
+      },
+      {
+        "quote": "De onttrekking van het grondwater vindt plaats ten behoeve van de tweede fase van de sanering, waarbij in de vergunning is vastgelegd dat dit tevens mag worden ingezet voor koeldoeleinden in het industriële proces.",
+        "section": "Overwegingen"
+      },
+      {
+        "quote": "Het hoger beroep is ongegrond. De aangevallen uitspraak dient te worden bevestigd.",
+        "section": "Conclusie"
+      }
+    ],
+    "governance_cat": "groundwater",
+    "procedural_outcome": "LOSS",
+    "rationale": "The case concerns an appeal by Stichting Veiliger Zaltbommel (an environmental/safety foundation, NGO_ASSOCIATION) against the provincial executive of Gelderland (PROVINCE) regarding a Waterwet permit granted to a chemical company (Sachem Europe B.V.) for large-scale groundwater extraction used for benzene soil/groundwater remediation and industrial cooling. This falls squarely under WATER_RESOURCE_OR_ENV and the groundwater governance category. The Council of State dismissed the appeal on the merits and affirmed the lower court judgment (LOSS), and it is not a user-vs-utility water service dispute (not_applicable).",
+    "respondent_type": "PROVINCE",
+    "water_relevance": "WATER_RESOURCE_OR_ENV"
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "item_id": "BR_F059EAA81E",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "0a9124853400122f93e924e4b363e808165fd78cf7abd3214fc7086faa3a1255",
+  "prompt_sha256": "70ca592ff23f9cef5d9a52bca70c6ae49b71640d665c9287bba321e71455039f",
+  "started_at": "2026-12-01T17:26:13.790382+00:00",
+  "completed_at": "2026-12-01T17:26:56.873975+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "MUNICIPALITY",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "AGRAVO DE INSTRUMENTO.   AÇÃO DE EXECUÇÃO FISCAL. IPTU.",
+        "section": "EMENTA / SUMMARY"
+      },
+      {
+        "quote": "TENTATIVA FRUSTRADA DE CITAÇÃO POR MANDADO E AUSÊNCIA DE ENDEREÇO ALTERNATIVO DA EXECUTADA EM CONSULTA EFETUADA NO SISTEMA DA CASAN.",
+        "section": "EMENTA / SUMMARY"
+      },
+      {
+        "quote": "(A) ALEGADA POSSIBILIDADE DE CITAÇÃO POR EDITAL, PORQUE ESGOTADOS OUTROS MEIOS DE CITAÇÃO.   TESE ACOLHIDA.",
+        "section": "EMENTA / SUMMARY"
+      }
+    ],
+    "governance_cat": "not_water_related",
+    "procedural_outcome": "WIN",
+    "rationale": "This is a municipal property tax (IPTU) fiscal execution interlocutory appeal brought by the Municipality of Curitibanos seeking service of process by publication (citação por edital) and an INFOSEG address search. The water utility CASAN is mentioned solely in passing as one of the databases already queried without finding an alternative address for the tax debtor, so the dispute is not water-related. In the provided ementa text, the municipality's argument for service by publication is upheld ('TESE ACOLHIDA')—note that the summary truncates after point (A) before any separate disposition on the INFOSEG request.",
+    "respondent_type": "UNKNOWN",
+    "water_relevance": "NOT_WATER_RELATED"
+  }
+}

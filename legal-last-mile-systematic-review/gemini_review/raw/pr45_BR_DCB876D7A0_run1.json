@@ -1,0 +1,178 @@
+{
+  "item_id": "BR_DCB876D7A0",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "33569adc3e5758ef4c637e9ff67d91819fe466a5070a76b65c3cdd8e5adc54ba",
+  "prompt_sha256": "5c92b1bfc2d0a09fa93cfdcd19020888770b033974c5e1e1ee5a72791e68ca6c",
+  "started_at": "2026-12-01T17:18:02.599334+00:00",
+  "completed_at": "2026-12-01T17:18:31.182757+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "PRIVATE_ANONYMISED",
+    "br_win_loss_user_vs_utility": "utility_wins",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "FORNECIMENTO DE ÁGUA. NECESSIDADE DE COMPROVAÇÃO DE PROPRIEDADE OU POSSE LEGÍTIMA DO IMÓVEL. RESOLUÇÃO N. 14/2011 DA ADASA. REQUISITOS NÃO DEMONSTRADOS PELO AGRAVANTE.",
+        "section": "EMENTA / SUMMARY"
+      },
+      {
+        "quote": "Inexistindo qualquer elemento comprobatório da propriedade ou posse legítima daquele que pleiteia o fornecimento de água, não há como se deferir a tutela de urgência almejada",
+        "section": "EMENTA / SUMMARY"
+      },
+      {
+        "quote": "4. Agravo de instrumento conhecido e não provido.",
+        "section": "EMENTA / SUMMARY"
+      }
+    ],
+    "governance_cat": "connection_refusal",
+    "procedural_outcome": "LOSS",
+    "rationale": "Interlocutory appeal (agravo de instrumento) brought by a claimant seeking urgent injunctive relief for water supply connection/provision against water utility CAESB. Under ADASA Resolution No. 14/2011, water service requires proof of ownership or legitimate possession of the property, which the appellant failed to demonstrate. CAESB raised lack of standing in its counter-arguments (contrarrazões) as respondent. The court knew of the appeal and denied it on the merits (conhecido e não provido), maintaining the refusal of urgent relief in favour of the water utility.",
+    "respondent_type": "WATER_UTILITY",
+    "water_relevance": "WATER_SERVICE_ACCESS"
+  }
+}

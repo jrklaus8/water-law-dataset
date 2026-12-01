@@ -1,0 +1,178 @@
+{
+  "item_id": "NL_4C4B471C3F",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "8274e80af271d252a02b5bac58d7ddc11550ca7dcbf0feffe05aa0c40fe1bed8",
+  "prompt_sha256": "9f3feb78ecf1630868dcace97a69f31adcaea99f4061eec89ffa0d22cab55ccf",
+  "started_at": "2026-12-01T17:01:06.219170+00:00",
+  "completed_at": "2026-12-01T17:01:27.738589+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "PRIVATE_ANONYMISED",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "het dagelijks bestuur van het Waterschap de Dommel.",
+        "section": "FULL DECISION BODY"
+      },
+      {
+        "quote": "Bij besluit van 14 december 2017 heeft het dagelijks bestuur een last onder dwangsom opgelegd wegens het overtreden van artikel 6.2, eerste lid, aanhef en onder a, van de Waterwet.",
+        "section": "FULL DECISION BODY"
+      },
+      {
+        "quote": "De Afdeling bestuursrechtspraak van de Raad van State: bevestigt de aangevallen uitspraak.",
+        "section": "BESLISSING (OPERATIVE PART)"
+      }
+    ],
+    "governance_cat": "environmental_protection",
+    "procedural_outcome": "LOSS",
+    "rationale": "The dispute concerns enforcement by the executive board of Waterschap de Dommel (water board) collecting a €3,600 penalty (invordering van een dwangsom) imposed on an individual ([appellant], operating a beef cattle farm) for unlawfully discharging contaminated wastewater/rainwater into a ditch and surface water (Kleine Beerze) in violation of Article 6.2(1)(a) of the Waterwet. This falls under ambient surface-water pollution control (WATER_RESOURCE_OR_ENV / environmental_protection), not household water/sewage utility service access (br_win_loss_user_vs_utility = not_applicable). The Council of State dismissed the appeal and affirmed the lower court ruling (hoger beroep ongegrond; bevestigt de aangevallen uitspraak -> LOSS).",
+    "respondent_type": "WATER_BOARD",
+    "water_relevance": "WATER_RESOURCE_OR_ENV"
+  }
+}

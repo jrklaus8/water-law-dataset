@@ -1,0 +1,178 @@
+{
+  "item_id": "NL_F8935C92A4",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "c5ab94fc7d64ce1c62ab8516dd97d6d496109c7e0e12bb891473cbfff9235386",
+  "prompt_sha256": "6152c1b0ee1ab05392cea422e9cba4c4bce9cc0150426b163869e4f853bf300b",
+  "started_at": "2026-12-01T17:10:49.077554+00:00",
+  "completed_at": "2026-12-01T17:11:12.570815+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "COMPANY",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "Bij besluit van 4 april 2019 heeft het college het verzoek van Rode Waterparel B.V. om een uitwerkingsplan vast te stellen afgewezen.",
+        "section": "Procesverloop"
+      },
+      {
+        "quote": "De bestuurder van Rode Waterparel B.V., [bedrijf], exploiteert op het perceel Tweede Tochtweg 127 een groothandelsonderneming in (gebruikte) land- en tuinbouwmachines.",
+        "section": "Overwegingen 2"
+      },
+      {
+        "quote": "De Afdeling bestuursrechtspraak van de Raad van State: verklaart het beroep ongegrond.",
+        "section": "BESLISSING (OPERATIVE PART)"
+      }
+    ],
+    "governance_cat": "not_water_related",
+    "procedural_outcome": "LOSS",
+    "rationale": "This is a general spatial-planning/zoning dispute concerning a refusal by the municipal executive (college van B&W van Zuidplas) to adopt an elaboration plan (uitwerkingsplan) for housing development (~40 dwellings) on a parcel currently used for an agricultural machinery wholesale business, turning on subdivision clarity (definitief inzicht over de gewenste verkaveling) and legitimate expectations under a draft anterior cost-recovery agreement. The word 'water' appears only in the proper name of the developer and zoning plan ('Rode Waterparel B.V.' / bestemmingsplan 'Rode Waterparel') and incidental generic zoning boilerplate ('waterpartijen en watergangen'), with no substantive water service or water resource issue. Appellant Rode Waterparel B.V. (COMPANY) challenged the municipality (MUNICIPALITY) and its appeal was declared unfounded (ongegrond -> LOSS).",
+    "respondent_type": "MUNICIPALITY",
+    "water_relevance": "NOT_WATER_RELATED"
+  }
+}

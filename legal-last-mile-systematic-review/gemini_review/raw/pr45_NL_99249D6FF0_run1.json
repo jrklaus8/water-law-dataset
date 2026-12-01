@@ -1,0 +1,178 @@
+{
+  "item_id": "NL_99249D6FF0",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "dd79d4aee130f4116693746f0b7592e7ce08966b82f4e33a060720ff0102e7c1",
+  "prompt_sha256": "470d1890daf7729500bfffc2b00c5ce7532d711c3394ad299d4af2b282388c9d",
+  "started_at": "2026-12-01T17:12:08.845610+00:00",
+  "completed_at": "2026-12-01T17:12:38.859035+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "COMPANY",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "Rivafoam B.V. , Koi- en vijvercentrum Tiel B.V. en Betuwse Motoren Revisie B.V. , te Tiel, eisers, en het college van gedeputeerde staten van de provincie Gelderland, verweerder.",
+        "section": "OPENING / CAPTION"
+      },
+      {
+        "quote": "Op 11 augustus 2017 heeft het waterschap een aanvraag ingediend voor het optimaliseren van de sliblijn en het uitbreiden van de slibvergistingscapaciteit bij de rioolwaterzuiveringsinstallatie",
+        "section": "FULL DECISION BODY"
+      },
+      {
+        "quote": "De rechtbank verklaart het beroep ongegrond.",
+        "section": "BESLISSING (OPERATIVE PART)"
+      }
+    ],
+    "governance_cat": "regulatory_permit",
+    "procedural_outcome": "LOSS",
+    "rationale": "Three neighbouring companies (B.V.s) challenged an environmental modification permit (omgevingsvergunning / veranderingsvergunning) granted by the Provincial Executive of Gelderland to Waterschap Rivierenland to expand sludge digestion and biogas generation at the Tiel wastewater treatment plant (RWZI), raising wastewater discharge, biogas explosion safety, and odour nuisance grounds. Because this is an environmental/regulatory permitting dispute concerning a water board treatment facility rather than household or user water/sewage service access, it falls under WATER_RESOURCE_OR_ENV and regulatory_permit, with br_win_loss_user_vs_utility not_applicable. The District Court declared the appeal unfounded (ongegrond), resulting in a LOSS.",
+    "respondent_type": "PROVINCE",
+    "water_relevance": "WATER_RESOURCE_OR_ENV"
+  }
+}

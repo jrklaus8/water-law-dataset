@@ -1,0 +1,178 @@
+{
+  "item_id": "NL_14C72EF81A",
+  "run": 2,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "02a274819e8d2c0c220f278eb3eb12085b841058ffda23e81d9520d40c21503f",
+  "prompt_sha256": "cf30e2328190d0b63a73a0ca92c4a11bafa622228d49a7c1e85c99d0cd100849",
+  "started_at": "2026-12-01T17:29:33.328782+00:00",
+  "completed_at": "2026-12-01T17:30:17.958939+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "COMPANY",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "besloten de toe-/afritten 4 en 5 naar de A76 bij Nuth en Schinnen aan het openbaar verkeer te onttrekken.",
+        "section": "Procesverloop"
+      },
+      {
+        "quote": "Niet is onderbouwd dat de reistijd van de bezoekers van het bedrijf als gevolg van het afsluiten van de toe- en afrit zo lang is geworden dat deze onaanvaardbaar is.",
+        "section": "Overwegingen"
+      },
+      {
+        "quote": "Het hoger beroep is ongegrond. De aangevallen uitspraak dient te worden bevestigd.",
+        "section": "Overwegingen"
+      }
+    ],
+    "governance_cat": "not_water_related",
+    "procedural_outcome": "LOSS",
+    "rationale": "Pure road-traffic infrastructure dispute under Article 8(1) of the Wegenwet concerning the withdrawal from public traffic of highway slip roads 4 and 5 on the A76 near Nuth and Schinnen following construction of the Buitenring Parkstad Limburg ring road. Water is completely absent (the word 'Waterstaat' appears only in the official title of the respondent Minister van Infrastructuur en Waterstaat). The appellant ([appellante], gevestigd in [plaats]) is explicitly identified in the text as an earthmoving business ('het bedrijf', 'haar grondverzetbedrijf'), and the respondent is a central government minister (STATE_BODY). The Raad van State declared the higher appeal unfounded and affirmed the lower court judgment dismissing the challenge (LOSS).",
+    "respondent_type": "STATE_BODY",
+    "water_relevance": "NOT_WATER_RELATED"
+  }
+}

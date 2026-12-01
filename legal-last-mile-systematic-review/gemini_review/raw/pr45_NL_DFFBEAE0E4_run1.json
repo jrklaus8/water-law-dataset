@@ -1,0 +1,178 @@
+{
+  "item_id": "NL_DFFBEAE0E4",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "4306c20b85d59f50e4d04b3e6d46d8430a1bd4e729a0822bf74a4a072b5fe80c",
+  "prompt_sha256": "58c92df8bd6c26aab091b22ec2db5e7c17d22d43317760a1efb3ef2933f9082d",
+  "started_at": "2026-12-01T17:03:59.461088+00:00",
+  "completed_at": "2026-12-01T17:04:28.519875+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "PRIVATE_ANONYMISED",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "De rechtbank: - verklaart de beroepen van eisers gegrond; - vernietigt de bestreden besluiten;",
+        "section": "BESLISSING (OPERATIVE PART)"
+      },
+      {
+        "quote": "Deze uitspraak gaat over de vestiging van voorkeursrechten op verschillende percelen in de gemeente Vught.",
+        "section": "FULL DECISION BODY"
+      },
+      {
+        "quote": "Het voorkeursrecht is gevestigd in de vijf zoekgebieden die in het “Programma Grootschalige Opwek Vught” voor de opwekking van zonne-energie zijn aangewezen.",
+        "section": "FULL DECISION BODY"
+      }
+    ],
+    "governance_cat": "not_water_related",
+    "procedural_outcome": "WIN",
+    "rationale": "This administrative-law case concerns municipal pre-emption rights (voorkeursrechten under the Omgevingswet) established by the municipal council of Vught on private land parcels in search areas for solar energy parks (zonneparken). Mentions of a drainage canal as a geographic boundary and water boards in passing are purely incidental; there is no water service or water resource governance dispute (NOT_WATER_RELATED / not_water_related). Five anonymised private landowners (PRIVATE_ANONYMISED) challenged the municipal council of Vught (MUNICIPALITY). The District Court declared the appeals well-founded (gegrond), annulled the contested decisions on objection without maintaining legal effects, and ordered the council to adopt new decisions within 12 weeks (WIN, effects_maintained_awb = false).",
+    "respondent_type": "MUNICIPALITY",
+    "water_relevance": "NOT_WATER_RELATED"
+  }
+}

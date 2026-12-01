@@ -1,0 +1,178 @@
+{
+  "item_id": "NL_C2856469D0",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "8246822d12bfcc8c614fbd059dd04a7eb537ef3797276c5b36c0f813d42e5e75",
+  "prompt_sha256": "0218267553259214d5ca3588bb8c22b7710a2dba8478790df9108a32a1f17bc2",
+  "started_at": "2026-12-01T17:09:55.302857+00:00",
+  "completed_at": "2026-12-01T17:10:36.945664+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "PRIVATE_ANONYMISED",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "Het rijksinpassingsplan voorziet in de aanleg van een 380 kiloVolt hoogspanningsverbinding van ongeveer 20 km tussen Wateringen en Zoetermeer.",
+        "section": "Overwegingen"
+      },
+      {
+        "quote": "Bij besluit van 26 juni 2017 (het primaire besluit) heeft de Minister van Economische Zaken aan eiseres 2 een tegemoetkoming in planschade toegekend.",
+        "section": "Procesverloop"
+      },
+      {
+        "quote": "De rechtbank: verklaart de beroepen van eiseres 1 en eiseres 2 gegrond; vernietigt het bestreden besluit;",
+        "section": "BESLISSING (OPERATIVE PART)"
+      }
+    ],
+    "governance_cat": "not_water_related",
+    "procedural_outcome": "WIN",
+    "rationale": "This Dutch administrative law decision concerns compensation for planning blight (tegemoetkoming in planschade under the Wet ruimtelijke ordening) resulting from a national spatial integration plan for a 380 kV high-voltage electricity transmission line between the municipalities of Wateringen and Zoetermeer. Wateringen and Harnaschpolder Weteringzone are purely geographic/zoning names; there is no water service or water resource issue, so water_relevance is NOT_WATER_RELATED and governance_cat is not_water_related. Both claimants appear in the caption solely as anonymised numbers ('1' and '2') with no corporate legal form stated (though substantively eiseres 1 is the anonymised initiator of the high-voltage line and eiseres 2 is the anonymised landowner), coded as PRIVATE_ANONYMISED per the caption anonymisation rule, against the Minister for Economic Affairs and Climate Policy (STATE_BODY). The District Court declared both appeals well-founded (gegrond), annulled the contested decision without maintaining its legal effects (effects_maintained_awb = false), and ordered the Minister to issue a new decision on the objections (WIN).",
+    "respondent_type": "STATE_BODY",
+    "water_relevance": "NOT_WATER_RELATED"
+  }
+}

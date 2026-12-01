@@ -1,0 +1,178 @@
+{
+  "item_id": "BR_F8586CB857",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "170520a289b51187c1a6a219752b57073ab2242761417ba9d0e24ebb2bf6a697",
+  "prompt_sha256": "f0b5c7438b8ac7bffb5ae6b2819ae161b2211fd0fa627de1006796faf59244b7",
+  "started_at": "2026-12-01T17:23:12.887024+00:00",
+  "completed_at": "2026-12-01T17:24:32.130454+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "UNKNOWN",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "Loteamento irregular em area de protecao ambiental (mananciais)",
+        "section": "EMENTA / SUMMARY"
+      },
+      {
+        "quote": "O objetivo é que os réus, que construíram loteamento clandestino em área de proteção dos mananciais, se abstenham de vender os imóveis.",
+        "section": "EMENTA / SUMMARY"
+      },
+      {
+        "quote": "Os danos ambientais até então decorriam principalmente da supressão da vegetação e do esgoto despejado em fossas sépticas.",
+        "section": "EMENTA / SUMMARY"
+      }
+    ],
+    "governance_cat": "environmental_protection",
+    "procedural_outcome": "UNCLEAR",
+    "rationale": "This TJSP Environmental Chamber appeal concerns a municipal enforcement action against two individual subdividers who established a clandestine land subdivision (loteamento clandestino) in a watershed environmental protection area (área de proteção dos mananciais, governed by São Paulo State Laws 898/1975 and 1.172/1976), causing native deforestation and septic-tank sewage pollution. Because the dispute concerns ambient watershed and environmental protection rather than household water or sewage service access, water_relevance is WATER_RESOURCE_OR_ENV, governance_cat is environmental_protection, and br_win_loss_user_vs_utility is not_applicable. Although the court substantively ruled in favour of the Municipality's claims—ordering demolition of the subdivision, an environmental recovery project, and indemnification of lot purchasers—the provided text is a truncated secondary case digest that does not specify whether the appeal (Apelação) was brought by the defendant subdividers, the Municipality, or both, nor whether the appeal was provido, parcialmente provido, or desprovido; accordingly, appellant_type and respondent_type are coded UNKNOWN and procedural_outcome is UNCLEAR.",
+    "respondent_type": "UNKNOWN",
+    "water_relevance": "WATER_RESOURCE_OR_ENV"
+  }
+}

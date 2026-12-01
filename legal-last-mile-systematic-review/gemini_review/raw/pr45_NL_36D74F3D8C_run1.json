@@ -1,0 +1,178 @@
+{
+  "item_id": "NL_36D74F3D8C",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "ca7874aece82356dad351009cd73d1c6807704990ea169ff002749637718ecd5",
+  "prompt_sha256": "44ffb4ed596226a7e6cbff2ab1aaa018c89a4d9ca12e959569a7623454c5fdff",
+  "started_at": "2026-12-01T17:08:29.875930+00:00",
+  "completed_at": "2026-12-01T17:09:55.272564+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "MUNICIPALITY",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "Bij besluit van 24 augustus 2023 heeft de burgemeester aan De Baron een exploitatievergunning en een alcoholwetvergunning voor een horeca-inrichting aan de Schoorstraat 37 te Udenhout verleend.",
+        "section": "FULL DECISION BODY"
+      },
+      {
+        "quote": "De omwonenden hebben bezwaren tegen de exploitatievergunning omdat zij overlast ervaren van de horeca-inrichting.",
+        "section": "FULL DECISION BODY"
+      },
+      {
+        "quote": "9. De voorzieningenrechter wijst het verzoek toe.",
+        "section": "FULL DECISION BODY"
+      }
+    ],
+    "governance_cat": "not_water_related",
+    "procedural_outcome": "WIN",
+    "rationale": "The dispute concerns a municipal hospitality operating permit (exploitatievergunning under the APV) and alcohol licence (alcoholwetvergunning) granted by the Mayor of Tilburg to De Baron Udenhout B.V. for a brasserie/restaurant with terraces and a playground, challenged by neighbouring residents (omwonenden) over noise nuisance, parking pressure, opening/delivery hours, visitor numbers, and terrace size. There is no water or sewage issue (NOT_WATER_RELATED / not_water_related). In this provisional relief proceeding (voorlopige voorziening under art. 8:81 Awb) pending higher appeals by the Mayor and De Baron, the Mayor of Tilburg (MUNICIPALITY) is the applicant (verzoeker) opposing the anonymised neighbouring residents (PRIVATE_ANONYMISED), and the provisional-relief judge granted the Mayor's request in full ('De voorzieningenrechter wijst het verzoek toe'), relieving the Mayor pending appeal from the District Court's mandate to impose specific permit conditions while setting a two-week deadline for a new decision on objection.",
+    "respondent_type": "PRIVATE_ANONYMISED",
+    "water_relevance": "NOT_WATER_RELATED"
+  }
+}

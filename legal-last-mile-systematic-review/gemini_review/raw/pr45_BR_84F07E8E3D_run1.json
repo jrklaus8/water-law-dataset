@@ -1,0 +1,178 @@
+{
+  "item_id": "BR_84F07E8E3D",
+  "run": 1,
+  "brief_sha256": "988b522f9d5f86c167fc913e5976cb448274fc2e6d526e0733f7c1f1baf31303",
+  "input_text_sha256": "e0d57a2bd9bd4d3b1a429dc900bb98c15640d86337f8adcdcaebf3e3515834fb",
+  "prompt_sha256": "f4a87b43e521a8a187a39d9b0638f0db92b3e67933df26c05c661e457d8bce85",
+  "started_at": "2026-12-01T17:23:12.901554+00:00",
+  "completed_at": "2026-12-01T17:24:23.010431+00:00",
+  "raw_request": {
+    "type_name": "nl_br_blind_outcome_validator",
+    "model": "inherit",
+    "schema": {
+      "type": "object",
+      "required": [
+        "water_relevance",
+        "governance_cat",
+        "appellant_type",
+        "respondent_type",
+        "procedural_outcome",
+        "effects_maintained_awb",
+        "br_win_loss_user_vs_utility",
+        "confidence",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "water_relevance": {
+          "type": "string",
+          "enum": [
+            "WATER_SERVICE_ACCESS",
+            "WATER_RESOURCE_OR_ENV",
+            "NOT_WATER_RELATED",
+            "UNCERTAIN"
+          ]
+        },
+        "governance_cat": {
+          "type": "string",
+          "enum": [
+            "connection_refusal",
+            "tariff_dispute",
+            "informal_settlement",
+            "water_quality",
+            "sanitation_sewage",
+            "pipe_leak_damage",
+            "water_theft_fraud",
+            "water_infrastructure_contract",
+            "regulatory_permit",
+            "environmental_protection",
+            "flood_protection",
+            "flooding",
+            "groundwater",
+            "irrigation_agricultural",
+            "riparian_waterway",
+            "fisheries_water",
+            "hydroelectric_dam",
+            "spatial_planning_water",
+            "waterboard_governance",
+            "other_water",
+            "not_water_related"
+          ]
+        },
+        "appellant_type": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_ANONYMISED",
+            "COMPANY",
+            "NGO_ASSOCIATION",
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "respondent_type": {
+          "type": "string",
+          "enum": [
+            "MUNICIPALITY",
+            "WATER_BOARD",
+            "PROVINCE",
+            "STATE_BODY",
+            "WATER_UTILITY",
+            "ENERGY_UTILITY",
+            "COMPANY",
+            "PRIVATE_ANONYMISED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "procedural_outcome": {
+          "type": "string",
+          "enum": [
+            "WIN",
+            "LOSS",
+            "PARTIAL",
+            "INADMISSIBLE",
+            "REMAND",
+            "INTERIM",
+            "NO_MERITS_RULING",
+            "UNCLEAR"
+          ]
+        },
+        "effects_maintained_awb": {
+          "type": "boolean"
+        },
+        "br_win_loss_user_vs_utility": {
+          "type": "string",
+          "enum": [
+            "user_wins",
+            "utility_wins",
+            "partial",
+            "not_applicable",
+            "unclear"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "appellant_type": "WATER_UTILITY",
+    "br_win_loss_user_vs_utility": "not_applicable",
+    "confidence": "high",
+    "effects_maintained_awb": false,
+    "evidence_quotes": [
+      {
+        "quote": "AGRAVO DE INSTRUMENTO. DIREITO PROCESSUAL CIVIL. CUMPRIMENTO DE SENTENÇA. CAESB. NÃO SUBMISSÃO AO REGIME DE EXECUÇÃO POR PRECATÓRIO.",
+        "section": "EMENTA / SUMMARY"
+      },
+      {
+        "quote": "Não cabe estender os privilégios da Fazenda Pública – entre eles, o pagamento por precatório de débitos decorrentes de condenações judiciais – às sociedades de economia mista que executem atividades em regime de concorrência ou que tenham como objetivo distribuir lucros aos seus acionistas.",
+        "section": "EMENTA / SUMMARY"
+      },
+      {
+        "quote": "4. Agravo de instrumento não provido.",
+        "section": "EMENTA / SUMMARY"
+      }
+    ],
+    "governance_cat": "not_water_related",
+    "procedural_outcome": "LOSS",
+    "rationale": "Although the appellant is CAESB (the water and sanitation utility of the Federal District, coded as WATER_UTILITY), the decision exclusively addresses a civil procedural enforcement issue—whether CAESB, as a profit-distributing mixed-economy company, is entitled to pay judicial debts under the public-treasury precatório regime (arts. 534–535 CPC)—with zero mention of water/sewage services, water resources, or the identity/nature of the opposing judgment creditor (respondent_type = UNKNOWN). Because CAESB sought precatório treatment and the court held it is not entitled to Fazenda Pública privileges and denied the interlocutory appeal ('Agravo de instrumento não provido'), procedural_outcome is LOSS and br_win_loss_user_vs_utility is not_applicable.",
+    "respondent_type": "UNKNOWN",
+    "water_relevance": "NOT_WATER_RELATED"
+  }
+}
