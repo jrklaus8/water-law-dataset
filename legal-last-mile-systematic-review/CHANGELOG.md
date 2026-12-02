@@ -4,6 +4,11 @@ All notable methodological and structural decisions for this project are
 logged here, per `REPRODUCIBILITY.md` §8 and `PROTOCOL.md` §12 (protocol
 amendments in particular must be logged here with rationale).
 
+## 2026-12-01: reliability meta-analysis (D24)
+
+- **New:** `code/analysis/meta/reliability_meta_analysis.py` pools Claude-Gemini extraction agreement across the seven blind audit samples (random effects on the logit scale, REML, Hartung-Knapp, cluster-robust variances). Result: 79.7% (95% CI 74.0% to 84.4%), prediction interval 63.9% to 89.7%, I2 82%, Q = 27.8 on 6 df. Agreement is lowest on the causal-design sample (72.6%) and, by field, on mechanism certainty (42.6%), risk-of-bias tool (57.9%) and sample size (59.4%). Sensitivity: 23 repeated studies kept once, 79.1%; leave-one-out 78.0% to 80.8%. PyMARE gives the same tau2. Outputs in `05_analysis/meta_analysis/reliability/`, figure `06_outputs/figures/fig6_reliability_forest.png`, test `code/tests/test_reliability_meta_analysis.py`.
+- A pilot was shown to the author before the protocol addendum was written; the addendum records the model used, and D24 marks the analysis as decided after seeing results. AI-versus-AI agreement only; no human checked which model was right.
+
 ## 2026-12-01: exploratory meta-analysis, checkpoint 3 (feasibility, database only)
 
 - The author approved the amendment as written (Q1 to Q3, stopping rule of 3 independent studies) and asked for database-only scoping. Commit e7790dc is the freeze.

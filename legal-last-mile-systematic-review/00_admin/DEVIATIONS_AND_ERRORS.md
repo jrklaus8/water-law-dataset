@@ -4,7 +4,7 @@
 
 ## Departures from the protocol
 
-23 dated departures, clarifications and added checks. **6 were decided after the results they could affect were visible and 2 partly so** (column "after seeing results"): those are the ones to look at hardest, because eligibility or grouping decisions made with the effect rows in view can shift a result even when made in good faith. The protocol itself was fixed in writing on 2026-08-22 (commit `d591062`), before any database was searched; the research question, the eligibility wording, the codebook fields and the synthesis decision tree were not rewritten.
+24 dated departures, clarifications and added checks. **7 were decided after the results they could affect were visible and 2 partly so** (column "after seeing results"): those are the ones to look at hardest, because eligibility or grouping decisions made with the effect rows in view can shift a result even when made in good faith. The protocol itself was fixed in writing on 2026-08-22 (commit `d591062`), before any database was searched; the research question, the eligibility wording, the codebook fields and the synthesis decision tree were not rewritten.
 
 | ID | Date | Stage | Departure | Kind | After seeing results | Effect on the evidence base |
 |---|---|---|---|---|---|---|
@@ -31,6 +31,7 @@
 | D21 | 2026-12-01 | Extraction | Criterion 10 non-EN/PT/NL multilingual studies extracted directly by LLM without per-row translation notes | Departure from documentation rule (disclosed) | no | None on inclusion counts; cross-lingual 20-study blind second extraction (PR #38) confirmed 77.2% field concordance and 100% language identification accuracy |
 | D22 | 2026-12-01 | Synthesis | Exact two-sided sign test added to the SWiM vote count | Addition to the analysis | yes | None on the evidence base; adds a test result to the manuscript |
 | D23 | 2026-12-01 | Synthesis | Exploratory meta-analysis feasibility study on narrowly defined questions (Q1 recognition and water access; Q2 ownership and price; Q3 procedural assistance and connection) | Addition to the analysis (exploratory, post hoc) | yes | None yet; the SWiM findings stand whatever this finds |
+| D24 | 2026-12-01 | Synthesis | Random-effects meta-analysis of Claude-Gemini extraction agreement across the seven blind audit samples | Addition to the analysis (exploratory, post hoc) | yes | None on the evidence base; quantifies AI-versus-AI reliability |
 
 The plan, what was done, the recorded reason, who decided and where it is documented are in `DEVIATIONS_REGISTER.csv`. "After seeing results" is the AI's reading of the dated records.
 

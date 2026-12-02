@@ -82,3 +82,21 @@ Questions may be added only if scoping finds a cluster not anticipated here. Any
 4. Extraction, second extraction and verification packet: the author checks the numbers.
 5. Analysis, sensitivity analyses, GRADE.
 6. Draft manuscript text: the author reviews before anything enters the manuscript.
+
+## Addendum A (2026-12-01, added after scoping): meta-analysis of extraction reliability
+
+**Why it was added.** Scoping (`FEASIBILITY_2026-12-01.md`) found no question Q1 to Q3 with 3 independent studies. At the author's request the AI looked for data already in the repository that could be pooled, and found the seven blind second-extraction samples (`gemini_review/dual_ai_concordance_2026-12-01/`). They share one outcome on one scale: whether two models agreed on a field.
+
+**Order of work, stated plainly.** A pilot of this analysis was run and its result (about 79.7% pooled agreement) shown to the author *before* this addendum was written. The model below is the one used in the pilot, unchanged, so the addendum fixes what was done; it was not chosen after comparing alternatives. Logged as deviation D24, decided after seeing results.
+
+**Question.** Across independent audit samples, what share of extracted fields does a blind second model (Gemini) reproduce from the first extractor's (Claude's) studies, and how much does that share vary by kind of study? This is AI-versus-AI reliability, not accuracy, and not the water-access question.
+
+**Units and outcome.** One effect per audit sample (pull requests #14, #20, #23, #26, #31, #38, #40): the logit of the share of scored fields that agree; "cannot_tell" is unscored.
+
+**Variance.** Cluster-robust (studies as clusters, ratio estimator, factor k/(k − 1)), because the nine fields of one study are not independent; delta method to the logit scale.
+
+**Model.** Random effects, REML tau², Hartung-Knapp-Sidik-Jonkman 95% CI with t(k − 1); 95% prediction interval with t(k − 1); I² from tau² and the typical within-sample variance; Cochran's Q.
+
+**Sensitivity.** Leave-one-out; 23 studies scored in two samples kept only in the first; naive binomial variances; common-effect model. **By field:** the same model for each of the nine fields across samples (binomial variance, 0.5 continuity correction for all-agree samples).
+
+**Code and outputs.** `code/analysis/meta/reliability_meta_analysis.py`; `05_analysis/meta_analysis/reliability/`; `06_outputs/figures/fig6_reliability_forest.*`; test `code/tests/test_reliability_meta_analysis.py`. Cross-checked against PyMARE 0.0.13 (REML). R was not available in the working environment.
