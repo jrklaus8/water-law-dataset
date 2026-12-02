@@ -4,6 +4,12 @@ All notable methodological and structural decisions for this project are
 logged here, per `REPRODUCIBILITY.md` §8 and `PROTOCOL.md` §12 (protocol
 amendments in particular must be logged here with rationale).
 
+## 2026-12-01: exploratory meta-analysis, checkpoint 3 (feasibility, database only)
+
+- The author approved the amendment as written (Q1 to Q3, stopping rule of 3 independent studies) and asked for database-only scoping. Commit e7790dc is the freeze.
+- **New:** `05_analysis/meta_analysis/CANDIDATES_Q1.csv`, `CANDIDATES_Q2.csv` and `CANDIDATES_Q3.csv` (131, 57 and 109 flag-matched quantitative-eligible studies), `FEASIBILITY_2026-12-01.md`, and the scripts `code/analysis/meta/scope_candidates.py` (selection on flags, design class and metric type only) and `classify_candidates.py` (the AI's PECO classifications, written out study by study). No effect size, interval, p-value or direction was read for selection. Every row is labelled `Claude-AI-meta-2026-12-01` and `full_text_checked = no`.
+- **Result:** no question meets the stopping rule yet. Q1 has 2 eligible quasi-experimental studies (S765, S398) and 3 pending full text (S121, S169, S908). Q2 has 2 eligible observational studies (S539, S749) and 2 pending (S413, S117). Q3 has 2 eligible trials (S085, S057). No pooled number has been computed. S413 and S117 were missed by the flag rule and added to Q2 on title review.
+
 ## 2026-12-01: exploratory meta-analysis: protocol amendment frozen (D23); sign test logged (D22)
 
 - **New: `05_analysis/meta_analysis/META_ANALYSIS_PROTOCOL_AMENDMENT_2026-12-01.md`.** Drafted by Claude at the author's instruction and committed before any candidate list, conversion or pooled model exists. Three narrow questions (Q1 formal recognition and household water access; Q2 private versus public ownership and price; Q3 procedural assistance or connection subsidy and formal connection), eligible designs, a one-estimate-per-study hierarchy, a stopping rule of at least 3 independent studies, a REML random-effects model with Hartung-Knapp-Sidik-Jonkman intervals, conversion rules and GRADE. Classified exploratory and post hoc because the 31 SWiM core estimates had already been seen. Awaiting the author's approval (checkpoint 2). No data changed.
